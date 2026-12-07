@@ -1,0 +1,5 @@
+class CGuidebannerProps {
+  const CGuidebannerProps({this.label, this.disabled = false});
+  final String? label;
+  final bool disabled;
+}

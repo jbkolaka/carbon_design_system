@@ -1,0 +1,222 @@
+import 'package:flutter/widgets.dart';
+
+/// Available sizes for the Carbon Menu matching Carbon Design System specifications.
+enum CMenuSize {
+  /// Small compact menu (32px item height).
+  sm,
+
+  /// Medium default menu (40px item height).
+  md,
+
+  /// Large menu (48px item height).
+  lg,
+}
+
+/// Visual style / intent of a menu item.
+enum CMenuItemKind {
+  /// Standard action item.
+  primary,
+
+  /// Destructive action with danger coloring.
+  danger,
+}
+
+/// Abstract base class for any entry rendered in a [CMenu].
+abstract class CMenuEntry {
+  const CMenuEntry();
+}
+
+/// A standard clickable action item in a Carbon Menu.
+class CMenuItem extends CMenuEntry {
+  const CMenuItem({
+    required this.label,
+    this.icon,
+    this.shortcut,
+    this.kind = CMenuItemKind.primary,
+    this.disabled = false,
+    this.hasExternalIcon = false,
+    this.onTap,
+    this.value,
+  });
+
+  /// The text displayed for this menu item.
+  final String label;
+
+  /// Optional leading icon.
+  final Widget? icon;
+
+  /// Optional keyboard shortcut label (e.g. '⌘C', 'Ctrl+V').
+  final String? shortcut;
+
+  /// Semantic visual style (primary or danger).
+  final CMenuItemKind kind;
+
+  /// Whether this item is non-interactive.
+  final bool disabled;
+
+  /// Whether to show a trailing external-link icon.
+  final bool hasExternalIcon;
+
+  /// Callback executed when the item is tapped.
+  final VoidCallback? onTap;
+
+  /// Optional arbitrary value associated with this item.
+  final dynamic value;
+}
+
+/// A selectable toggle / checkbox item in a Carbon Menu.
+class CMenuSelectableItem extends CMenuEntry {
+  const CMenuSelectableItem({
+    required this.label,
+    required this.selected,
+    this.icon,
+    this.shortcut,
+    this.disabled = false,
+    this.onChanged,
+    this.value,
+  });
+
+  /// The text displayed for this item.
+  final String label;
+
+  /// Whether this item is currently checked / selected.
+  final bool selected;
+
+  /// Optional leading icon.
+  final Widget? icon;
+
+  /// Optional keyboard shortcut label.
+  final String? shortcut;
+
+  /// Whether this item is disabled.
+  final bool disabled;
+
+  /// Callback executed when selection toggles.
+  final ValueChanged<bool>? onChanged;
+
+  /// Optional arbitrary value.
+  final dynamic value;
+}
+
+/// A visual horizontal divider separating groups of items.
+class CMenuDivider extends CMenuEntry {
+  const CMenuDivider();
+}
+
+/// Non-interactive helper text rendered inside a menu.
+class CMenuCaption extends CMenuEntry {
+  const CMenuCaption({required this.text});
+
+  final String text;
+}
+
+/// A menu item that cascades into a nested submenu.
+class CSubmenu extends CMenuEntry {
+  const CSubmenu({
+    required this.label,
+    required this.items,
+    this.icon,
+    this.disabled = false,
+  });
+
+  /// The text displayed for this submenu trigger.
+  final String label;
+
+  /// Child entries displayed in the nested cascading menu.
+  final List<CMenuEntry> items;
+
+  /// Optional leading icon.
+  final Widget? icon;
+
+  /// Whether this submenu trigger is disabled.
+  final bool disabled;
+}
+
+/// A read-only Carbon Menu usage/spec chart built from Carbon-native entries.
+///
+/// The chart maps Carbon Menu concepts to this Flutter implementation using
+/// only actions, dividers, selectable items, disabled items, danger intent,
+/// and one nested submenu. It intentionally excludes non-Carbon additions
+/// such as search fields and captions.
+abstract final class CMenuSpecChart {
+  /// Carbon-native entries describing the CMenu surface.
+  static const List<CMenuEntry> entries = [
+    CMenuItem(label: 'Carbon Menu → CMenu', value: 'component'),
+    CMenuDivider(),
+    CMenuItem(label: 'MenuItem → CMenuItem', value: 'item'),
+    CMenuSelectableItem(
+      label: 'MenuSelectableItem → CMenuSelectableItem',
+      selected: true,
+      value: 'selectable',
+    ),
+    CMenuDivider(),
+    CMenuItem(
+      label: 'Unavailable action → disabled',
+      disabled: true,
+      value: 'disabled',
+    ),
+    CMenuItem(
+      label: 'Destructive action → danger',
+      kind: CMenuItemKind.danger,
+      value: 'danger',
+    ),
+    CSubmenu(
+      label: 'Nested actions → CSubmenu',
+      items: [
+        CMenuItem(label: 'First action', value: 'submenu.first'),
+        CMenuItem(label: 'Second action', value: 'submenu.second'),
+      ],
+    ),
+  ];
+
+  /// Props for rendering the chart as a [CMenu].
+  static CMenuProps props({CMenuSize size = CMenuSize.md}) {
+    return CMenuProps(items: entries, size: size, minWidth: 220, maxWidth: 320);
+  }
+}
+
+/// Configuration properties for a [CMenu].
+class CMenuProps {
+  const CMenuProps({
+    required this.items,
+    this.size = CMenuSize.md,
+    this.minWidth = 160.0,
+    this.maxWidth = 320.0,
+    this.elevation = 4.0,
+    this.closeOnSelect = true,
+    this.searchable = false,
+    this.searchLabel = 'Search menu items',
+    this.searchPlaceholder = 'Search...',
+    this.onSelect,
+  });
+
+  /// The list of items, selectable items, dividers, or submenus.
+  final List<CMenuEntry> items;
+
+  /// Size variant controlling height and font sizing.
+  final CMenuSize size;
+
+  /// Minimum width of the menu panel in logical pixels.
+  final double minWidth;
+
+  /// Maximum width of the menu panel in logical pixels.
+  final double maxWidth;
+
+  /// Elevation shadow depth for floating menus.
+  final double elevation;
+
+  /// Whether the menu automatically dismisses when an action item is tapped.
+  final bool closeOnSelect;
+
+  /// Shows a search field above the entries that filters them by label.
+  final bool searchable;
+
+  /// Accessible label for the search field when [searchable] is true.
+  final String searchLabel;
+
+  /// Placeholder for the search field when [searchable] is true.
+  final String searchPlaceholder;
+
+  /// Callback invoked when any value is selected.
+  final ValueChanged<dynamic>? onSelect;
+}
