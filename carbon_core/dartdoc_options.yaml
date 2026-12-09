@@ -4,7 +4,7 @@ dartdoc:
 
     # Footer content - Applied to ALL pages including component sub-pages
     footer:
-        - assets/doc/orange_theme.html
+        - assets/doc/carbon_theme.html
 
     # Output directory for generated documentation
     outputDir: doc/api

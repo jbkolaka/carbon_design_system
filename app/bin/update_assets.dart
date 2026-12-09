@@ -9,8 +9,8 @@
 ///
 /// 1. Extracts the ZIP file and locates the "OUDS Icons V*" root directory
 /// 2. Scans all existing SVG icons in the project:
-///    - `app/assets/{theme}/` (orange, sosh, wireframe, orange_compact)
-///    - `{package}/assets/` (carbon_theme_white, carbon_theme_g90, carbon_theme_g100, carbon_theme_g10)
+///    - `app/assets/{theme}/` (white, g10, g90, g100)
+///    - `{package}/assets/` (carbon_theme_white, carbon_theme_g10, carbon_theme_g90, carbon_theme_g100)
 /// 3. For each icon in the ZIP, updates matching existing icons in target themes
 /// 4. Compares project icons vs ZIP and reports missing icons
 ///
@@ -18,10 +18,10 @@
 ///
 /// | ZIP Theme    | Target Themes                              |
 /// |--------------|--------------------------------------------|
-/// | orange       | orange, orange_compact                    |
-/// | orange_compact | orange_compact (if exists in ZIP)       |
-/// | sosh         | sosh                                      |
-/// | wireframe    | wireframe                                 |
+/// | orange       | white, g10                                 |
+/// | orange_compact | g10 (if exists in ZIP)                   |
+/// | sosh         | g90                                        |
+/// | wireframe    | g100                                       |
 ///
 /// Note: orange_compact icons are sourced from the orange folder in the ZIP
 /// (orange_compact folder doesn't exist in Figma exports).
@@ -107,11 +107,11 @@ Future<void> updateExistingIcons(File zipFile, String projectRoot) async {
 
     // Step 3: Collect all existing icon paths from target directories
     // Map: lowerPath -> {targetTheme -> targetPath}
-    // targetTheme: 'orange', 'orange_compact', 'sosh', 'wireframe'
+    // targetTheme: 'white', 'g10', 'g90', 'g100'
     final existingIconPaths = <String, Map<String, String>>{};
 
-    // Scan app/assets/ (has theme subfolders: orange, sosh, wireframe, orange_compact)
-    for (final theme in ['orange', 'sosh', 'wireframe', 'orange_compact']) {
+    // Scan app/assets/ (has theme subfolders: white, g10, g90, g100)
+    for (final theme in ['white', 'g10', 'g90', 'g100']) {
       final themeDir = Directory(path.join(projectRoot, 'app/assets', theme));
       if (themeDir.existsSync()) {
         for (final file
@@ -128,10 +128,10 @@ Future<void> updateExistingIcons(File zipFile, String projectRoot) async {
 
     // Scan theme packages (no theme subfolder - icons are directly in assets/)
     final themePackages = {
-      'carbon_theme_white': 'orange',
-      'carbon_theme_g90': 'sosh',
-      'carbon_theme_g100': 'wireframe',
-      'carbon_theme_g10': 'orange_compact',
+      'carbon_theme_white': 'white',
+      'carbon_theme_g10': 'g10',
+      'carbon_theme_g90': 'g90',
+      'carbon_theme_g100': 'g100',
     };
 
     for (final entry in themePackages.entries) {
@@ -162,10 +162,10 @@ Future<void> updateExistingIcons(File zipFile, String projectRoot) async {
     // Mapping: ZIP theme -> target themes that should receive these icons
     // orange_compact gets icons from orange (not from its own folder in ZIP which doesn't exist)
     final themeMapping = {
-      'orange': ['orange', 'orange_compact'],
-      'sosh': ['sosh'],
-      'wireframe': ['wireframe'],
-      'orange_compact': ['orange_compact'], // fallback if exists in ZIP
+      'orange': ['white', 'g10'],
+      'sosh': ['g90'],
+      'wireframe': ['g100'],
+      'orange_compact': ['g10'], // fallback if exists in ZIP
     };
 
     print('📝 Updating existing icons...');
@@ -276,7 +276,7 @@ void checkProjectIconsVsZip(String projectRoot, Set<String> zipIconPaths) {
   final projectIcons = <String, Set<String>>{}; // theme -> icon paths
 
   // Scan app/assets/ (all themes)
-  for (final theme in ['orange', 'sosh', 'wireframe', 'orange_compact']) {
+  for (final theme in ['white', 'g10', 'g90', 'g100']) {
     final themeDir = Directory(path.join(projectRoot, 'app/assets', theme));
     if (themeDir.existsSync()) {
       projectIcons[theme] = <String>{};
@@ -291,10 +291,10 @@ void checkProjectIconsVsZip(String projectRoot, Set<String> zipIconPaths) {
 
   // Scan theme packages
   final themePackages = {
-    'carbon_theme_white': 'orange',
-    'carbon_theme_g90': 'sosh',
-    'carbon_theme_g100': 'wireframe',
-    'carbon_theme_g10': 'orange_compact',
+    'carbon_theme_white': 'white',
+    'carbon_theme_g10': 'g10',
+    'carbon_theme_g90': 'g90',
+    'carbon_theme_g100': 'g100',
   };
 
   for (final entry in themePackages.entries) {
