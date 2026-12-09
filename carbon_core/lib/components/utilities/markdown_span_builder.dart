@@ -1,0 +1,212 @@
+/*
+ * // Software Name: Carbon Design System Flutter
+ * // SPDX-FileCopyrightText: Copyright (c) IBM Corp.
+ * // SPDX-License-Identifier: Apache-2.0
+ * //
+ * // This software is distributed under the Apache-2.0 license,
+ * // the text of which is available at https://www.apache.org/licenses/LICENSE-2.0
+ * // or see the "LICENSE" file for more details.
+ * //
+ * // Software description: Flutter library of reusable graphical components
+ * //
+ */
+
+/// @nodoc
+library;
+
+import 'package:flutter/gestures.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:carbon_theme_contract/carbon_theme.dart';
+
+/// A lightweight markdown span builder for Flutter `RichText`.
+///
+/// Supported syntax:
+/// - `**bold**`
+/// - `__**underline bold**__`
+/// - `[link](https://example.com)`
+///
+/// This is not a full markdown parser. It is intended for simple styling
+/// and inline links in lightweight text content.
+class MarkdownSpanBuilder {
+  /// Builds an [InlineSpan] from plain text supporting only bold markdown.
+  ///
+  /// Supported syntax:
+  /// - `**bold**`
+  ///
+  /// Any text outside markdown markers is preserved as-is.
+  ///
+  /// Parameters:
+  /// - [text]: The source text to parse.
+  /// - [baseStyle]: The default style applied to all text.
+  ///
+  /// Returns:
+  /// A tree of [InlineSpan] that can be used in `Text.rich` or `RichText`.
+  static InlineSpan buildBoldOnly(String text, {required TextStyle baseStyle}) {
+    final spans = <InlineSpan>[];
+
+    final regex = RegExp(r'(\*\*.*?\*\*)');
+
+    int currentPosition = 0;
+
+    for (final match in regex.allMatches(text)) {
+      if (match.start > currentPosition) {
+        spans.add(
+          TextSpan(
+            text: text.substring(currentPosition, match.start),
+            style: baseStyle,
+          ),
+        );
+      }
+
+      final matchText = match.group(0)!;
+
+      spans.add(
+        TextSpan(
+          text: matchText.substring(2, matchText.length - 2),
+          style: baseStyle.copyWith(fontWeight: FontWeight.bold),
+        ),
+      );
+
+      currentPosition = match.end;
+    }
+
+    if (currentPosition < text.length) {
+      spans.add(
+        TextSpan(text: text.substring(currentPosition), style: baseStyle),
+      );
+    }
+
+    return TextSpan(style: baseStyle, children: spans);
+  }
+
+  /// Builds an [InlineSpan] supporting bold text, underline-bold text, and links.
+  ///
+  /// Supported syntax:
+  /// - `**bold**`
+  /// - `__**underline bold**__`
+  /// - `[link](https://example.com)`
+  ///
+  /// Link text is rendered with an underline style and can trigger [onLinkTap]
+  /// when tapped.
+  ///
+  /// Parameters:
+  /// - [context]: Used to access theme typography tokens.
+  /// - [text]: The source text to parse.
+  /// - [baseStyle]: The default style applied to non-markdown text.
+  /// - [onLinkTap]: Optional callback invoked when a link is tapped.
+  ///
+  /// Returns:
+  /// A tree of [InlineSpan] that can be used in `Text.rich` or `RichText`.
+  ///
+  /// Note:
+  /// This function only parses and exposes links through [onLinkTap].
+  /// The caller is responsible for handling link opening behavior
+  /// (for example with `url_launcher` or an in-app WebView).
+  ///
+  /// Example:
+  /// onLinkTap: (link) async {
+  ///   await launchUrl(Uri.parse(link));
+  /// },
+  ///
+  static InlineSpan buildRichText(
+    BuildContext context,
+    String text, {
+    required TextStyle baseStyle,
+    void Function(String url)? onLinkTap,
+  }) {
+    final theme = CarbonTheme.of(context);
+    final spans = <InlineSpan>[];
+
+    final regex = RegExp(
+      r'(__\*\*.*?\*\*__)|' // underline bold
+      r'(\*\*.*?\*\*)|' // bold
+      r'(~~.*?~~)|' // line through
+      r'(\[.*?\]\(.*?\))', // link
+    );
+
+    int currentPosition = 0;
+
+    for (final match in regex.allMatches(text)) {
+      if (match.start > currentPosition) {
+        spans.add(
+          TextSpan(
+            text: text.substring(currentPosition, match.start),
+            style: baseStyle,
+          ),
+        );
+      }
+
+      final matchText = match.group(0)!;
+
+      // Underline + Bold
+      if (matchText.startsWith('__**')) {
+        spans.add(
+          TextSpan(
+            text: matchText.substring(4, matchText.length - 4),
+            style: baseStyle.copyWith(
+              fontWeight: FontWeight.bold,
+              decoration: TextDecoration.underline,
+              decorationColor: baseStyle.color,
+            ),
+          ),
+        );
+      }
+      // line through
+      if (matchText.startsWith('~~')) {
+        spans.add(
+          TextSpan(
+            text: matchText.substring(2, matchText.length - 2),
+            style: baseStyle.copyWith(
+              decoration: TextDecoration.lineThrough,
+              decorationColor: baseStyle.color,
+            ),
+          ),
+        );
+      }
+      // Bold
+      else if (matchText.startsWith('**')) {
+        spans.add(
+          TextSpan(
+            text: matchText.substring(2, matchText.length - 2),
+            style: baseStyle.copyWith(fontWeight: FontWeight.bold),
+          ),
+        );
+      }
+      // Link
+      else if (matchText.startsWith('[')) {
+        final linkMatch = RegExp(r'\[(.*?)\]\((.*?)\)').firstMatch(matchText);
+
+        if (linkMatch != null) {
+          final linkText = linkMatch.group(1)!;
+          final url = linkMatch.group(2)!;
+
+          spans.add(
+            TextSpan(
+              text: linkText,
+              style: theme.typographyTokens
+                  .typeLabelStrongMedium(context)
+                  .copyWith(
+                    decoration: TextDecoration.underline,
+                    color: baseStyle.color,
+                  ),
+              recognizer: TapGestureRecognizer()
+                ..onTap = () {
+                  onLinkTap?.call(url);
+                },
+            ),
+          );
+        }
+      }
+
+      currentPosition = match.end;
+    }
+
+    if (currentPosition < text.length) {
+      spans.add(
+        TextSpan(text: text.substring(currentPosition), style: baseStyle),
+      );
+    }
+
+    return TextSpan(style: baseStyle, children: spans);
+  }
+}

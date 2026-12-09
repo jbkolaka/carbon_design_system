@@ -1,0 +1,296 @@
+/*
+ * // Software Name: Carbon Design System Flutter
+ * // SPDX-FileCopyrightText: Copyright (c) IBM Corp.
+ * // SPDX-License-Identifier: Apache-2.0
+ * //
+ * // This software is distributed under the Apache-2.0 license,
+ * // the text of which is available at https://www.apache.org/licenses/LICENSE-2.0
+ * // or see the "LICENSE" file for more details.
+ * //
+ * // Software description: Flutter library of reusable graphical components
+ * //
+ */
+
+/// {@category Radio button}
+library;
+
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:carbon_accessibility_plugin/carbon_accessibility_plugin.dart';
+import 'package:carbon_core/components/common/CarbonBorder.dart';
+import 'package:carbon_core/components/control/internal/interaction/carbon_inherited_interaction_model.dart';
+import 'package:carbon_core/components/control/internal/modifier/carbon_control_background_modifier.dart';
+import 'package:carbon_core/components/control/internal/modifier/carbon_control_border_modifier.dart';
+import 'package:carbon_core/components/control/internal/modifier/carbon_control_tick_modifier.dart';
+import 'package:carbon_core/components/control/internal/carbon_control_state.dart';
+import 'package:carbon_core/components/skeleton/internal/carbon_skeleton_layout.dart';
+import 'package:carbon_core/components/utilities/app_assets.dart';
+import 'package:carbon_core/l10n/gen/carbon_localizations.dart';
+import 'package:carbon_theme_contract/carbon_theme.dart';
+
+///
+/// [Carbon Radio Button Design Guidelines](https://r.orange.fr/r/S-carbon-doc-radio-button)
+///
+/// **Reference design version : 1.4.0**
+///
+/// Radio button is a UI element that allows to select a single option from a set of mutually exclusive choices. Radio button that does not show icon or text,
+/// provides greater flexibility when creating other components that require a Radio button to be displayed.
+///
+/// This widget displays a radio button that is part of a group. It determines its selected state
+/// by comparing its own [value] with the current [groupValue]. It also supports an error state
+/// and notifies changes through [onChanged].
+///
+///  Parameters:
+/// - [value]: The value represented by this radio button. Used to determine selection.
+/// - [groupValue]: The currently selected value in the radio button group.
+/// This radio button is considered selected if [value] == [groupValue].
+/// - [onChanged]: Callback triggered when the user selects this radio button.
+/// If `null`, the radio button is disabled and non-interactive.
+/// - [isError]: Indicates whether the radio button is in an error state.
+/// - [readOnly]: Controls the read only state of the radio button. When `true` the radio button is disabled.
+/// - [skeleton]: Whether to display a skeleton in place of the radio button.
+///
+/// ### You can use [CarbonRadioButton] component in your project, customizing parameters as needed :
+///
+/// **Selection status :**
+///
+/// Typically, a radio button has two main states: Selected and Unselected.
+///
+///  'selected' : The radio button is actively chosen by the user, indicating the associated option is selected.
+///  'unselected' : The radio button is not chosen, showing the user that the associated option is available but not selected.
+///
+///
+///
+/// ```dart
+///  CarbonRadioButton<RadioOption>(
+///    value: true,
+///    groupValue: true,
+///    onChanged: (RadioOption? value) {
+///        // Handle radio button change state.
+///    }
+///    isError: false,
+///    readOnly: false,
+///    skeleton: true,
+/// );
+/// ```
+///
+
+class CarbonRadioButton<T> extends StatefulWidget {
+  final T value;
+  final T groupValue;
+  final ValueChanged<T?>? onChanged;
+  final bool isError;
+  final bool readOnly;
+  final bool skeleton;
+
+  const CarbonRadioButton({
+    super.key,
+    required this.value,
+    required this.groupValue,
+    required this.onChanged,
+    this.isError = false,
+    this.readOnly = false,
+    this.skeleton = false,
+  });
+
+  @override
+  CarbonRadioButtonState<T> createState() => CarbonRadioButtonState<T>();
+}
+
+class CarbonRadioButtonState<T> extends State<CarbonRadioButton<T>> {
+  bool _isHovered = false;
+  bool _isPressed = false;
+  bool get _selected => widget.value == widget.groupValue;
+  bool _isHighContrast = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    CarbonAccessibilityPlugin.isHighContrastEnabled(context).then((value) {
+      if (mounted) {
+        setState(() {
+          _isHighContrast = value;
+        });
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final interactionModelHover = CarbonInheritedInteractionModel.of(
+      context,
+      InteractionAspect.hover,
+    );
+    final interactionModelPressed = CarbonInheritedInteractionModel.of(
+      context,
+      InteractionAspect.pressed,
+    );
+    final isHoveredInherited = interactionModelHover?.state.isHovered ?? false;
+    final isPressedInherited =
+        interactionModelPressed?.state.isPressed ?? false;
+    final isEnabled = widget.onChanged != null;
+    final bool isReadOnly = widget.readOnly;
+
+    final radioButtonStateDeterminer = CarbonControlStateDeterminer(
+      enabled: isEnabled || isReadOnly,
+      isPressed: (!isReadOnly) && (isPressedInherited || _isPressed),
+      isHovered: (!isReadOnly) && (isHoveredInherited || _isHovered),
+      isReadOnly: isReadOnly,
+    );
+
+    final radioButtonState = radioButtonStateDeterminer.determineControlState();
+    final radioButtonBorderModifier = CarbonControlBorderModifier(context);
+    final radioButtonBackgroundModifier = CarbonControlBackgroundModifier(
+      context,
+    );
+    final radioButtonTickModifier = CarbonControlTickModifier(context);
+    final radioButton = CarbonTheme.of(
+      context,
+    ).componentsTokens(context).radioButton;
+    final controlListItem = CarbonTheme.of(
+      context,
+    ).componentsTokens(context).controlListItem;
+    final l10n = CarbonLocalizations.of(context);
+    final isItemEnabled = widget.onChanged != null && !(widget.readOnly);
+
+    final isIOS = defaultTargetPlatform == TargetPlatform.iOS;
+
+    // VoiceOver's native "selected" trait is only announced when true and stays
+    // silent when false, so the "unselected" state would never be read. The
+    // selection state is therefore announced explicitly here.
+    final String? unselectStatusSemantics = _selected
+        ? ''
+        : l10n?.core_common_unselected_a11y;
+
+    return CarbonSkeletonLayout(
+      visible: widget.skeleton,
+      hasSecurityMargin: false,
+      content: (context) => Semantics(
+        inMutuallyExclusiveGroup: true,
+        // Use checked with inMutuallyExclusiveGroup on Android for native radio-button announcements.
+        // On iOS, use selected to announce the selected state without adding an unwanted button trait.
+        checked: isIOS ? null : _selected,
+        selected: isIOS ? _selected : null,
+        hint: (isIOS && isItemEnabled) ? l10n?.core_checkbox_hint_a11y : null,
+        enabled: isItemEnabled,
+        // VoiceOver has no native "radio button" trait (unlike TalkBack, which infers it
+        // from inMutuallyExclusiveGroup), so the trait is announced explicitly in value on iOS.
+        value: isIOS
+            ? (widget.isError
+                  ? '${l10n?.core_radioButton_radioButton_a11y}, $unselectStatusSemantics. ${l10n?.core_common_error_a11y}'
+                  : '${l10n?.core_radioButton_radioButton_a11y}, $unselectStatusSemantics')
+            : (widget.isError ? l10n?.core_common_error_a11y : null),
+        child: SizedBox(
+          width: radioButton.sizeMinWidth,
+          child: InkWell(
+            onTap: (!isReadOnly && widget.onChanged != null)
+                ? () {
+                    _isPressed = true;
+                    // Added to improve visual rendering fluidity by allowing Flutter
+                    // to complete the current frame before executing the onChanged callback.
+                    SchedulerBinding.instance.addPostFrameCallback((_) {
+                      widget.onChanged!(widget.value);
+                      _isPressed = false;
+                    });
+                  }
+                : null,
+            splashColor: Colors.transparent,
+            onHover: (hovering) {
+              setState(() {
+                _isHovered = hovering;
+              });
+            },
+            onHighlightChanged: (highlighted) {
+              setState(() {
+                _isPressed = highlighted;
+              });
+            },
+            child: Container(
+              constraints: BoxConstraints(
+                maxHeight: radioButton.sizeMaxHeight,
+                minHeight: radioButton.sizeMinHeight,
+                minWidth: radioButton.sizeMinWidth,
+              ),
+              decoration: BoxDecoration(
+                color: _isPressed
+                    ? radioButtonBackgroundModifier.getBackgroundColor(
+                        radioButtonState,
+                      )
+                    : Colors.transparent,
+                borderRadius: BorderRadius.circular(
+                  radioButtonBorderModifier.getBorderRadius(
+                    controlListItem.borderRadiusItemOnly,
+                  ),
+                ),
+              ),
+              child: Center(
+                child: SizedBox(
+                  width: controlListItem.sizeControlIndicator,
+                  height: controlListItem.sizeControlIndicator,
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      // --- Decorated back-end : border, radius, etc.
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          border: CarbonBorder().borderAll(
+                            color: radioButtonBorderModifier.getBorderColor(
+                              radioButtonState,
+                              widget.isError,
+                              _selected,
+                              _isHighContrast,
+                            ),
+                            width: radioButtonBorderModifier.getBorderWidth(
+                              radioButtonState,
+                              _selected,
+                              radioButton,
+                            ),
+                          ),
+                          borderRadius: BorderRadius.circular(
+                            radioButtonBorderModifier.getBorderRadius(
+                              radioButton.borderRadius,
+                            ),
+                          ),
+                        ),
+                      ),
+
+                      // --- Tick selected
+                      if (_selected)
+                        Center(
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(
+                              radioButton.borderRadius,
+                            ),
+                            child: SvgPicture.asset(
+                              AppAssets.icons.componentRadioButtonSelected,
+                              excludeFromSemantics: true,
+                              package: CarbonTheme.of(context).packageName,
+                              fit: BoxFit.contain,
+                              colorFilter: ColorFilter.mode(
+                                radioButtonTickModifier.getTickColor(
+                                  radioButtonState,
+                                  widget.isError,
+                                  _isHighContrast,
+                                ),
+                                BlendMode.srcIn,
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void updateValue(T value) {
+    widget.onChanged!(value);
+  }
+}

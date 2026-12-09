@@ -1,0 +1,182 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:carbon_core/components/divider/carbon_divider.dart';
+import 'package:carbon_flutter_demo/l10n/app_localizations.dart';
+import 'package:carbon_flutter_demo/main_app_bar.dart';
+import 'package:carbon_flutter_demo/ui/components/divider/divider_code_generator.dart';
+import 'package:carbon_flutter_demo/ui/components/divider/divider_customization.dart';
+import 'package:carbon_flutter_demo/ui/components/divider/divider_customization_utils.dart';
+import 'package:carbon_flutter_demo/ui/components/divider/divider_enum.dart';
+import 'package:carbon_flutter_demo/ui/theme/theme_controller.dart';
+import 'package:carbon_flutter_demo/ui/utilities/code.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_dropdown_menu.dart';
+import 'package:carbon_flutter_demo/ui/utilities/detail_screen_header.dart';
+import 'package:carbon_flutter_demo/ui/utilities/light_dark_box.dart';
+import 'package:carbon_flutter_demo/ui/utilities/reference_design_version_component.dart';
+import 'package:carbon_flutter_demo/ui/utilities/sheets_bottom/customize_bottom_sheet.dart';
+import 'package:carbon_theme_contract/carbon_component_version.dart';
+import 'package:carbon_theme_contract/carbon_theme.dart';
+import 'package:provider/provider.dart';
+
+class DividerDemoScreen extends StatefulWidget {
+  final bool vertical;
+  final String? previousPageTitle;
+  const DividerDemoScreen({
+    super.key,
+    required this.vertical,
+    this.previousPageTitle,
+  });
+
+  @override
+  State<StatefulWidget> createState() => _DividerDemoScreenState();
+}
+
+class _DividerDemoScreenState extends State<DividerDemoScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return DividerCustomization(
+      child: CustomizeBottomSheet(
+        topBar: MainAppBar(
+          title: widget.vertical
+              ? context.l10n.app_components_divider_verticalDivider_label
+              : context.l10n.app_components_divider_horizontalDivider_label,
+          showBackButton: true,
+          previousPageTitle: widget.previousPageTitle,
+        ),
+        title: context.l10n.app_common_customize_label,
+        customizationContent: const _CustomizationContent(),
+        body: _Body(vertical: widget.vertical),
+      ),
+    );
+  }
+}
+
+class _CustomizationContent extends StatefulWidget {
+  const _CustomizationContent();
+
+  @override
+  State<_CustomizationContent> createState() => _CustomizationContentState();
+}
+
+/// This state class handles the customization options for the checkbox
+class _CustomizationContentState extends State<_CustomizationContent> {
+  _CustomizationContentState();
+
+  @override
+  Widget build(BuildContext context) {
+    final DividerCustomizationState? customizationState =
+        DividerCustomization.of(context);
+
+    var colors = customizationState!.colorState.list;
+
+    return CustomizationDropdownMenu<DividerEnumColor>(
+      label: DividerEnumColor.enumName(context),
+      options: colors,
+      selectedItemIndex: customizationState.selectedIndex,
+      selectedOption: customizationState.selectedColor,
+      getText: (option) => option.formattedName,
+      onSelectionChange: (value, index) {
+        setState(() {
+          customizationState.selectedColor = value;
+          customizationState.selectedIndex = index;
+        });
+      },
+      itemLeadingIcons: customizationState.colorState.list.map((color) {
+        return () => Container(
+          width: CarbonTheme.of(context)
+              .spaceScheme(context)
+              .paddingBlockMedium,
+          height: CarbonTheme.of(context)
+              .spaceScheme(context)
+              .paddingBlockMedium,
+          decoration: BoxDecoration(
+            color: DividerCustomizationUtils.getCarbonDividerColor(color)
+                .getColor(context),
+            shape: BoxShape.rectangle,
+          ),
+        );
+      }).toList(),
+    );
+  }
+}
+
+class _Body extends StatefulWidget {
+  final bool vertical;
+
+  const _Body({required this.vertical});
+
+  @override
+  State<_Body> createState() => _BodyState();
+}
+
+class _BodyState extends State<_Body> {
+  @override
+  Widget build(BuildContext context) {
+    ThemeController? themeController = Provider.of<ThemeController>(
+      context,
+      listen: true,
+    );
+    return DetailScreenDescription(
+      widget: Column(
+        children: [
+          _DividerDemo(vertical: widget.vertical),
+          SizedBox(
+            height: themeController.currentTheme
+                .spaceScheme(context)
+                .fixedMedium,
+          ),
+          Code(code: DividerCodeGenerator.updateCode(context, widget.vertical)),
+          ReferenceDesignVersionComponent(
+            version: CarbonComponentVersion.divider,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// This widget is now a StatefulWidget for the divider demo.
+///
+/// Component [DividerDemo] demonstrates the behavior and functionality of a divider.
+class _DividerDemo extends StatefulWidget {
+  final bool vertical;
+
+  const _DividerDemo({required this.vertical});
+
+  @override
+  State<_DividerDemo> createState() => _DividerDemoState();
+}
+
+class _DividerDemoState extends State<_DividerDemo> {
+  ThemeController? themeController;
+  DividerCustomizationState? customizationState;
+
+  @override
+  Widget build(BuildContext context) {
+    customizationState = DividerCustomization.of(context);
+    themeController = Provider.of<ThemeController>(context, listen: false);
+
+    // Adding post-frame callback to update theme based on customization state
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      themeController?.setOnColoredSurface(customizationState?.hasOnColoredBox);
+    });
+
+    return LightDarkBox(
+      child: widget.vertical
+          ? Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CarbonDivider.vertical(
+                  color: DividerCustomizationUtils.getCarbonDividerColor(
+                    customizationState?.selectedColor,
+                  ),
+                ),
+              ],
+            )
+          : CarbonDivider.horizontal(
+              color: DividerCustomizationUtils.getCarbonDividerColor(
+                customizationState?.selectedColor,
+              ),
+            ),
+    );
+  }
+}

@@ -1,0 +1,20 @@
+name: carbon_theme_contract
+description: 'Defines the interface for theming in the Carbon Design System Flutter framework, ensuring consistent application of design tokens.'
+version: 1.0.0
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.35.0'
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  carbon_global_raw_tokens: ^1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

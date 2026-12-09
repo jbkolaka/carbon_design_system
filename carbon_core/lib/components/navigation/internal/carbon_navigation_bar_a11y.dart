@@ -1,0 +1,82 @@
+/*
+ * // Software Name: Carbon Design System Flutter
+ * // SPDX-FileCopyrightText: Copyright (c) IBM Corp.
+ * // SPDX-License-Identifier: Apache-2.0
+ * //
+ * // This software is distributed under the Apache-2.0 license,
+ * // the text of which is available at https://www.apache.org/licenses/LICENSE-2.0
+ * // or see the "LICENSE" file for more details.
+ * //
+ * // Software description: Flutter library of reusable graphical components
+ * //
+ */
+/// @nodoc
+library;
+
+import 'package:material_ui/material_ui.dart';
+import 'package:carbon_core/components/navigation/carbon_navigation_bar_item.dart';
+
+// --- Text-scale cap ----------------------------------------------------------
+/// Maximum text-scale factor applied inside navigation bar items.
+///
+/// Capped at 160 % to prevent icon/label/badge overlap at large accessibility
+/// text sizes on iOS.
+const double kNavBarMaxTextScale = 1.6;
+
+/// Returns a [TextScaler] capped at [kNavBarMaxTextScale].
+///
+/// Apply via a [MediaQuery] override so all descendants (labels, badges,
+/// border ring) automatically respect the cap.
+///
+/// ```dart
+/// MediaQuery(
+///   data: MediaQuery.of(context).copyWith(
+///     textScaler: clampNavBarTextScaler(context),
+///   ),
+///   child: child,
+/// )
+/// ```
+TextScaler clampNavBarTextScaler(BuildContext context) =>
+    MediaQuery.textScalerOf(context).clamp(maxScaleFactor: kNavBarMaxTextScale);
+
+// --- Semantic label helpers --------------------------------------------------
+
+/// Accessibility helper for Carbon navigation bar items.
+///
+/// Builds the semantic labels announced by TalkBack (Android) and
+/// VoiceOver (iOS) for each navigation destination.
+///
+/// ### TalkBack reading order
+///
+/// On Android with a badge, TalkBack announces:
+///
+/// ```
+/// "Label, 1 notification, Tab 2 of 3"
+/// ```
+///
+/// This relies on a `Semantics` node with the badge description placed **below**
+/// `NavigationDestination` in the item's `Column`. Material's `IndexedSemantics`
+/// appends the positional info automatically.
+///
+/// > **Important**: the badge `Semantics` child must use `SizedBox(height: 1)`,
+/// > not `SizedBox.shrink()`. A 0×0 rect causes Flutter to mark the node
+/// > invisible and TalkBack will silently skip it.
+///
+/// ```dart
+/// CarbonNavigationBarA11y.buildTabSemanticLabel('Home', badge);
+/// // → 'Home'              (no badge)
+/// // → 'Home, 3 messages'  (with badge)
+/// ```
+abstract final class CarbonNavigationBarA11y {
+  /// Builds the semantic label for a navigation tab.
+  ///
+  /// Returns [label] alone when [badge] is `null`, or
+  /// `"label, badge description"` when a badge is present.
+  static String buildTabSemanticLabel(
+    String label,
+    CarbonNavigationBarItemBadge? badge,
+  ) {
+    if (badge == null) return label;
+    return '$label, ${badge.contentDescription}';
+  }
+}

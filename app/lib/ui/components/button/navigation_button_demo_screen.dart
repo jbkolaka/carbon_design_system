@@ -1,0 +1,278 @@
+//
+// Software Name: OUDS Flutter
+// SPDX-FileCopyrightText: Copyright (c) Orange SA
+// SPDX-License-Identifier: MIT
+//
+// This software is distributed under the MIT license,
+// the text of which is available at https://opensource.org/license/MIT/
+// or see the "LICENSE" file for more details.
+//
+// Software description: Flutter library of reusable graphical components
+//
+
+import 'package:material_ui/material_ui.dart';
+import 'package:carbon_core/components/button/carbon_button.dart';
+import 'package:carbon_flutter_demo/l10n/app_localizations.dart';
+import 'package:carbon_flutter_demo/main_app_bar.dart';
+import 'package:carbon_flutter_demo/ui/components/button/button_customization.dart';
+import 'package:carbon_flutter_demo/ui/components/button/button_customization_utils.dart';
+import 'package:carbon_flutter_demo/ui/components/button/button_enum.dart';
+import 'package:carbon_flutter_demo/ui/components/button/navigation_button_code_generator.dart';
+import 'package:carbon_flutter_demo/ui/theme/theme_controller.dart';
+import 'package:carbon_flutter_demo/ui/utilities/code.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_chips.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_section.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_switch.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_textfield.dart';
+import 'package:carbon_flutter_demo/ui/utilities/detail_screen_header.dart';
+import 'package:carbon_flutter_demo/ui/utilities/dismiss_keyboard.dart';
+import 'package:carbon_flutter_demo/ui/utilities/light_dark_box.dart';
+import 'package:carbon_flutter_demo/ui/utilities/reference_design_version_component.dart';
+import 'package:carbon_flutter_demo/ui/utilities/sheets_bottom/customize_bottom_sheet.dart';
+import 'package:carbon_theme_contract/carbon_component_version.dart';
+import 'package:carbon_theme_contract/carbon_theme.dart';
+import 'package:provider/provider.dart';
+
+/// This screen displays a navigation button demo and allows customization of button properties
+class NavigationButtonDemoScreen extends StatefulWidget {
+  final String? previousPageTitle;
+  const NavigationButtonDemoScreen({super.key, this.previousPageTitle});
+
+  @override
+  State<NavigationButtonDemoScreen> createState() =>
+      _NavigationButtonDemoScreenState();
+}
+
+class _NavigationButtonDemoScreenState
+    extends State<NavigationButtonDemoScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return DismissKeyboard(
+      child: ButtonCustomization(
+        child: CustomizeBottomSheet(
+          topBar: MainAppBar(
+            title: context.l10n.app_components_button_navigationButton_tech,
+            showBackButton: true,
+            previousPageTitle: widget.previousPageTitle,
+          ),
+          title: context.l10n.app_common_customize_label,
+          customizationContent: const _CustomizationContent(),
+          body: _Body(),
+        ),
+      ),
+    );
+  }
+}
+
+/// This widget represents the body of the screen where the navigation button demo and code will be displayed
+class _Body extends StatefulWidget {
+  @override
+  State<_Body> createState() => _BodyState();
+}
+
+class _BodyState extends State<_Body> {
+  @override
+  Widget build(BuildContext context) {
+    ThemeController? themeController = Provider.of<ThemeController>(
+      context,
+      listen: false,
+    );
+    return DetailScreenDescription(
+      description:
+          context.l10n.app_components_button_navigationButton_description_text,
+      widget: Column(
+        children: [
+          _NavigationButtonDemo(),
+          SizedBox(
+            height: themeController.currentTheme
+                .spaceScheme(context)
+                .fixedMedium,
+          ),
+          Code(code: NavigationButtonCodeGenerator.updateCode(context)),
+          ReferenceDesignVersionComponent(
+            version: CarbonComponentVersion.navigationButton,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// This widget is now a StatefulWidget for the navigation button demo
+class _NavigationButtonDemo extends StatefulWidget {
+  @override
+  State<_NavigationButtonDemo> createState() => _NavigationButtonDemoState();
+}
+
+class _NavigationButtonDemoState extends State<_NavigationButtonDemo> {
+  ThemeController? themeController;
+
+  @override
+  Widget build(BuildContext context) {
+    final customizationState = ButtonCustomization.of(context)!;
+    themeController = Provider.of<ThemeController>(context, listen: true);
+
+    // Adding post-frame callback to update theme based on customization state
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      themeController?.setOnColoredSurface(customizationState.hasOnColoredBox);
+    });
+
+    if (customizationState.hasOnColoredBox == true) {
+      return ComponentDemoBox(
+        colored: customizationState.hasOnColoredBox == true,
+        child: CarbonNavigationButton(
+          label: customizationState.textValue.isNotEmpty
+              ? customizationState.textValue
+              : null,
+          layout: ButtonCustomizationUtils.getNavigationLayout(
+            customizationState.selectedChevron,
+          ),
+          appearance: ButtonCustomizationUtils.getNavigationAppearance(
+            customizationState.selectedNavigationAppearance,
+          ),
+          package: CarbonTheme.of(context).packageName,
+          isLoading: ButtonCustomizationUtils.getLoader(customizationState),
+          onPressed: customizationState.hasEnabled == true ? () {} : null,
+          isFullWidth: customizationState.hasFullWidth,
+          semanticsLabel: ButtonCustomizationUtils.getSemanticsLabel(
+            context,
+            customizationState,
+          ),
+          skeleton: customizationState.hasSkeleton,
+        ),
+      );
+    } else {
+      return LightDarkBox(
+        child: CarbonNavigationButton(
+          label: customizationState.textValue.isNotEmpty
+              ? customizationState.textValue
+              : null,
+          layout: ButtonCustomizationUtils.getNavigationLayout(
+            customizationState.selectedChevron,
+          ),
+          appearance: ButtonCustomizationUtils.getNavigationAppearance(
+            customizationState.selectedNavigationAppearance,
+          ),
+          package: CarbonTheme.of(context).packageName,
+          isLoading: ButtonCustomizationUtils.getLoader(customizationState),
+          onPressed: customizationState.hasEnabled == true ? () {} : null,
+          isFullWidth: customizationState.hasFullWidth,
+          semanticsLabel: ButtonCustomizationUtils.getSemanticsLabel(
+            context,
+            customizationState,
+          ),
+          skeleton: customizationState.hasSkeleton,
+        ),
+      );
+    }
+  }
+}
+
+/// This widget represents the customization content section that appears in the bottom sheet
+class _CustomizationContent extends StatefulWidget {
+  const _CustomizationContent();
+
+  @override
+  State<_CustomizationContent> createState() => _CustomizationContentState();
+}
+
+/// This state class handles the customization options for the button
+class _CustomizationContentState extends State<_CustomizationContent> {
+  late final FocusNode labelFocus;
+
+  @override
+  void initState() {
+    super.initState();
+    labelFocus = FocusNode();
+  }
+
+  @override
+  void dispose() {
+    labelFocus.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ButtonCustomizationState? customizationState = ButtonCustomization.of(
+      context,
+    );
+    if (customizationState == null) return SizedBox.shrink();
+
+    return CustomizableSection(
+      children: [
+        CustomizableSwitch(
+          title: context.l10n.app_common_enabled_label,
+          value: customizationState.hasEnabled,
+          onChanged:
+              /// Specific case: Enabled disabled if style is 'Loading'
+              customizationState.isEnabledWhenLoading == true
+              ? null
+              : (value) {
+                  customizationState.hasEnabled = value;
+                },
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_button_fullWidth_label,
+          value: customizationState.hasFullWidth,
+          onChanged: (value) {
+            customizationState.hasFullWidth = value;
+          },
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_common_onColoredBackground_label,
+          value: customizationState.hasOnColoredBox,
+          onChanged:
+              /// Specific case: OnColoredBox disabled if appearance is 'Negative'
+              customizationState.isOnColoredBoxDisabled == true
+              ? null
+              : (value) {
+                  customizationState.hasOnColoredBox = value;
+                },
+        ),
+        CustomizableChips<NavigationButtonLayoutEnum>(
+          title: NavigationButtonLayoutEnum.enumName(context),
+          options: customizationState.chevronState.list,
+          selectedOption: customizationState.selectedChevron,
+          getText: (option) => option.stringValue(context),
+          onSelected: (selectedOption) {
+            setState(() {
+              customizationState.selectedChevron = selectedOption;
+            });
+          },
+        ),
+        CustomizableChips<NavigationButtonEnumAppearance>(
+          title: NavigationButtonEnumAppearance.enumName(context),
+          options: customizationState.navigationAppearanceState.list,
+          selectedOption: customizationState.selectedNavigationAppearance,
+          getText: (option) => option.stringValue(context),
+          onSelected: (selectedOption) {
+            setState(() {
+              customizationState.selectedNavigationAppearance = selectedOption;
+            });
+          },
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_common_loader_label,
+          value: customizationState.hasLoader,
+          onChanged: (value) {
+            customizationState.hasLoader = value;
+          },
+        ),
+        CustomizableTextField(
+          title: context.l10n.app_components_common_label_label,
+          text: customizationState.textValue,
+          focusNode: labelFocus,
+          fieldType: FieldType.label,
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_common_skeleton_tech,
+          value: customizationState.hasSkeleton,
+          onChanged: (value) {
+            customizationState.hasSkeleton = value;
+          },
+        ),
+      ],
+    );
+  }
+}

@@ -1,0 +1,357 @@
+//
+// Software Name: OUDS Flutter
+// SPDX-FileCopyrightText: Copyright (c) Orange SA
+// SPDX-License-Identifier: MIT
+//
+// This software is distributed under the MIT license,
+// the text of which is available at https://opensource.org/license/MIT/
+// or see the "LICENSE" file for more details.
+//
+// Software description: Flutter library of reusable graphical components
+//
+import 'package:material_ui/material_ui.dart';
+import 'package:carbon_core/components/pin_code_input/digit_input/carbon_digit_input.dart';
+import 'package:carbon_core/components/pin_code_input/carbon_pin_code_input.dart';
+import 'package:carbon_flutter_demo/l10n/app_localizations.dart';
+import 'package:carbon_flutter_demo/main_app_bar.dart';
+import 'package:carbon_flutter_demo/ui/components/pin_code_input/pin_code_input_code_generator.dart';
+import 'package:carbon_flutter_demo/ui/components/pin_code_input/pin_code_input_customization.dart';
+import 'package:carbon_flutter_demo/ui/components/pin_code_input/pin_code_input_customization_utils.dart';
+import 'package:carbon_flutter_demo/ui/components/pin_code_input/pin_code_input_enum.dart';
+import 'package:carbon_flutter_demo/ui/theme/theme_controller.dart';
+import 'package:carbon_flutter_demo/ui/utilities/code.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_chips.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_section.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_switch.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_textfield.dart';
+import 'package:carbon_flutter_demo/ui/utilities/detail_screen_header.dart';
+import 'package:carbon_flutter_demo/ui/utilities/dismiss_keyboard.dart';
+import 'package:carbon_flutter_demo/ui/utilities/light_dark_box.dart';
+import 'package:carbon_flutter_demo/ui/utilities/reference_design_version_component.dart';
+import 'package:carbon_flutter_demo/ui/utilities/sheets_bottom/customize_bottom_sheet.dart';
+import 'package:carbon_theme_contract/carbon_component_version.dart';
+import 'package:provider/provider.dart';
+
+class PinCodeInputDemoScreen extends StatefulWidget {
+  final String? previousPageTitle;
+  const PinCodeInputDemoScreen({super.key, this.previousPageTitle});
+
+  @override
+  State<PinCodeInputDemoScreen> createState() => _PinCodeInputDemoScreenState();
+}
+
+class _PinCodeInputDemoScreenState extends State<PinCodeInputDemoScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return DismissKeyboard(
+      child: PinCodeInputCustomization(
+        child: CustomizeBottomSheet(
+          topBar: MainAppBar(
+            showBackButton: true,
+            title: context.l10n.app_components_pinCodeInput_label,
+            previousPageTitle: widget.previousPageTitle,
+          ),
+          title: context.l10n.app_common_customize_label,
+          customizationContent: const _CustomizationContent(),
+          body: const _Body(),
+        ),
+      ),
+    );
+  }
+}
+
+class _Body extends StatefulWidget {
+  const _Body();
+
+  @override
+  State<_Body> createState() => _BodyState();
+}
+
+class _BodyState extends State<_Body> {
+  @override
+  Widget build(BuildContext context) {
+    final themeController = Provider.of<ThemeController>(
+      context,
+      listen: false,
+    );
+    return DetailScreenDescription(
+      description: context.l10n.app_components_pinCodeInput_description_text,
+      widget: Column(
+        children: [
+          const _PinCodeInputDemo(),
+          SizedBox(
+            height: themeController.currentTheme
+                .spaceScheme(context)
+                .fixedMedium,
+          ),
+          Code(code: PinCodeInputCodeGenerator.updateCode(context)),
+          ReferenceDesignVersionComponent(
+            version: CarbonComponentVersion.pinCodeInput,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PinCodeInputDemo extends StatefulWidget {
+  const _PinCodeInputDemo();
+
+  @override
+  State<_PinCodeInputDemo> createState() => _PinCodeInputDemoState();
+}
+
+class _PinCodeInputDemoState extends State<_PinCodeInputDemo> {
+  List<TextEditingController> controllers = [];
+  CarbonPinCodeInputLength? _currentLength;
+
+  /// Initialises (or reinitialises) the controller list whenever the PIN
+  /// length changes. Previous controllers are disposed before recreation.
+  void _syncControllers(CarbonPinCodeInputLength length) {
+    if (_currentLength == length) return;
+    for (final c in controllers) {
+      c.dispose();
+    }
+    _currentLength = length;
+    controllers = List.generate(length.digits, (_) => TextEditingController());
+  }
+
+  @override
+  void dispose() {
+    for (var controller in controllers) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final customizationState = PinCodeInputCustomization.of(context)!;
+    final getLength = PinCodeInputCustomizationUtils.getLength(
+      customizationState.selectedPinCodeLength as Object,
+    );
+
+    _syncControllers(getLength);
+
+    return LightDarkBox(
+      hasConstrainedMaxWidthOption: true,
+      child: CarbonPinCodeInput(
+        controllers: controllers,
+        helperText:
+            customizationState.hasHelperText &&
+                customizationState.pinCodeHelperText.isNotEmpty
+            ? PinCodeInputCustomizationUtils.getPinCodeHelperText(
+                customizationState,
+              )
+            : null,
+        length: getLength,
+        errorText: customizationState.hasError
+            ? PinCodeInputCustomizationUtils.getPinCodeErrorText(
+                customizationState,
+              )
+            : null,
+        digitInputDecoration: CarbonDigitInputDecoration(
+          hintText: PinCodeInputCustomizationUtils.getPinCodePlaceholderText(
+            customizationState,
+          ),
+          hiddenCharacter: customizationState.hasHiddenCharacter,
+          isOutlined: customizationState.hasOutlined,
+          constrainedMaxWidth: customizationState.hasConstrainedMaxWidth
+              ? true
+              : false,
+          keyboardType: PinCodeInputCustomizationUtils.getKeyboardType(
+            customizationState.selectedKeyboardType,
+          ),
+        ),
+        skeleton: customizationState.hasSkeleton,
+        onEditingComplete: (value) async {
+          final errorLabel =
+              context.l10n.app_components_pinCodeInput_error_label;
+          final verificationErrorLabel =
+              context.l10n.app_components_pinCodeInput_verification_error_label;
+          await _handleCompleted(
+            context,
+            value,
+            PinCodeInputCustomizationUtils.getLength(
+              customizationState.selectedPinCodeLength as Object,
+            ).digits,
+            customizationState,
+            errorLabel,
+            verificationErrorLabel,
+          );
+        },
+        onChanged: (value) {
+          if (value.isEmpty || value.length < getLength.digits) {
+            customizationState.hasError = false;
+            return;
+          }
+        },
+      ),
+    );
+  }
+
+  Future<bool> _fakeVerify(String code) async {
+    await Future.delayed(Duration(milliseconds: 300));
+    return code == "1234" ||
+        code == "123456" ||
+        code == "12345678"; // demo logic
+  }
+
+  Future<void> _handleCompleted(
+    BuildContext context,
+    String value,
+    int digitLength,
+    PinCodeInputCustomizationState customizationState,
+    String errorLabel,
+    String verificationErrorLabel,
+  ) async {
+    final isValid = await _fakeVerify(value);
+
+    String errorText = "";
+    bool isError = false;
+
+    if (value.isEmpty || value.length != digitLength) {
+      errorText = errorLabel;
+      isError = true;
+    } else if (!isValid) {
+      errorText = verificationErrorLabel;
+      isError = true;
+    }
+
+    if (!mounted) return; // Check if widget is still mounted
+
+    setState(() {
+      customizationState.hasError = isError;
+      customizationState.pinCodeErrorText = errorText;
+    });
+  }
+}
+
+/// This widget represents the customization content section that appears in the bottom sheet
+class _CustomizationContent extends StatefulWidget {
+  const _CustomizationContent();
+
+  @override
+  State<_CustomizationContent> createState() => _CustomizationContentState();
+}
+
+/// This state class handles the customization options for the text input
+class _CustomizationContentState extends State<_CustomizationContent> {
+  late final FocusNode placeholderFocus;
+  late final FocusNode helperFocus;
+
+  @override
+  void initState() {
+    super.initState();
+    placeholderFocus = FocusNode();
+    helperFocus = FocusNode();
+  }
+
+  @override
+  void dispose() {
+    placeholderFocus.dispose();
+    helperFocus.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final customizationState = PinCodeInputCustomization.of(context)!;
+
+    return CustomizableSection(
+      children: [
+        CustomizableSwitch(
+          title: context.l10n.app_components_common_error_label,
+          value: customizationState.hasError,
+          onChanged:
+              customizationState.hasHelperText && !customizationState.hasError
+              ? null
+              : (value) {
+                  customizationState.hasError = value;
+                  value
+                      ? customizationState.pinCodeErrorText =
+                            context.l10n.app_components_pinCodeInput_error_label
+                      : customizationState.pinCodeErrorText = "";
+                },
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_common_helperText_label,
+          value: customizationState.hasHelperText,
+          onChanged: customizationState.hasError
+              ? null
+              : (value) {
+                  customizationState.hasHelperText = value;
+                },
+        ),
+        Visibility(
+          visible: customizationState.hasHelperText,
+          child: CustomizableTextField(
+            fieldEnable: !customizationState.hasError,
+            title: context.l10n.app_components_common_helperText_label,
+            text: customizationState.pinCodeHelperText,
+            focusNode: helperFocus,
+            fieldType: FieldType.helper,
+          ),
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_pinCodeInput_hidden_character_tech,
+          value: customizationState.hasHiddenCharacter,
+          onChanged: (value) {
+            customizationState.hasHiddenCharacter = value;
+          },
+        ),
+        CustomizableChips<PinCodeLengthEnum>(
+          title: PinCodeLengthEnum.enumName(context),
+          options: customizationState.pinCodeLengthState.list,
+          selectedOption: customizationState.selectedPinCodeLength,
+          getText: (option) => option.stringValue(context),
+          onSelected: (selectedOption) {
+            setState(() {
+              customizationState.selectedPinCodeLength = selectedOption;
+            });
+          },
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_common_outlined_label,
+          value: customizationState.hasOutlined,
+          onChanged: (value) {
+            customizationState.hasOutlined = value;
+          },
+        ),
+        CustomizableChips<PinCodeKeyboardTypeEnum>(
+          title: PinCodeKeyboardTypeEnum.enumName(context),
+          options: customizationState.pinCodeKeyboardTypeState.list,
+          selectedOption: customizationState.selectedKeyboardType,
+          getText: (option) => option.stringValue(context),
+          onSelected: (selectedOption) {
+            setState(() {
+              customizationState.selectedKeyboardType = selectedOption;
+            });
+          },
+        ),
+        CustomizableTextField(
+          title: context.l10n.app_components_common_placeholder_label,
+          text: customizationState.pinCodePlaceholderText,
+          focusNode: placeholderFocus,
+          fieldType: FieldType.placeholder,
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_common_constrainedMaxWidth_label,
+          value: customizationState.hasConstrainedMaxWidth,
+          onChanged: (value) {
+            setState(() {
+              customizationState.hasConstrainedMaxWidth = value;
+            });
+          },
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_common_skeleton_tech,
+          value: customizationState.hasSkeleton,
+          onChanged: (value) {
+            customizationState.hasSkeleton = value;
+          },
+        ),
+      ],
+    );
+  }
+}

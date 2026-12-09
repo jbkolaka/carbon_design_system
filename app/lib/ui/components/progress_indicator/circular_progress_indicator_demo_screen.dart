@@ -1,0 +1,356 @@
+//
+// Software Name: OUDS Flutter
+// SPDX-FileCopyrightText: Copyright (c) Orange SA
+// SPDX-License-Identifier: MIT
+//
+// This software is distributed under the MIT license,
+// the text of which is available at https://opensource.org/license/MIT/
+// or see the "LICENSE" file for more details.
+//
+// Software description: Flutter library of reusable graphical components
+//
+
+import 'package:material_ui/material_ui.dart';
+import 'package:carbon_core/components/progress_indicator/carbon_progress_indicator.dart';
+import 'package:carbon_flutter_demo/l10n/app_localizations.dart';
+import 'package:carbon_flutter_demo/main_app_bar.dart';
+import 'package:carbon_flutter_demo/ui/components/progress_indicator/progress_indicator_code_generator.dart';
+import 'package:carbon_flutter_demo/ui/components/progress_indicator/progress_indicator_customization.dart';
+import 'package:carbon_flutter_demo/ui/components/progress_indicator/progress_indicator_customization_utils.dart';
+import 'package:carbon_flutter_demo/ui/components/progress_indicator/progress_indicator_enum.dart';
+import 'package:carbon_flutter_demo/ui/theme/theme_controller.dart';
+import 'package:carbon_flutter_demo/ui/utilities/code.dart';
+import 'package:carbon_flutter_demo/ui/utilities/component/status_enum.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_chips.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_dropdown_menu.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_section.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_switch.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_textfield.dart';
+import 'package:carbon_flutter_demo/ui/utilities/detail_screen_header.dart';
+import 'package:carbon_flutter_demo/ui/utilities/dismiss_keyboard.dart';
+import 'package:carbon_flutter_demo/ui/utilities/light_dark_box.dart';
+import 'package:carbon_flutter_demo/ui/utilities/reference_design_version_component.dart';
+import 'package:carbon_flutter_demo/ui/utilities/sheets_bottom/customize_bottom_sheet.dart';
+import 'package:carbon_theme_contract/carbon_component_version.dart';
+import 'package:carbon_theme_contract/carbon_theme.dart';
+import 'package:provider/provider.dart';
+
+class CircularProgressIndicatorDemoScreen extends StatefulWidget {
+  final String? previousPageTitle;
+  const CircularProgressIndicatorDemoScreen({
+    super.key,
+    this.previousPageTitle,
+  });
+
+  @override
+  State<StatefulWidget> createState() =>
+      _CircularProgressIndicatorDemoScreenState();
+}
+
+class _CircularProgressIndicatorDemoScreenState
+    extends State<CircularProgressIndicatorDemoScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return DismissKeyboard(
+      child: ProgressIndicatorCustomization(
+        child: CustomizeBottomSheet(
+          topBar: MainAppBar(
+            showBackButton: true,
+            title: context
+                .l10n
+                .app_components_progressIndicator_circularProgressIndicator_tech,
+            previousPageTitle: widget.previousPageTitle,
+          ),
+          title: context.l10n.app_common_customize_label,
+          customizationContent: const _CustomizationContent(),
+          body: _Body(),
+        ),
+      ),
+    );
+  }
+}
+
+/// This widget represents the body of the screen where the circular progress indicator demo and code will be displayed
+class _Body extends StatefulWidget {
+  const _Body();
+
+  @override
+  State<_Body> createState() => _BodyState();
+}
+
+class _BodyState extends State<_Body> {
+  @override
+  Widget build(BuildContext context) {
+    ThemeController? themeController = Provider.of<ThemeController>(
+      context,
+      listen: false,
+    );
+    return DetailScreenDescription(
+      description: context
+          .l10n
+          .app_components_progressIndicator_circularProgressIndicator_description_text,
+      widget: Column(
+        children: [
+          _CircularProgressIndicatorDemo(),
+          SizedBox(
+            height: themeController.currentTheme
+                .spaceScheme(context)
+                .fixedMedium,
+          ),
+          Code(code: ProgressIndicatorCodeGenerator.updateCode(context)),
+          ReferenceDesignVersionComponent(
+            version: CarbonComponentVersion.circularProgressIndicator,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// This widget is now a StatefulWidget for the circular progress indicator demo.
+///
+/// Component [CircularProgressIndicator] demonstrates the behavior and functionality.
+class _CircularProgressIndicatorDemo extends StatefulWidget {
+  const _CircularProgressIndicatorDemo();
+
+  @override
+  State<_CircularProgressIndicatorDemo> createState() =>
+      _CircularProgressIndicatorDemoState();
+}
+
+class _CircularProgressIndicatorDemoState
+    extends State<_CircularProgressIndicatorDemo> {
+  ThemeController? themeController;
+  ProgressIndicatorCustomizationState? customizationState;
+
+  @override
+  Widget build(BuildContext context) {
+    customizationState = ProgressIndicatorCustomization.of(context);
+    themeController = Provider.of<ThemeController>(context, listen: true);
+
+    // Adding post-frame callback to update theme based on customization state
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      themeController?.setOnColoredSurface(customizationState?.hasOnColoredBox);
+    });
+
+    if (customizationState?.hasOnColoredBox == true) {
+      return ComponentDemoBox(
+        colored: customizationState?.hasOnColoredBox == true,
+        child: CarbonCircularProgressIndicator(
+          progressType: ProgressIndicatorCustomizationUtils.getProgressType(
+            customizationState!.selectedType,
+          ),
+          status: ProgressIndicatorCustomizationUtils.getStatus(
+            customizationState!.selectedStatus,
+          ),
+          value: ProgressIndicatorCustomizationUtils.getProgressValue(
+            customizationState!.value,
+          ),
+          track: customizationState!.hasTrack,
+          animated: customizationState!.hasAnimation,
+          gapSize: ProgressIndicatorCustomizationUtils.getGapSize(
+            customizationState!.selectedGapSize,
+          ),
+          helperText: ProgressIndicatorCustomizationUtils.getCircularHelperText(
+            customizationState!,
+          ),
+          semanticsLabel: customizationState!.hasHelperText
+              ? null
+              : context.l10n.app_components_progressIndicator_progress_a11y,
+        ),
+      );
+    } else {
+      return LightDarkBox(
+        child: CarbonCircularProgressIndicator(
+          progressType: ProgressIndicatorCustomizationUtils.getProgressType(
+            customizationState!.selectedType,
+          ),
+          status: ProgressIndicatorCustomizationUtils.getStatus(
+            customizationState!.selectedStatus,
+          ),
+          value: ProgressIndicatorCustomizationUtils.getProgressValue(
+            customizationState!.value,
+          ),
+          track: customizationState!.hasTrack,
+          animated: customizationState!.hasAnimation,
+          gapSize: ProgressIndicatorCustomizationUtils.getGapSize(
+            customizationState!.selectedGapSize,
+          ),
+          helperText: ProgressIndicatorCustomizationUtils.getCircularHelperText(
+            customizationState!,
+          ),
+          semanticsLabel: customizationState!.hasHelperText
+              ? null
+              : context.l10n.app_components_progressIndicator_progress_a11y,
+        ),
+      );
+    }
+  }
+}
+
+/// This widget represents the customization content section that appears in the bottom sheet
+class _CustomizationContent extends StatefulWidget {
+  const _CustomizationContent();
+
+  @override
+  State<_CustomizationContent> createState() => _CustomizationContentState();
+}
+
+/// This state class handles the customization options for the progress indicator
+class _CustomizationContentState extends State<_CustomizationContent> {
+  late final FocusNode progressFocus;
+  late final FocusNode helperFocus;
+
+  @override
+  void initState() {
+    super.initState();
+    progressFocus = FocusNode();
+    helperFocus = FocusNode();
+  }
+
+  @override
+  void dispose() {
+    progressFocus.dispose();
+    helperFocus.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ProgressIndicatorCustomizationState? customizationState =
+        ProgressIndicatorCustomization.of(context);
+    final theme = CarbonTheme.of(context).spaceScheme(context);
+
+    return CustomizableSection(
+      children: [
+        CustomizableChips<ProgressIndicatorEnumType>(
+          title: ProgressIndicatorEnumType.enumName(context),
+          options: customizationState!.typeState.list,
+          selectedOption: customizationState.selectedType,
+          getText: (option) => option.stringValue(context),
+          onSelected: (selectedOption) {
+            setState(() {
+              customizationState.selectedType = selectedOption;
+              customizationState.hasPercentage = false;
+            });
+          },
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_common_onColoredBackground_label,
+          value: customizationState.hasOnColoredBox,
+          onChanged: (value) {
+            customizationState.hasOnColoredBox = value;
+          },
+        ),
+        CustomizableTextField(
+          title: context.l10n.app_components_progressIndicator_progress_tech,
+          text: customizationState.value.toString(),
+          focusNode: progressFocus,
+          fieldType: FieldType.label,
+          fieldEnable:
+              customizationState.selectedType ==
+              ProgressIndicatorEnumType.determinate,
+          keyboardType: TextInputType.number,
+          suffixText: '%',
+          helperText: context
+              .l10n
+              .app_components_progressIndicator_progress_helper_label,
+        ),
+        CustomizationDropdownMenu<StatusEnum>(
+          label: StatusEnum.enumName(context),
+          options: customizationState.statusState.list,
+          disabledOptions: customizationState.hasOnColoredBox
+              ? customizationState.statusState.list
+              : null,
+          selectedItemIndex: customizationState.selectedIndex,
+          selectedOption: customizationState.selectedStatus,
+          getText: (option) => option.stringValue(context),
+          onSelectionChange: (value, index) {
+            setState(() {
+              customizationState.selectedStatus = value;
+              customizationState.selectedIndex = index;
+            });
+          },
+          itemLeadingIcons: customizationState.statusState.list.map((status) {
+            return () => Container(
+              width: theme.paddingBlockMedium,
+              height: theme.paddingBlockMedium,
+              decoration: BoxDecoration(
+                color:
+                    ProgressIndicatorCustomizationUtils.getProgressIndicatorStatusColor(
+                      context,
+                      status,
+                    ),
+                shape: BoxShape.rectangle,
+              ),
+            );
+          }).toList(),
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_progressIndicator_animated_tech,
+          value: customizationState.hasAnimation,
+          onChanged:
+              customizationState.selectedType ==
+                  ProgressIndicatorEnumType.determinate
+              ? (value) {
+                  customizationState.hasAnimation = value;
+                }
+              : null,
+        ),
+        CustomizableChips<ProgressIndicatorGapSizeEnum>(
+          title: ProgressIndicatorGapSizeEnum.enumName(context),
+          options: customizationState.gapSizeState.list,
+          selectedOption: customizationState.selectedGapSize,
+          getText: (option) => option.stringValue(context),
+          onSelected: (selectedOption) {
+            setState(() {
+              customizationState.selectedGapSize = selectedOption;
+            });
+          },
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_progressIndicator_track_tech,
+          value: customizationState.hasTrack,
+          onChanged: (value) {
+            setState(() {
+              customizationState.hasTrack = value;
+            });
+          },
+        ),
+        CustomizableSwitch(
+          title: context
+              .l10n
+              .app_components_progressIndicator_helperTextPercentage_tech,
+          value: customizationState.hasPercentage,
+          onChanged:
+              customizationState.selectedType ==
+                  ProgressIndicatorEnumType.determinate
+              ? (value) {
+                  customizationState.hasPercentage = value;
+                }
+              : null,
+        ),
+        CustomizableSwitch(
+          title: context
+              .l10n
+              .app_components_progressIndicator_helperTextLabel_tech,
+          value: customizationState.hasHelperText,
+          onChanged: (value) {
+            customizationState.hasHelperText = value;
+          },
+        ),
+        Visibility(
+          visible: customizationState.hasHelperText,
+          child: CustomizableTextField(
+            title: context
+                .l10n
+                .app_components_progressIndicator_helperTextLabel_tech,
+            text: customizationState.helperText,
+            focusNode: helperFocus,
+            fieldType: FieldType.helper,
+          ),
+        ),
+      ],
+    );
+  }
+}

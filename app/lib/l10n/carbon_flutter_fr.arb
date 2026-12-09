@@ -1,0 +1,194 @@
+{
+  "app_name": "DesignToolbox",
+
+  "@_common": {},
+  "app_common_back_a11y": "Retour",
+  "app_common_copyCode_a11y": "Copier le code",
+  "app_common_selected_a11y": "Sélectionné",
+  "app_common_unselected_a11y": "Non sélectionné",
+  "app_common_codeCopied_text": "Code copié dans le presse-papiers",
+  "app_common_collapsed_a11y": "Replié",
+  "app_common_expanded_a11y": "Déplié",
+  "app_common_customize_label": "Personnaliser",
+  "app_common_customizeChipList_a11y": "Liste de puces",
+  "app_common_customizeChipsHint_a11y": "Veuillez sélectionner une puce en naviguant parmi les options",
+
+
+  "@_top_bar": {},
+  "app_topBar_theme_button_a11y": "Changer le thème",
+  "app_topBar_themeSettings_button_a11y":"Changer les réglages du thème",
+  "app_topBar_darkMode_button_a11y": "Appliquer le mode sombre",
+  "app_topBar_lightMode_button_a11y": "Appliquer le mode clair",
+  "app_topBar_systemMode_button_a11y": "Appliquer le mode système",
+
+  "@_bottom_navigation": {},
+  "app_bottomBar_tokens_label": "Tokens",
+  "app_bottomBar_components_label": "Composants",
+  "app_bottomBar_about_label": "À propos",
+
+  "@_theme_dialog": {},
+  "app_themeDialog_label": "Changer le thème",
+
+  "@_theme_settings_dialog": {},
+  "app_themeSettingsDialog_apply_label": "Appliquer",
+  "app_themeSettingsDialog_cancel_label": "Annuler",
+  "app_themeSettingsDialog_label": "Changer les réglages du thème",
+  "app_themeSettingsDialog_roundedCornerButtons_label" :"Buttons avec coins arrondis",
+  "app_themeSettingsDialog_roundedCornerTextInputs_label" :"Text Inputs avec coins arrondis",
+  "app_themeSettingsDialog_roundedCornerAlertMessage_label" :"Message d’alerte à coins arrondis",
+  "app_themeSettingsDialog_roundedCornerCardItems_label" :"Éléments de card à coins arrondis",
+  "app_themeSettingsDialog_roundedCornerProgressIndicators_label" :"Progress indicators avec coins arrondis",
+
+  "@_tokens": {},
+  "app_tokens_viewCodeExample_label": "Voir l'exemple de code du token",
+
+  "@_token_color": {},
+  "app_tokens_color_description_text": "La couleur renforce notre identité de marque et garantit une expérience utilisateur cohérente sur tous nos produits. Les tokens sémantiques décrits ici sont ceux à utiliser lors du développement d'une application mobile.",
+
+  "@_token_elevation": {},
+  "app_tokens_elevation_description_text": "L'élévation est utilisée pour donner une impression de distance entre les surfaces, ajoutant ainsi de la profondeur à nos designs.",
+
+  "@_token_opacity": {},
+  "app_tokens_opacity_description_text": "L'opacité peut aider à distinguer les éléments en premier plan de ceux en arrière-plan, rendant le contenu plus lisible et les actions importantes plus visibles.",
+
+  "@_token_typography": {},
+  "app_tokens_typography_description_text": "La typographie est notre système de polices et de styles de texte. Elle améliore la communication et renforce l'identité de la marque.",
+
+  "@_token_border": {},
+  "app_tokens_border_description_text": "Les bordures servent à définir la couleur des traits dans les composants, ainsi que la couleur des lignes de séparation des composants tels que les tableaux.",
+
+
+  "@_components_bottom_sheet": {},
+  "app_components_bottomSheet_description_text": "Les bottom sheets affichent du contenu secondaire ancré en bas de l'écran.",
+  "app_components_bottomSheet_sheetContent_text": "Contenu de la bottom sheet.\n\nLorem ipsum dolor sit amet, consectetur adipiscing elit. Donec bibendum erat vel lectus bibendum ultricies. Fusce non vestibulum nibh, sed fermentum purus. Quisque at dui ipsum. Sed maximus nibh vel vestibulum aliquam. Donec porta quam blandit elit ultrices, eget rhoncus mauris faucibus. Duis a elit sit amet tellus aliquam pellentesque. Sed in felis quis ex lacinia suscipit. Vestibulum vel tempus ante, sit amet viverra sem. Proin venenatis urna sit amet tristique consequat. Phasellus ultricies odio non risus vulputate, vel pulvinar sapien pretium. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Proin suscipit purus augue, aliquet finibus libero malesuada eu. Nulla non magna mi.",
+  "app_components_bottomSheet_standardBottomSheet_description_text": "Les bottom sheets standards coexistent avec le contenu de l'écran principal, permettant aux utilisateurs d'interagir simultanément avec les deux.",
+  "app_components_bottomSheet_standardBottomSheet_collapse_label": "Replier",
+  "app_components_bottomSheet_modalBottomSheet_description_text": "La bottom sheet modale affiche un contenu qui bloque temporairement toute interaction avec l'écran principal.",
+  "app_components_bottomSheet_modalBottomSheet_close_label": "Fermer",
+
+  "@_components_button": {},
+  "app_components_button_description_text": "Un Button (ou bouton) est un élément d'interface utilisateur qui déclenche une action ou un événement, et sert à lancer des tâches ou à confirmer une action.",
+  "app_components_button_navigationButton_description_text": "Un Navigation bouton (ou button de navigation) est un élément d’interface utilisateur qui permet de naviguer entre différentes pages au sein d’une interface multipage. Le Navigation button est généralement organisé dans une séquence afin d’indiquer la position actuelle de l’utilisateur et de fournir des contrôles permettant d’accéder à la page précédente, suivante ou à des pages spécifiques.",
+  "app_components_button_navigationButton_chevron_next_a11y":"Page suivante",
+  "app_components_button_navigationButton_chevron_previous_a11y":"Page précédente",
+
+  "@_components_checkbox": {},
+  "app_components_checkbox_description_text": "Une Checkbox (ou case à cocher) est un élément d'interface utilisateur qui permet de sélectionner plusieurs options parmi un ensemble de choix non exclusifs.",
+
+  "@_components_divider": {},
+  "app_components_divider_description_text": "Un Divider (ou séparateur) est un élément d'interface utilisateur qui permet de structurer le contenu en séparant visuellement les zones de contenu.",
+
+  "@_components_radio_button": {},
+  "app_components_radioButton_description_text": "Un Radio button (ou bouton radio) est un élément d'interface utilisateur qui permet de sélectionner une seule option parmi un ensemble de choix mutuellement exclusifs.",
+
+  "@_components_skeleton": {},
+  "app_components_skeleton_description_text": "Un Skeleton (ou squelette) est un élément d'interface utilisateur qui affiche une forme animée servant de repère visuel pendant le chargement du contenu.",
+
+  "@_components_switch": {},
+  "app_components_switch_description_text": "Un Switch (ou interrupteur) est un élément d'interface utilisateur qui permet de basculer entre deux états, généralement « Marche » et « Arrêt », et qui sert à activer ou désactiver des fonctionnalités, des options ou des paramètres.",
+  "app_components_switch_switch_a11y": "Description du contenu de l'interrupteur",
+
+  "@_components_alert": {},
+  "app_components_alert_description_text": "Les composants d'alerte sont des éléments d'interface utilisateur qui affichent des informations, des retours système ou des changements d'état.",
+  "app_components_alert_alertMessage_description_text": "Un Alert message (ou message d'alerte) est un élément d'interface utilisateur qui affiche des informations système, des changements d'état ou une action requise; le tout grâce à une communication détaillée, visible, persistante et exploitable.",
+  "app_components_alert_inlineAlert_description_text": "Une Inline alert est un élément d'interface utilisateur léger, placé dans le flux de contenu, qui affiche des informations, des commentaires système et des changements d'état au moyen d'une communication courte, visible, persistante et non exploitable.",
+
+  "@_components_badge": {},
+  "app_components_badge_description_text": "Un Badge est un élément d'interface utilisateur qui met en évidence les notifications système, l'état ou la catégorisation d'une information, uniquement par le biais de la couleur.",
+  "app_components_badge_notification_label_a11y": "Notification",
+  "app_components_badge_success_label_a11y": "Succès",
+  "app_components_badge_important_label_a11y": "Important",
+  "app_components_badge_info_label_a11y": "Information",
+  "app_components_badge_warning_label_a11y": "Avertissement",
+  "app_components_badge_negative_label_a11y": "Erreur",
+
+  "@_components_chip": {},
+  "app_components_chip_description_text": "Un Chip aide les utilisateurs à saisir des informations, faire des sélections, filtrer du contenu ou déclencher des actions.",
+  "app_components_chip_suggestionChip_description_text": "Un suggestion chip est un petit élément d'interface utilisé pour présenter des options recommandées ou prédictives basées sur la saisie ou le contexte de l'utilisateur. Souvent trouvée dans les barres de recherche, formulaires ou interfaces de messagerie, elle aide l'utilisateur à sélectionner rapidement parmi des suggestions pertinentes. Elle n'est généralement pas sélectionnée par défaut et peut être tapée ou cliquée pour appliquer la suggestion, simplifiant la saisie et améliorant l'utilisabilité.",
+  "app_components_chip_filterChip_description_text": "Un filter chip est un petit élément d'interface utilisé dans un système de conception pour représenter une option de filtre qui peut être sélectionnée ou désélectionnée par l'utilisateur. Elle permet de préciser le contenu ou les données en appliquant un ou plusieurs filtres de manière visuelle et interactive.",
+
+  "@_components_tag": {},
+  "app_components_tag_description_text": "Un Tag (ou étiquette) est un élément d'interface utilisateur qui affiche de courtes informations telles qu'un libellé, un mot-clé ou une catégorie.",
+  "app_components_inputTag_description_text": "Un Input Tag (ou étiquette de saisie) est un élément d'interface utilisateur qui permettant de saisir plusieurs valeurs, chacune étant représentée par une étiquette. Lorsque l'utilisateur saisit et valide des valeurs (généralement en appuyant sur Entrée, virgule ou tabulation), chaque valeur est transformée en une étiquette. Le champ de saisie est souvent utilisé pour ajouter des libellés, des catégories ou des participants.",
+
+  "@_components_text_input": {},
+  "app_components_textInput_description_text": "Un Text input (ou champ de saisie de texte) est un élément d'interface utilisateur qui permet de saisir, de modifier ou de sélectionner une seule ligne de données textuelles, telles que des noms, des adresses électroniques ou des requêtes de recherche.",
+  "app_components_textInput_trailingAction_a11y": "Description du contenu de l'action de fin",
+
+  "@_components_phone_number_input": {},
+  "app_components_phoneNumberInput_description_text": "Un Phone Number (ou champ de saisie de numéro de téléphone) est un élément d’interface utilisateur qui permet de saisir et de valider des numéros de téléphone au format international.",
+
+  "@_components_link": {},
+  "app_components_link_description_text": "Un Link (ou lien) est un élément d'interface utilisateur qui permet de naviguer d'un emplacement à un autre, que ce soit au sein de la même page, entre différentes pages de la même ressource ou vers une ressource externe.",
+
+  "@_components_list_item": {},
+  "app_components_listItem_description_text": "L'élément de liste est un composant d'interface utilisateur qui affiche une unité d'information dans une ligne interactive ou non interactive, au sein d'une liste structurée.\n L'élément de carte est un composant d'interface utilisateur qui affiche une unité d'information dans une carte interactive ou non interactive, au sein d'une disposition en cartes ou de manière indépendante.",
+  "app_components_listItem_static_description_text": "L'élément de liste statique est un composant d'interface utilisateur qui affiche une unité d'information dans une ligne horizontale non interactive au sein d'une liste structurée, et ne permet pas de naviguer, de déclencher des actions ou d'avoir des états interactifs.",
+  "app_components_listItem_cardItem_description_text": "L'élément de carte statique est un composant d'interface utilisateur qui affiche une unité d'information dans une carte autonome et non interactive, qui ne permet pas de naviguer, de déclencher des actions ou d'avoir des états interactifs.",
+  "app_components_listItem_smallCardItem_description_text": "Une variante carte compacte de l'élément de liste pour les résumés en lecture seule.",
+  "app_components_listItem_smallListItem_description_text": "Un élément de liste compact pour les présentations de contenu réduites.",
+  "app_components_listItem_icon_a11y": "Description de l'icône",
+  "app_components_listItem_image_a11y": "Description de l'image",
+  "app_components_listItem_avatarBadge_label": "Badge sur l'avatar",
+  "app_components_listItem_iconBadge_label": "Badge sur l'icône",
+  "app_components_listItem_contentExampleAlert_label": "Exemple de contenu",
+  "app_components_listItem_contentExampleAlert_description": "Utilisez Content pour un contenu personnalisé qui ne peut pas être représenté par un autre élément existant.\nContent offre de la flexibilité pour des besoins produit spécifiques, mais il doit rester une exception et non la solution par défaut.",
+  "app_components_listItem_contentConfiguration_label": "Contenu",
+  "app_components_listItem_globalConfiguration_label": "Global",
+  "app_components_listItem_labelsConfiguration_label": "Étiquettes",
+
+  "@_components_password_input": {},
+  "app_components_passwordInput_description_text": "Un Password input (ou champ de saisie de mot de passe) est un élément d'interface utilisateur qui permet de capturer de manière sécurisée et confidentielle le mot de passe d'un utilisateur.",
+
+  "@_components_pin_code_input": {},
+  "app_components_pinCodeInput_description_text": "Un PIN code input (ou champ de saisie de code PIN) est un élément d'interface utilisateur qui permet de capturer des codes numériques courts et de longueur fixe, généralement à des fins d'authentification ou de confirmation, tels qu'un numéro d'identification personnel (PIN) à quatre, six ou huit chiffres.",
+
+  "@_components_progress_indicator": {},
+  "app_components_progressIndicator_description_text": "Un Progress indicator affiche l'avancement d'une tâche et fournit un retour visuel. Il peut afficher une valeur précise (déterminée) ou simplement indiquer qu'une action est en cours (indéterminée).",
+  "app_components_progressIndicator_circularProgressIndicator_description_text": "Un Circular progress indicator permet de visualiser la progression d'une tâche à l'aide d'un cercle. Il est particulièrement utile lorsque la concentration visuelle est nécessaire ou lorsque l'espace est limité.",
+  "app_components_progressIndicator_linearProgressIndicator_description_text" : "Un Linear progress indicator affiche l'avancement d'une tâche à l'aide d'une ligne horizontale. Il est particulièrement adapté à une utilisation dans les mises en page pour visualiser la progression.",
+  "app_components_progressIndicator_progress_a11y": "Téléchargement du fichier",
+  "app_components_progressIndicator_progress_helper_label": "Saisissez une valeur comprise entre 0 et 100",
+
+  "@_components_navigation_bar": {},
+  "app_components_navigationBar_description_text": "Une Bottom bar (ou barre inférieure) permet d'accéder aux principales destinations d'une application grâce à 3 à 5 onglets permanents. Chaque destination est représentée par une icône et, éventuellement, par un libellé textuel.",
+  "app_components_navigationBar_badge_count_a11y": "{count, plural, =1 {1 notification non lue} other {{count} notifications non lues}}",
+  "@app_components_navigationBar_badge_count_a11y": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "app_components_navigationBar_badge_dot_a11y": "Notification non lue",
+
+  "@_components_topAppBar": {},
+  "app_components_topAppBar_description_text": "L'app bar (ou barre d'application) est un composant situé en haut de l'ecran qui affiche le titre et donne accès aux actions principales et aux éléments de navigation.",
+
+  "@_components_typography": {},
+  "app_components_typography_description_text": "Les composants de typographie offrent un système complet de styles de texte pour créer des hiérarchies claires et des interfaces lisibles.",
+  "app_components_typography_display_description_text": "Display (ou l'affichage) est un élément d'interface utilisateur qui stylise la typographie pour un contenu percutant comme les pages de destination, les campagnes marketing et les messages clés.",
+  "app_components_typography_heading_description_text": "Heading (ou le titre) est un élément d'interface utilisateur qui stylise la typographie pour structurer le contenu et définir la hiérarchie de l'information au sein d'une interface.",
+  "app_components_typography_body_description_text": "Body (ou le corps) du texte est un élément d'interface utilisateur qui stylise la typographie pour le contenu textuel courant comme les paragraphes, descriptions et messages informatifs.",
+  "app_components_typography_label_description_text": "Label (ou l'étiquette) est un élément d'interface utilisateur qui stylise la typographie pour des composants d'interface compacts tels que les boutons, les champs de formulaire, les badges et autres petits éléments.",
+  "app_components_typography_code_description_text": "Code (ou l'élément de code) est un élément d'interface utilisateur qui stylise la typographie pour le contenu technique comme les extraits de code, commandes, valeurs système et identifiants.",
+  "app_components_typography_headingAndDisplayText_annotatedText_text": "Texte affiché avec [couleur:contentBrandPrimary]",
+  "app_components_typography_bodyAndLabelText_annotatedText_text": "Compte [créé avec succès:contentStatusPositive] créé ",
+
+  "@_about_screen": {},
+  "app_about_name_label": "Boîte à outils du système de conception",
+  "app_about_tokensVersion_label": "Version des tokens %s",
+  "app_about_privacyPolicy_label": "Politique de confidentialité",
+  "app_about_legalInformation_label": "Informations légales",
+  "app_about_materialComponents_label": "Composants Material 3",
+  "app_about_changelog_label": "Journal des modifications",
+  "app_about_appSettings_label": "Ouvrir les paramètres de l'application",
+  "app_about_details_themeCoreVersion": "Version de la bibliothèque de tokens core Carbon :",
+  "app_about_details_whiteThemeVersion": "Version du thème Carbon White :",
+  "app_about_details_g10ThemeVersion": "Version du thème Carbon Gray 10 :",
+  "app_about_details_g90ThemeVersion": "Version du thème Carbon Gray 90 :",
+  "app_about_details_g100ThemeVersion": "Version du thème Carbon Gray 100 :",
+  "app_about_details_androidCoreVersion": "Version de la bibliothèque de tokens core Android :",
+  "app_about_details_androidSystemVersion": "Version de la bibliothèque de tokens système Android :"
+
+}

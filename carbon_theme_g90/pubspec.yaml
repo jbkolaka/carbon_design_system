@@ -1,0 +1,43 @@
+name: carbon_theme_g90
+description: 'Carbon Gray 90 (Dark) theme implementation for Carbon Design System Flutter.'
+version: 1.0.0
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.35.0'
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  carbon_core: ^1.0.0
+  carbon_theme_contract: ^1.0.0
+  carbon_global_raw_tokens: ^1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  assets:
+    - assets/
+    - assets/component/alert/
+    - assets/component/checkbox/
+    - assets/component/chip/
+    - assets/component/badge-icon/
+    - assets/component/bullet-list/
+    - assets/component/button/
+    - assets/component/link/
+    - assets/component/radio-button/
+    - assets/component/switch/
+    - assets/component/tag/
+    - assets/component/typography/
+    - assets/component/list-item/
+    - assets/communication/accessibility/
+    - assets/communication/security-and-safety/
+    - assets/functional/social-and-engagement/
+    - assets/functional/settings-and-tools/
+    - assets/functional/navigation/

@@ -1,0 +1,195 @@
+/*
+ * // Software Name: OUDS Flutter
+ * // SPDX-FileCopyrightText: Copyright (c) Orange SA
+ * // SPDX-License-Identifier: MIT
+ * //
+ * // This software is distributed under the MIT license,
+ * // the text of which is available at https://opensource.org/license/MIT/
+ * // or see the "LICENSE" file for more details.
+ * //
+ * // Software description: Flutter library of reusable graphical components
+ * //
+ */
+
+import 'package:material_ui/material_ui.dart';
+import 'package:carbon_core/components/navigation/carbon_bottom_bar.dart';
+import 'package:carbon_flutter_demo/l10n/app_localizations.dart';
+import 'package:carbon_flutter_demo/main_app_bar.dart';
+import 'package:carbon_flutter_demo/ui/components/navigation/navigation_bar_code_generator.dart';
+import 'package:carbon_flutter_demo/ui/components/navigation/navigation_bar_customization.dart';
+import 'package:carbon_flutter_demo/ui/components/navigation/navigation_bar_customization_utils.dart';
+import 'package:carbon_flutter_demo/ui/components/navigation/navigation_bar_enum.dart';
+import 'package:carbon_flutter_demo/ui/theme/theme_controller.dart';
+import 'package:carbon_flutter_demo/ui/utilities/code.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_chips.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_section.dart';
+import 'package:carbon_flutter_demo/ui/utilities/detail_screen_header.dart';
+import 'package:carbon_flutter_demo/ui/utilities/light_dark_box.dart';
+import 'package:carbon_flutter_demo/ui/utilities/reference_design_version_component.dart';
+import 'package:carbon_flutter_demo/ui/utilities/sheets_bottom/customize_bottom_sheet.dart';
+import 'package:carbon_theme_contract/carbon_component_version.dart';
+import 'package:provider/provider.dart';
+
+/// This screen displays a navigation bar demo and allows customization of NavigationBar properties
+class NavigationBarDemoScreen extends StatefulWidget {
+  final bool indeterminate;
+  final String? previousPageTitle;
+  const NavigationBarDemoScreen({
+    super.key,
+    this.indeterminate = false,
+    this.previousPageTitle,
+  }); // Default value set to false
+
+  @override
+  State<NavigationBarDemoScreen> createState() =>
+      _NavigationBarDemoScreenState();
+}
+
+class _NavigationBarDemoScreenState extends State<NavigationBarDemoScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return NavigationBarCustomization(
+      child: CustomizeBottomSheet(
+        topBar: MainAppBar(
+          showBackButton: true,
+          title: context.l10n.app_components_navigationBar_label,
+          previousPageTitle: widget.previousPageTitle,
+        ),
+        title: context.l10n.app_common_customize_label,
+        customizationContent: const _CustomizationContent(),
+        body: SafeArea(child: _Body()),
+      ),
+    );
+  }
+}
+
+class _Body extends StatefulWidget {
+  @override
+  State<_Body> createState() => _BodyState();
+}
+
+class _BodyState extends State<_Body> {
+  @override
+  Widget build(BuildContext context) {
+    ThemeController? themeController = Provider.of<ThemeController>(
+      context,
+      listen: false,
+    );
+    return DetailScreenDescription(
+      description: context.l10n.app_components_navigationBar_description_text,
+      widget: Column(
+        children: [
+          _NavigationBarDemo(),
+          SizedBox(
+            height: themeController.currentTheme
+                .spaceScheme(context)
+                .fixedMedium,
+          ),
+          Code(code: NavigationBarCodeGenerator.updateCode(context)),
+          ReferenceDesignVersionComponent(
+            version: CarbonComponentVersion.navigationBar,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// This widget is now a StatefulWidget for the NavigationBar demo.
+///
+/// Component [_NavigationBarDemo] demonstrates the behavior and functionality of a NavigationBar.
+class _NavigationBarDemo extends StatefulWidget {
+  @override
+  State<_NavigationBarDemo> createState() => _NavigationBarDemoState();
+}
+
+class _NavigationBarDemoState extends State<_NavigationBarDemo> {
+  ThemeController? themeController;
+
+  NavigationBarCustomizationState? customizationState;
+  int _selectedIndex = 0; // 🔥 ÉTAT UNIQUE
+
+  void _onTabSelected(int index) {
+    setState(() {
+      _selectedIndex = index;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    customizationState = NavigationBarCustomization.of(context);
+    themeController = Provider.of<ThemeController>(context, listen: true);
+    final items = NavigationBarCustomizationUtils.buildItems(
+      context: context,
+      themeController: themeController!,
+      customizationState: customizationState!,
+      itemCount: customizationState!.itemSelected,
+    );
+    return LightDarkBox(
+      child: CarbonBottomBar(
+        selectedIndex: _selectedIndex,
+        onDestinationSelected: _onTabSelected,
+        translucent: false,
+        destinations: items.take(customizationState!.itemSelected).toList(),
+      ),
+    );
+  }
+}
+
+/// This widget represents the customization content section that appears in the bottom sheet
+class _CustomizationContent extends StatefulWidget {
+  const _CustomizationContent();
+
+  @override
+  State<_CustomizationContent> createState() => _CustomizationContentState();
+}
+
+/// This state class handles the customization options for the Badge
+class _CustomizationContentState extends State<_CustomizationContent> {
+  late final FocusNode labelFocus;
+
+  @override
+  void initState() {
+    super.initState();
+    labelFocus = FocusNode();
+  }
+
+  @override
+  void dispose() {
+    labelFocus.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final NavigationBarCustomizationState? customizationState =
+        NavigationBarCustomization.of(context);
+    var badgeType = customizationState!.itemBadgeState.list;
+    return CustomizableSection(
+      children: [
+        CustomizableChips<int>(
+          title: context.l10n.app_components_navigationBar_itemCount_label,
+          options: NavigationBarCustomizationUtils.itemCountOptions,
+          selectedOption: customizationState.itemSelected,
+          getText: (option) => option.toString(),
+          onSelected: (selectedOption) {
+            setState(() {
+              customizationState.itemSelected = selectedOption;
+            });
+          },
+        ),
+        CustomizableChips<ItemBadge>(
+          title: ItemBadge.enumName(context),
+          options: badgeType,
+          selectedOption: customizationState.selectedItemBadge,
+          getText: (option) => option.stringValue(context),
+          onSelected: (selectedOption) {
+            setState(() {
+              customizationState.selectedItemBadge = selectedOption;
+            });
+          },
+        ),
+      ],
+    );
+  }
+}
