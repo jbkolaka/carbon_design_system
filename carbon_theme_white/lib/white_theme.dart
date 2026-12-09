@@ -22,32 +22,62 @@ import 'package:carbon_theme_contract/theme/tokens/semantic/carbon_opacity_seman
 import 'package:carbon_theme_contract/theme/tokens/semantic/carbon_size_semantic_tokens.dart';
 import 'package:carbon_theme_contract/theme/tokens/semantic/carbon_space_semantic_tokens.dart';
 import 'package:carbon_theme_white/components/white_accordion_tokens.dart';
+import 'package:carbon_theme_white/components/white_aiLabel_tokens.dart';
 import 'package:carbon_theme_white/components/white_alertMessage_tokens.dart';
 import 'package:carbon_theme_white/components/white_alert_tokens.dart';
 import 'package:carbon_theme_white/components/white_badge_tokens.dart';
 import 'package:carbon_theme_white/components/white_bar_tokens.dart';
+import 'package:carbon_theme_white/components/white_breadcrumb_tokens.dart';
 import 'package:carbon_theme_white/components/white_bulletList_tokens.dart';
 import 'package:carbon_theme_white/components/white_buttonMono_tokens.dart';
 import 'package:carbon_theme_white/components/white_button_tokens.dart';
 import 'package:carbon_theme_white/components/white_card_tokens.dart';
+import 'package:carbon_theme_white/components/white_chart_tokens.dart';
 import 'package:carbon_theme_white/components/white_checkbox_tokens.dart';
 import 'package:carbon_theme_white/components/white_chip_tokens.dart';
+import 'package:carbon_theme_white/components/white_codeSnippet_tokens.dart';
+import 'package:carbon_theme_white/components/white_containedList_tokens.dart';
+import 'package:carbon_theme_white/components/white_contentSwitcher_tokens.dart';
+import 'package:carbon_theme_white/components/white_dataTable_tokens.dart';
+import 'package:carbon_theme_white/components/white_datePicker_tokens.dart';
 import 'package:carbon_theme_white/components/white_divider_tokens.dart';
+import 'package:carbon_theme_white/components/white_dropdown_tokens.dart';
+import 'package:carbon_theme_white/components/white_fileUpload_tokens.dart';
 import 'package:carbon_theme_white/components/white_icon_tokens.dart';
+import 'package:carbon_theme_white/components/white_inlineLoading_tokens.dart';
 import 'package:carbon_theme_white/components/white_inputTag_tokens.dart';
 import 'package:carbon_theme_white/components/white_linkMono_tokens.dart';
 import 'package:carbon_theme_white/components/white_link_tokens.dart';
 import 'package:carbon_theme_white/components/white_listItem_tokens.dart';
+import 'package:carbon_theme_white/components/white_list_tokens.dart';
+import 'package:carbon_theme_white/components/white_loading_tokens.dart';
+import 'package:carbon_theme_white/components/white_mdWriter_tokens.dart';
+import 'package:carbon_theme_white/components/white_menu_tokens.dart';
+import 'package:carbon_theme_white/components/white_modal_tokens.dart';
+import 'package:carbon_theme_white/components/white_notification_tokens.dart';
+import 'package:carbon_theme_white/components/white_pagination_tokens.dart';
 import 'package:carbon_theme_white/components/white_pinCodeInput_tokens.dart';
+import 'package:carbon_theme_white/components/white_popover_tokens.dart';
+import 'package:carbon_theme_white/components/white_progressBar_tokens.dart';
 import 'package:carbon_theme_white/components/white_progressIndicatorMono_tokens.dart';
 import 'package:carbon_theme_white/components/white_progressIndicator_tokens.dart';
 import 'package:carbon_theme_white/components/white_radioButton_tokens.dart';
+import 'package:carbon_theme_white/components/white_resizeHandle_tokens.dart';
+import 'package:carbon_theme_white/components/white_search_tokens.dart';
+import 'package:carbon_theme_white/components/white_select_tokens.dart';
 import 'package:carbon_theme_white/components/white_skeleton_tokens.dart';
+import 'package:carbon_theme_white/components/white_slider_tokens.dart';
+import 'package:carbon_theme_white/components/white_stepProgressIndicator_tokens.dart';
+import 'package:carbon_theme_white/components/white_structuredList_tokens.dart';
 import 'package:carbon_theme_white/components/white_switch_tokens.dart';
+import 'package:carbon_theme_white/components/white_tabs_tokens.dart';
 import 'package:carbon_theme_white/components/white_tag_tokens.dart';
 import 'package:carbon_theme_white/components/white_textArea_tokens.dart';
 import 'package:carbon_theme_white/components/white_textInput_tokens.dart';
+import 'package:carbon_theme_white/components/white_tile_tokens.dart';
+import 'package:carbon_theme_white/components/white_treeView_tokens.dart';
 import 'package:carbon_theme_white/components/white_typography_tokens.dart';
+import 'package:carbon_theme_white/components/white_uiShell_tokens.dart';
 import 'package:carbon_theme_white/white_typography.dart';
 import 'package:carbon_theme_white/material/white_material_color_tokens.dart';
 import 'package:carbon_theme_white/semantic/white_border_semantic_tokens.dart';
@@ -218,32 +248,62 @@ class WhiteTheme implements CarbonThemeContract {
     final providers = providersTokens(context);
     return CarbonComponentsTokens(
       accordion: WhiteAccordionTokens(providers),
+      aiLabel: WhiteAiLabelTokens(providers),
       alert: WhiteAlertTokens(providers),
       alertMessage: WhiteAlertMessageTokens(providers),
       badge: WhiteBadgeTokens(providers),
       bar: WhiteBarTokens(providers),
+      breadcrumb: WhiteBreadcrumbTokens(providers),
       bulletList: WhiteBulletListTokens(providers),
       button: WhiteButtonTokens(providers),
       buttonMono: WhiteButtonMonoTokens(providers),
       card: WhiteCardTokens(providers),
+      chart: WhiteChartTokens(providers),
       checkbox: WhiteCheckboxTokens(providers),
       chip: WhiteChipTokens(providers),
+      codeSnippet: WhiteCodeSnippetTokens(providers),
+      containedList: WhiteContainedListTokens(providers),
+      contentSwitcher: WhiteContentSwitcherTokens(providers),
+      dataTable: WhiteDataTableTokens(providers),
+      datePicker: WhiteDatePickerTokens(providers),
       divider: WhiteDividerTokens(providers),
+      dropdown: WhiteDropdownTokens(providers),
+      fileUpload: WhiteFileUploadTokens(providers),
       icon: WhiteIconTokens(providers),
+      inlineLoading: WhiteInlineLoadingTokens(providers),
       inputTag: WhiteInputTagTokens(providers),
       link: WhiteLinkTokens(providers),
       linkMono: WhiteLinkMonoTokens(providers),
+      list: WhiteListTokens(providers),
       controlListItem: WhiteListItemTokens(providers),
+      loading: WhiteLoadingTokens(providers),
+      mdWriter: WhiteMdWriterTokens(providers),
+      menu: WhiteMenuTokens(providers),
+      modal: WhiteModalTokens(providers),
+      notification: WhiteNotificationTokens(providers),
+      pagination: WhitePaginationTokens(providers),
       pinCodeInput: WhitePinCodeInputTokens(providers),
+      popover: WhitePopoverTokens(providers),
+      progressBar: WhiteProgressBarTokens(providers),
       progressIndicator: WhiteProgressIndicatorTokens(providers),
       progressIndicatorMono: WhiteProgressIndicatorMonoTokens(providers),
       radioButton: WhiteRadioButtonTokens(providers),
+      resizeHandle: WhiteResizeHandleTokens(providers),
+      search: WhiteSearchTokens(providers),
+      select: WhiteSelectTokens(providers),
       skeleton: WhiteSkeletonTokens(providers),
+      slider: WhiteSliderTokens(providers),
+      stepProgressIndicator: WhiteStepProgressIndicatorTokens(providers),
+      structuredList: WhiteStructuredListTokens(providers),
       switchButton: WhiteSwitchTokens(providers),
+      tabs: WhiteTabsTokens(providers),
       tag: WhiteTagTokens(providers),
       textArea: WhiteTextAreaTokens(providers),
       textInput: WhiteTextInputTokens(providers),
+      tile: WhiteTileTokens(providers),
+      treeView: WhiteTreeViewTokens(providers),
       typography: WhiteTypographyTokens(providers),
+      uiShell: WhiteUiShellTokens(providers),
     );
   }
 

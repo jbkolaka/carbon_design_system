@@ -17,6 +17,8 @@ dependencies:
     sdk: flutter
   intl: ^0.20.2
   flutter_svg: ^2.2.3
+  vector_math: ^2.2.0
+  web: ^1.1.0
   carbon_theme_contract: ^1.0.0
   carbon_accessibility_plugin: ^0.1.0
   dlibphonenumber: ^1.1.51
@@ -30,5 +32,6 @@ dev_dependencies:
 flutter:
   assets:
     - assets/flags/
+    - assets/icons/16/
   uses-material-design: true
   generate: true

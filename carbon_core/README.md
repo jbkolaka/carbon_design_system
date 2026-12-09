@@ -2,6 +2,8 @@
 
 Contains the main UI components, localization resources, and assets for Carbon Design System Flutter.
 
+All components are located under `package:carbon_core/components/` and integrate directly with `CarbonTheme` from `carbon_theme_contract`.
+
 ## Other Carbon Libraries
 
 - **carbon_theme_contract**: Contains the theme contract, schemes, and semantic/component token interfaces.

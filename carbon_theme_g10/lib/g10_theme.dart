@@ -22,32 +22,62 @@ import 'package:carbon_theme_contract/theme/tokens/semantic/carbon_opacity_seman
 import 'package:carbon_theme_contract/theme/tokens/semantic/carbon_size_semantic_tokens.dart';
 import 'package:carbon_theme_contract/theme/tokens/semantic/carbon_space_semantic_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_accordion_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_aiLabel_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_alertMessage_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_alert_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_badge_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_bar_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_breadcrumb_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_bulletList_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_buttonMono_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_button_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_card_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_chart_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_checkbox_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_chip_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_codeSnippet_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_containedList_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_contentSwitcher_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_dataTable_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_datePicker_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_divider_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_dropdown_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_fileUpload_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_icon_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_inlineLoading_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_inputTag_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_linkMono_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_link_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_listItem_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_list_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_loading_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_mdWriter_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_menu_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_modal_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_notification_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_pagination_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_pinCodeInput_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_popover_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_progressBar_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_progressIndicatorMono_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_progressIndicator_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_radioButton_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_resizeHandle_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_search_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_select_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_skeleton_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_slider_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_stepProgressIndicator_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_structuredList_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_switch_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_tabs_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_tag_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_textArea_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_textInput_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_tile_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_treeView_tokens.dart';
 import 'package:carbon_theme_g10/components/g10_typography_tokens.dart';
+import 'package:carbon_theme_g10/components/g10_uiShell_tokens.dart';
 import 'package:carbon_theme_g10/g10_typography.dart';
 import 'package:carbon_theme_g10/material/g10_material_color_tokens.dart';
 import 'package:carbon_theme_g10/semantic/g10_border_semantic_tokens.dart';
@@ -218,32 +248,62 @@ class G10Theme implements CarbonThemeContract {
     final providers = providersTokens(context);
     return CarbonComponentsTokens(
       accordion: G10AccordionTokens(providers),
+      aiLabel: G10AiLabelTokens(providers),
       alert: G10AlertTokens(providers),
       alertMessage: G10AlertMessageTokens(providers),
       badge: G10BadgeTokens(providers),
       bar: G10BarTokens(providers),
+      breadcrumb: G10BreadcrumbTokens(providers),
       bulletList: G10BulletListTokens(providers),
       button: G10ButtonTokens(providers),
       buttonMono: G10ButtonMonoTokens(providers),
       card: G10CardTokens(providers),
+      chart: G10ChartTokens(providers),
       checkbox: G10CheckboxTokens(providers),
       chip: G10ChipTokens(providers),
+      codeSnippet: G10CodeSnippetTokens(providers),
+      containedList: G10ContainedListTokens(providers),
+      contentSwitcher: G10ContentSwitcherTokens(providers),
+      dataTable: G10DataTableTokens(providers),
+      datePicker: G10DatePickerTokens(providers),
       divider: G10DividerTokens(providers),
+      dropdown: G10DropdownTokens(providers),
+      fileUpload: G10FileUploadTokens(providers),
       icon: G10IconTokens(providers),
+      inlineLoading: G10InlineLoadingTokens(providers),
       inputTag: G10InputTagTokens(providers),
       link: G10LinkTokens(providers),
       linkMono: G10LinkMonoTokens(providers),
+      list: G10ListTokens(providers),
       controlListItem: G10ListItemTokens(providers),
+      loading: G10LoadingTokens(providers),
+      mdWriter: G10MdWriterTokens(providers),
+      menu: G10MenuTokens(providers),
+      modal: G10ModalTokens(providers),
+      notification: G10NotificationTokens(providers),
+      pagination: G10PaginationTokens(providers),
       pinCodeInput: G10PinCodeInputTokens(providers),
+      popover: G10PopoverTokens(providers),
+      progressBar: G10ProgressBarTokens(providers),
       progressIndicator: G10ProgressIndicatorTokens(providers),
       progressIndicatorMono: G10ProgressIndicatorMonoTokens(providers),
       radioButton: G10RadioButtonTokens(providers),
+      resizeHandle: G10ResizeHandleTokens(providers),
+      search: G10SearchTokens(providers),
+      select: G10SelectTokens(providers),
       skeleton: G10SkeletonTokens(providers),
+      slider: G10SliderTokens(providers),
+      stepProgressIndicator: G10StepProgressIndicatorTokens(providers),
+      structuredList: G10StructuredListTokens(providers),
       switchButton: G10SwitchTokens(providers),
+      tabs: G10TabsTokens(providers),
       tag: G10TagTokens(providers),
       textArea: G10TextAreaTokens(providers),
       textInput: G10TextInputTokens(providers),
+      tile: G10TileTokens(providers),
+      treeView: G10TreeViewTokens(providers),
       typography: G10TypographyTokens(providers),
+      uiShell: G10UiShellTokens(providers),
     );
   }
 

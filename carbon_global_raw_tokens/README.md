@@ -1,6 +1,14 @@
 # Carbon Global Raw Tokens Flutter Library
 
-**Carbon Global Raw Tokens** defines raw primitive tokens (colors, spacing, borders, elevation, typography, grid, opacity, effects) used globally across the Carbon Design System Flutter packages.
+**Carbon Global Raw Tokens** defines raw primitive tokens (colors, spacing, borders, elevation, typography, grid, opacity, effects, and motion) used globally across the Carbon Design System Flutter packages.
+
+Motion durations and easing helpers are available from
+`package:carbon_global_raw_tokens/motion_raw_tokens.dart`:
+
+```dart
+final duration = durationModerate01;
+final curve = motion(EasingName.standard, EasingMode.productive);
+```
 
 ## Other Carbon Libraries
 
