@@ -13,6 +13,7 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:carbon_accessibility_plugin/carbon_accessibility_plugin.dart';
@@ -208,9 +209,9 @@ class CarbonControlItemState extends State<CarbonControlItem> {
                           ? interactionState.setPressed
                           : null,
                       onHover: interactionState.setHovered,
-                      highlightColor: Colors.transparent,
+                      highlightColor: ColorRawTokens.transparent,
                       hoverColor: controlListItemTokens.colorBgHover,
-                      splashColor: Colors.transparent,
+                      splashColor: ColorRawTokens.transparent,
                       child: Padding(
                         padding: EdgeInsetsDirectional.symmetric(
                           horizontal: controlListItemTokens.spacePaddingInline,
