@@ -14,6 +14,7 @@
 library;
 
 import 'package:carbon_core/components/search/internal/carbon_search_style_modifier.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -183,8 +184,8 @@ class _CarbonSearchState extends State<CarbonSearch> {
     final minWidth = widget.minWidth ?? height;
 
     final searchField = AnimatedContainer(
-      duration: const Duration(milliseconds: 150),
-      curve: Curves.easeInOut,
+      duration: motion.durationModerate01,
+      curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
       height: height,
       width: widget.isExpandable
           ? (isExpanded ? (widget.defaultWidth ?? 300.0) : minWidth)
