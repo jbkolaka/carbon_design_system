@@ -22,6 +22,8 @@ import 'package:carbon_core/components/navigation/internal/carbon_navigation_bar
 import 'package:carbon_core/components/navigation/internal/carbon_navigation_bar_state.dart';
 import 'package:carbon_core/components/navigation/internal/carbon_navigation_bar_status_modifier.dart';
 import 'package:carbon_core/components/navigation/carbon_navigation_bar_item.dart';
+import 'package:carbon_global_raw_tokens/dimension_raw_tokens.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/carbon_theme.dart';
 
 /// [Carbon Tab Bar design guidelines](https://r.orange.fr/r/S-carbon-doc-ios-tab-bar)
@@ -134,7 +136,7 @@ class _CarbonTabBarState extends State<CarbonTabBar> with TickerProviderStateMix
     _indicatorControllers = List.generate(
       widget.items.length,
       (index) => AnimationController(
-        duration: const Duration(milliseconds: 300),
+        duration: motion.durationModerate02,
         vsync: this,
         value: index == _selectedIndex
             ? 1.0
@@ -166,7 +168,7 @@ class _CarbonTabBarState extends State<CarbonTabBar> with TickerProviderStateMix
     _indicatorControllers = List.generate(
       widget.items.length,
       (index) => AnimationController(
-        duration: const Duration(milliseconds: 300),
+        duration: motion.durationModerate02,
         vsync: this,
         value: index == _selectedIndex ? 1.0 : 0.0,
       ),
@@ -180,15 +182,15 @@ class _CarbonTabBarState extends State<CarbonTabBar> with TickerProviderStateMix
     // Animate out the previously selected tab
     _indicatorControllers[_selectedIndex].animateTo(
       0.0,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
+      duration: motion.durationModerate02,
+      curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
     );
 
     // Animate in the newly selected tab
     _indicatorControllers[newIndex].animateTo(
       1.0,
-      duration: const Duration(milliseconds: 300),
-      curve: Curves.easeInOut,
+      duration: motion.durationModerate02,
+      curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
     );
 
     setState(() {
@@ -269,7 +271,7 @@ class _CarbonTabBarState extends State<CarbonTabBar> with TickerProviderStateMix
             tabLabelTextStyle: TextStyle(
               overflow: TextOverflow.ellipsis,
               fontFamily: CarbonTheme.of(context).fontFamily,
-            ).copyWith(fontSize: 10, fontWeight: FontWeight.w500),
+            ).copyWith(fontSize: DimensionRawTokens.dimensionOutOfSystem250, fontWeight: FontWeight.w500),
           ),
         ),
         child: ClipRect(
