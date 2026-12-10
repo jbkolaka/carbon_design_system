@@ -15,6 +15,7 @@
 library;
 
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:carbon_global_raw_tokens/dimension_raw_tokens.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 
 /// A utility class that provides text styling for the `CarbonToolbarTop` component.
@@ -37,7 +38,7 @@ class CarbonToolbarTopTextStyleModifier {
 
     return CarbonTheme.of(context).typographyTokens.typeLabelDefaultMedium(context).copyWith(
       color: (onActionPressed != null && !isPressed) ? enabledColorToken : (onActionPressed != null && isPressed) ? pressedColor : disabledColorToken,
-      fontSize: 17,
+      fontSize: DimensionRawTokens.dimension200 + DimensionRawTokens.dimensionOutOfSystem25,
       letterSpacing: -0.43
     );
   }
