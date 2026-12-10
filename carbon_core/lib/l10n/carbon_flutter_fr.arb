@@ -1,0 +1,87 @@
+{
+    "@_Carbon_COMMON": {},
+    "core_common_error_a11y": "Erreur",
+    "core_common_warning_a11y": "Avertissement",
+  "core_common_info_a11y": "Information",
+  "core_common_selected_a11y": "Sélectionné",
+    "core_common_unselected_a11y": "Non sélectionné",
+    "core_common_loading_a11y": "Chargement",
+    "core_common_disabled_a11y": "Désactivé",
+    "core_common_hint_a11y":  "Double tap pour modifier",
+
+    "@_Carbon_ALERT": {},
+    "core_alert_alertMessage_close_label_a11y": "Fermer le message",
+
+  "@_Carbon_BUTTON": {},
+    "core_button_icon_only_a11y": "Icône",
+
+    "@_Carbon_BOTTOM_SHEETS": {},
+    "core_bottom_sheets_label_a11y": "Bottom sheet",
+    "core_bottom_sheets_expanded_a11y": "Dépliée",
+    "core_bottom_sheets_collapsed_a11y": "Repliée",
+    "core_bottomSheet_dragHandle_a11y": "Poignée de glissement",
+    "core_bottomSheet_hint_a11y": "Double tap pour activer",
+
+    "@_Carbon_CHIP": {},
+    "core_filterChip_hint_unselected_a11y": "Double tap pour désélectionner",
+    "core_filterChip_hint_selected_a11y": "Double tap pour sélectionner",
+    "core_chip_chip_icon_a11y": "Icône",
+
+    "@_Carbon_Checkbox": {},
+    "core_checkbox_trait_a11y":  "Case à cocher",
+    "core_checkbox_checked_a11y": "Coché",
+    "core_checkbox_unchecked_a11y": "Non coché",
+    "core_checkbox_indeterminate_a11y": "Indéterminé",
+    "core_checkbox_hint_a11y": "Double tap pour basculer",
+
+    "@_Carbon_RadioButton": {},
+    "core_radioButton_radioButton_a11y":  "Bouton radio",
+
+    "@_Carbon_LINK": {},
+    "core_link_trait_a11y": "Lien",
+
+    "@_Carbon_TAG": {},
+    "core_inputTag_hint_a11y": "Double tap pour supprimer",
+    "core_tag_tag_input_role_a11y": "Option",
+    "core_inputTag_delete_a11y": "Supprimer l’étiquette",
+    "core_tag_tag_input_removed_a11y": "Étiquette {label} supprimée",
+
+    "@_Carbon_TEXT_INPUT": {},
+    "core_textInput_trait_a11y":  "Champ de texte",
+
+    "@_Carbon_PHONE_NUMBER_INPUT": {},
+    "core_phoneNumberInput_a11y":  "Numéro de téléphone",
+    "core_phoneNumberInput_countrySelector_a11y":  "Sélecteur de pays",
+    "core_phoneNumberInput_countrySelector_hint_a11y":  "Double tap pour sélectionner un pays",
+
+    "@_Carbon_PASSWORD_INPUT": {},
+    "core_passwordInput_showPassword_a11y":  "Afficher le mot de passe",
+    "core_passwordInput_hidePassword_a11y":  "Masquer le mot de passe",
+
+    "@_Carbon_PIN_CODE_INPUT": {},
+    "core_pinCodeInput_digitCode_label_a11y": "{current} chiffre",
+    "core_pinCodeInput_pinCode_label_a11y": "Entrez votre code à {digitsCount} chiffres",
+    "core_pinCodeInput_trait_a11y":  "Champ de saisie",
+    "core_pinCodeInput_digitPosition_a11y": "Chiffre {current} sur {total}",
+
+
+    "@_Carbon_PROGRESS_INDICATOR": {},
+    "core_progressIndicator_percentage_a11y": "{value} pour cent",
+    "@core_progressIndicator_percentage_a11y": {
+        "description": "Valeur sémantique annoncée par les lecteurs d'écran pour un indicateur de progression déterminé affichant un pourcentage",
+        "placeholders": {
+            "value": {
+                "type": "int",
+                "description": "La valeur du pourcentage entre 0 et 100"
+            }
+        }
+    },
+
+  "@_Carbon_TOP_APP_BAR": {},
+    "core_topAppBar_backNavigationIcon_a11y": "Retour",
+    "core_topAppBar_menuNavigationIcon_a11y": "Menu",
+    "core_topAppBar_closeNavigationIcon_a11y": "Fermer",
+
+    "@_Carbon_TOOL_BAR_TOP": {},
+    "core_toolBarTop_backNavigationIcon_a11y": "Retour"
+}

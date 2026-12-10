@@ -1,0 +1,253 @@
+//
+// Software Name: Carbon Design System Flutter
+// SPDX-FileCopyrightText: Copyright (c) IBM Corp.
+// SPDX-License-Identifier: Apache-2.0
+//
+// This software is distributed under the Apache-2.0 license,
+// the text of which is available at https://www.apache.org/licenses/LICENSE-2.0
+// or see the "LICENSE" file for more details.
+//
+// Software description: Flutter library of reusable graphical components
+//
+
+/// {@category Typography}
+library;
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:carbon_core/components/typography/internal/carbon_typography_size_modifier.dart';
+import 'package:carbon_core/components/typography/carbon_annotated_text.dart';
+import 'package:carbon_core/components/utilities/app_assets.dart';
+import 'package:carbon_core/components/utilities/markdown_span_builder.dart';
+import 'package:carbon_theme_contract/carbon_theme.dart';
+
+/// The available sizes for [CarbonHeadingText].
+enum CarbonHeadingTextSize { xLarge, large, medium, small }
+
+///
+/// [Carbon Heading Design Guidelines](https://r.orange.fr/r/S-carbon-doc-typography-heading)
+///
+/// **Reference design version : 1.1.0**
+///
+/// Heading styles are used to structure content and define the hierarchy of information within an interface.
+/// Available in multiple sizes, they help users quickly understand the organization of a page or section.
+/// Their size automatically adjusts across breakpoints to ensure optimal readability on all devices.
+/// Headings serve as the primary entry point for visual navigation.
+///
+/// When [size] is [CarbonHeadingTextSize.large] and [marker] is `true` (and the active theme supports
+/// it, see [CarbonTypographyTokens.headingLargeMarker]), a small rectangular marker is displayed under
+/// the text, using the theme's `contentBrandPrimary` color. The marker follows these rules
+/// independently of the text content: it is shown the same way whether the text is plain, colored,
+/// bold or contains a link.
+///
+/// ```dart
+/// CarbonHeadingText(
+///   text: 'Section title',
+///   size: CarbonHeadingTextSize.large
+///   )
+/// ```
+///
+/// A color override can be provided when the default theme color is not suitable, for example when
+/// the text is displayed on a colored surface:
+///
+/// ```dart
+/// CarbonHeadingText(
+///   text: 'Section title',
+///   size: CarbonHeadingTextSize.large,
+///   colorBuilder: (context) =>
+///       CarbonTheme.of(context).colorScheme(context).contentDefault,
+/// )
+/// ```
+///
+/// Multiple colors can be used simultaneously within the same text.
+/// The `.rich` constructor ([CarbonHeadingText.rich]) is exposed to color only part of the text. Build the `.rich`
+/// constructor's `text` argument with [buildCarbonAnnotatedText].
+///
+/// The user must ensure that the contrast between the colors used meets current accessibility standards
+/// and that the colors align with the brand’s and its entity’s visual identity.
+///
+/// ```dart
+/// CarbonHeadingText.rich(
+///   text: buildCarbonAnnotatedText((builder) {
+///     builder.append('Heading with ');
+///     builder.withColor((context) => color, () => builder.append('colored text'));
+///   }),
+/// )
+/// ```
+///
+class CarbonHeadingText extends StatelessWidget {
+  /// The text to display. Empty when built via [CarbonHeadingText.rich].
+  final String text;
+
+  /// Resolves the base color with this widget's context on each build.
+  ///
+  /// Use this callback for theme color tokens instead of resolving them before
+  /// constructing the widget. If absent or returning null, the theme's
+  /// `contentDefault` color is used. Annotated segment colors take priority.
+  ///
+  /// ```dart
+  /// CarbonHeadingText(
+  ///   text: 'Saved',
+  ///   colorBuilder: (context) =>
+  ///       CarbonTheme.of(context).colorScheme(context).contentStatusPositive,
+  /// )
+  /// ```
+  final Color? Function(BuildContext context)? colorBuilder;
+
+  /// The size of the heading text, see [CarbonHeadingTextSize]. Defaults to [CarbonHeadingTextSize.large].
+  final CarbonHeadingTextSize size;
+
+  /// marker Controls the brand-colored marker display below the heading large text [CarbonHeadingTextSize.large]
+  /// It enhances its visual emphasis and reinforce
+  /// information hierarchy. This optional decorative element helps highlight important sections and improve content scanability.
+  /// Use it selectively to maintain its impact and avoid visual clutter.
+  /// Note: If the current theme doesn't allow marker for heading large texts, this parameter is ignored.
+  final bool marker;
+
+  /// An optional maximum number of lines for the text to span, wrapping if necessary.
+  /// If the text exceeds the given number of lines, it will be truncated according to [overflow] and
+  /// [softWrap].
+  final int? maxLines;
+
+  /// Alignment of the text within the lines of the paragraph. See [TextAlign].
+  final TextAlign? textAlign;
+
+  /// How visual overflow should be handled.
+  final TextOverflow? overflow;
+
+  /// Whether the text should break at soft line breaks. If false, the glyphs in the
+  /// text will be positioned as if there was unlimited horizontal space. If [softWrap] is false,
+  /// [overflow] and [TextAlign] may have unexpected effects.
+  final bool? softWrap;
+
+  /// When set (via [CarbonHeadingText.rich]), builds the content from these annotated spans instead
+  /// of the plain [text].
+  final CarbonAnnotatedText? _annotatedText;
+
+  /// Creates an [CarbonHeadingText].
+  const CarbonHeadingText({
+    super.key,
+    required this.text,
+    this.colorBuilder,
+    this.size = CarbonHeadingTextSize.large,
+    this.marker = true,
+    this.maxLines,
+    this.textAlign,
+    this.overflow,
+    this.softWrap,
+  }) : _annotatedText = null;
+
+  /// Creates an [CarbonHeadingText] whose content is composed of multiple spans, some of which can
+  /// be colored independently of the others. Build [text] with [buildCarbonAnnotatedText] to color
+  /// part of the heading text, e.g. to highlight a word or phrase.
+  const CarbonHeadingText.rich({
+    super.key,
+    required CarbonAnnotatedText text,
+    this.colorBuilder,
+    this.size = CarbonHeadingTextSize.large,
+    this.marker = true,
+    this.maxLines,
+    this.textAlign,
+    this.overflow,
+    this.softWrap,
+  }) : text = '',
+       _annotatedText = text;
+
+  /// Returns the [TextStyle] associated with [size] in the active theme.
+  @protected
+  TextStyle textStyle(BuildContext context) {
+    final typography = CarbonTheme.of(context).typographyTokens;
+    switch (size) {
+      case CarbonHeadingTextSize.xLarge:
+        return typography.typeHeadingXLarge(context);
+      case CarbonHeadingTextSize.large:
+        return typography.typeHeadingLarge(context);
+      case CarbonHeadingTextSize.medium:
+        return typography.typeHeadingMedium(context);
+      case CarbonHeadingTextSize.small:
+        return typography.typeHeadingSmall(context);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final style = textStyle(context);
+    final definedColor =
+        colorBuilder?.call(context) ??
+        CarbonTheme.of(context).colorScheme(context).contentDefault;
+    final annotatedText = _annotatedText;
+    final Text textContent;
+    final List<InlineSpan> children;
+    // Every span (or the plain text) is run through the markdown span builder so bold, underline
+    // bold and links are always supported, whether the text is plain or annotated with colors.
+    if (annotatedText != null) {
+      children = annotatedText.resolveSpans(context).map((span) {
+        final segmentColor = span.style?.color ?? definedColor;
+        return MarkdownSpanBuilder.buildRichText(
+          context,
+          span.toPlainText(),
+          baseStyle: style.copyWith(color: segmentColor),
+        );
+      }).toList();
+
+      textContent = Text.rich(
+        TextSpan(
+          style: style.copyWith(color: definedColor),
+          children: children,
+        ),
+        textAlign: textAlign,
+        maxLines: maxLines,
+        overflow: overflow,
+        softWrap: softWrap,
+      );
+    } else {
+      textContent = Text(
+        text,
+        style: style.copyWith(color: definedColor),
+        textAlign: textAlign,
+        maxLines: maxLines,
+        overflow: overflow,
+        softWrap: softWrap,
+      );
+    }
+
+    final typographySizeModifier = CarbonTypographySizeModifier(context);
+    final typographyTokens = CarbonTheme.of(
+      context,
+    ).componentsTokens(context).typography;
+
+    final textWidget = Container(
+      constraints: BoxConstraints(
+        maxWidth: typographySizeModifier.getHeadingWidthMaxSize(size),
+      ),
+      child: textContent,
+    );
+
+    // The marker follows its own rules, independent of the text content (plain, colored, bold or
+    // linked): it only depends on `marker`, `size` and the theme's support for it.
+    if (!marker ||
+        size != CarbonHeadingTextSize.large ||
+        !typographyTokens.headingLargeMarker) {
+      return textWidget;
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        textWidget,
+        SvgPicture.asset(
+          excludeFromSemantics: true,
+          package: CarbonTheme.of(context).packageName,
+          AppAssets.icons.componentTypographyHeadingMarker,
+          fit: BoxFit.contain,
+          matchTextDirection: true,
+          colorFilter: ColorFilter.mode(
+            typographyTokens.colorContentMarker,
+            BlendMode.srcIn,
+          ),
+        ),
+      ],
+    );
+  }
+}

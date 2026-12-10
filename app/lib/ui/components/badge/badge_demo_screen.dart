@@ -1,0 +1,339 @@
+/*
+ * // Software Name: OUDS Flutter
+ * // SPDX-FileCopyrightText: Copyright (c) Orange SA
+ * // SPDX-License-Identifier: MIT
+ * //
+ * // This software is distributed under the MIT license,
+ * // the text of which is available at https://opensource.org/license/MIT/
+ * // or see the "LICENSE" file for more details.
+ * //
+ * // Software description: Flutter library of reusable graphical components
+ * //
+ */
+
+import 'package:material_ui/material_ui.dart';
+import 'package:carbon_core/components/badge/carbon_badge.dart';
+import 'package:carbon_flutter_demo/l10n/app_localizations.dart';
+import 'package:carbon_flutter_demo/main_app_bar.dart';
+import 'package:carbon_flutter_demo/ui/components/badge/badge_code_generator.dart';
+import 'package:carbon_flutter_demo/ui/components/badge/badge_customization.dart';
+import 'package:carbon_flutter_demo/ui/components/badge/badge_customization_utils.dart';
+import 'package:carbon_flutter_demo/ui/components/badge/badge_enum.dart';
+import 'package:carbon_flutter_demo/ui/theme/theme_controller.dart';
+import 'package:carbon_flutter_demo/ui/utilities/code.dart';
+import 'package:carbon_flutter_demo/ui/utilities/component/status_enum.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_chips.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_dropdown_menu.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_section.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_switch.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_textfield.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/tinted_enum.dart';
+import 'package:carbon_flutter_demo/ui/utilities/detail_screen_header.dart';
+import 'package:carbon_flutter_demo/ui/utilities/dismiss_keyboard.dart';
+import 'package:carbon_flutter_demo/ui/utilities/light_dark_box.dart';
+import 'package:carbon_flutter_demo/ui/utilities/reference_design_version_component.dart';
+import 'package:carbon_flutter_demo/ui/utilities/sheets_bottom/customize_bottom_sheet.dart';
+import 'package:carbon_theme_contract/carbon_component_version.dart';
+import 'package:carbon_theme_contract/carbon_theme.dart';
+import 'package:provider/provider.dart';
+
+/// This screen displays a radio_button demo and allows customization of radio_button properties
+class BadgeDemoScreen extends StatefulWidget {
+  final String? previousPageTitle;
+
+  const BadgeDemoScreen({
+    super.key,
+    this.previousPageTitle,
+  }); // Default value set to false
+
+  @override
+  State<BadgeDemoScreen> createState() => _BadgeDemoScreenState();
+}
+
+class _BadgeDemoScreenState extends State<BadgeDemoScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return DismissKeyboard(
+      child: BadgeCustomization(
+        child: CustomizeBottomSheet(
+          topBar: MainAppBar(
+            title: context.l10n.app_components_badge_label,
+            previousPageTitle: widget.previousPageTitle,
+            showBackButton: true,
+          ),
+          title: context.l10n.app_common_customize_label,
+          customizationContent: const _CustomizationContent(),
+          // SafeArea is intentionally not used to allow the TopAppBar blur effect
+          // in body content added top padding so the content is not hidden behind the top app bar
+          body: _Body(),
+        ),
+      ),
+    );
+  }
+}
+
+/// This widget represents the body of the screen where the radio_button demo and code will be displayed
+class _Body extends StatefulWidget {
+  @override
+  State<_Body> createState() => _BodyState();
+}
+
+class _BodyState extends State<_Body> {
+  @override
+  Widget build(BuildContext context) {
+    final customizationState = BadgeCustomization.of(context)!;
+    ThemeController? themeController = Provider.of<ThemeController>(
+      context,
+      listen: false,
+    );
+
+    //after update of badge component, each variant of badge component have his only version,
+    // so we need to retrieve the version based on the selected type
+    String getVersion() {
+      switch (customizationState.selectedType) {
+        case BadgeEnumType.standard:
+          return CarbonComponentVersion.badge;
+        case BadgeEnumType.count:
+          return CarbonComponentVersion.badgeCount;
+        case BadgeEnumType.icon:
+          return CarbonComponentVersion.badgeIcon;
+      }
+    }
+
+    return DetailScreenDescription(
+      description: context.l10n.app_components_badge_description_text,
+      widget: Column(
+        children: [
+          _BadgeDemo(),
+          SizedBox(
+            height: themeController.currentTheme
+                .spaceScheme(context)
+                .fixedMedium,
+          ),
+          Code(code: BadgeCodeGenerator.updateCode(context)),
+          //after update of badge component, each variant of badge component have his only version,
+          // so we need to retrieve the version based on the selected type
+          ReferenceDesignVersionComponent(version: getVersion()),
+        ],
+      ),
+    );
+  }
+}
+
+/// This widget is now a StatefulWidget for the radio_button demo.
+///
+/// Component [BadgeDemo] demonstrates the behavior and functionality of a radio_button.
+class _BadgeDemo extends StatefulWidget {
+  @override
+  State<_BadgeDemo> createState() => _BadgeDemoState();
+}
+
+class _BadgeDemoState extends State<_BadgeDemo> {
+  String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    final customizationState = BadgeCustomization.of(
+      context,
+    )!; // safe to use !;
+    final themeController = Provider.of<ThemeController>(context, listen: true);
+    // Adding post-frame callback to update theme based on customization state
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      themeController.setOnColoredSurface(customizationState.hasOnColoredBox);
+    });
+    return Column(
+      children: [
+        LightDarkBox(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              customizationState.selectedType == BadgeEnumType.count
+                  ? CarbonBadge.count(
+                      label:
+                          customizationState.selectedType == BadgeEnumType.count
+                          ? BadgeCustomizationUtils.getNumberText(
+                              customizationState,
+                            )
+                          : null,
+                      size: BadgeCustomizationUtils.getSize(
+                        customizationState.selectedState,
+                      ),
+                      status: BadgeCustomizationUtils.getIconStatus(
+                        context,
+                        customizationState,
+                        themeController,
+                      ),
+                      enabled: customizationState.hasEnabled,
+                      semanticsLabel: BadgeCustomizationUtils.getSemanticLabel(
+                        context,
+                        customizationState,
+                      ),
+                    )
+                  : customizationState.selectedType == BadgeEnumType.icon
+                  ? CarbonBadge.icon(
+                      size: BadgeCustomizationUtils.getSize(
+                        customizationState.selectedState,
+                      ),
+                      enabled: customizationState.hasEnabled,
+                      semanticsLabel: BadgeCustomizationUtils.getSemanticLabel(
+                        context,
+                        customizationState,
+                      ),
+                      status: BadgeCustomizationUtils.getIconStatus(
+                        context,
+                        customizationState,
+                        themeController,
+                      ),
+                    )
+                  : CarbonBadge.standard(
+                      size: BadgeCustomizationUtils.getSize(
+                        customizationState.selectedState,
+                      ),
+                      status: BadgeCustomizationUtils.getIconStatus(
+                        context,
+                        customizationState,
+                        themeController,
+                      ),
+                      enabled: customizationState.hasEnabled,
+                      semanticsLabel: BadgeCustomizationUtils.getSemanticLabel(
+                        context,
+                        customizationState,
+                      ),
+                    ),
+            ],
+          ),
+        ),
+        SizedBox(
+          height: themeController.currentTheme.spaceScheme(context).fixedSmall,
+        ),
+      ],
+    );
+  }
+}
+
+/// This widget represents the customization content section that appears in the bottom sheet
+class _CustomizationContent extends StatefulWidget {
+  const _CustomizationContent();
+
+  @override
+  State<_CustomizationContent> createState() => _CustomizationContentState();
+}
+
+/// This state class handles the customization options for the Badge
+class _CustomizationContentState extends State<_CustomizationContent> {
+  late final FocusNode labelFocus;
+
+  @override
+  void initState() {
+    super.initState();
+    labelFocus = FocusNode();
+  }
+
+  @override
+  void dispose() {
+    labelFocus.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final customizationState = BadgeCustomization.of(context)!;
+    final theme = CarbonTheme.of(context).spaceScheme(context);
+    var status = customizationState.statusState.list;
+    var size = customizationState.sizeState.list;
+    var style = customizationState.typeState.list;
+
+    return CustomizableSection(
+      children: [
+        CustomizableSwitch(
+          title: context.l10n.app_common_enabled_label,
+          value: customizationState.hasEnabled,
+          onChanged: (value) {
+            setState(() {
+              customizationState.hasEnabled = value;
+            });
+          },
+        ),
+        CustomizableChips<BadgeEnumType>(
+          title: BadgeEnumType.enumName(context),
+          options: style,
+          selectedOption: customizationState.selectedType,
+          getText: (option) => option.stringValue(context),
+          onSelected: (selectedOption) {
+            setState(() {
+              customizationState.selectedType = selectedOption;
+            });
+          },
+        ),
+        CustomizableChips<BadgeEnumSize>(
+          title: BadgeEnumSize.enumName(context),
+          options: size,
+          selectedOption: customizationState.selectedState,
+          getText: (option) => option.stringValue(context),
+          onSelected: (selectedOption) {
+            setState(() {
+              bool isTypeTrigger =
+                  customizationState.selectedType == BadgeEnumType.count;
+              bool isSizeTrigger =
+                  selectedOption == BadgeEnumSize.xsmall ||
+                  selectedOption == BadgeEnumSize.small;
+
+              if (isTypeTrigger && isSizeTrigger) {
+                customizationState.selectedType = BadgeEnumType.standard;
+              }
+              customizationState.selectedState = selectedOption;
+            });
+          },
+        ),
+        CustomizationDropdownMenu<StatusEnum>(
+          label: StatusEnum.enumName(context),
+          options: status,
+          selectedItemIndex: customizationState.selectedIndex,
+          selectedOption: customizationState.selectedStatus,
+          getText: (option) => option.stringValue(context),
+          onSelectionChange: (value, index) {
+            setState(() {
+              customizationState.selectedStatus = value;
+              customizationState.selectedIndex = index;
+            });
+          },
+          itemLeadingIcons: customizationState.statusState.list.map((status) {
+            return () => Container(
+              width: theme.paddingBlockMedium,
+              height: theme.paddingBlockMedium,
+              decoration: BoxDecoration(
+                color: BadgeCustomizationUtils.getStatusColor(
+                  context,
+                  status,
+                  true,
+                ),
+                shape: BoxShape.rectangle,
+              ),
+            );
+          }).toList(),
+        ),
+        CustomizableTextField(
+          fieldEnable: customizationState.selectedType == BadgeEnumType.count,
+          keyboardType: TextInputType.number,
+          title: context.l10n.app_components_badge_count_label,
+          text: customizationState.countText,
+          focusNode: labelFocus,
+          fieldType: FieldType.label,
+        ),
+        if (customizationState.selectedType == BadgeEnumType.icon &&
+            BadgeCustomizationUtils.isNonFunctionalStatus(customizationState))
+          CustomizableChips<TintedEnum>(
+            title: TintedEnum.enumName(context),
+            options: customizationState.tintedState.list,
+            selectedOption: customizationState.selectedTinted,
+            getText: (option) => option.stringValue(context),
+            onSelected: (selectedOption) {
+              setState(() {
+                customizationState.selectedTinted = selectedOption;
+              });
+            },
+          ),
+      ],
+    );
+  }
+}

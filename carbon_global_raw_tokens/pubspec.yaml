@@ -1,0 +1,18 @@
+name: carbon_global_raw_tokens
+description: 'Raw tokens are basic Carbon Design System values (e.g., colors, typography, spacing) used to create flexible and consistent themes.'
+version: 1.0.0
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.35.0'
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0

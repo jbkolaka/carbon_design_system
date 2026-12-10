@@ -1,5 +1,0 @@
-class CResizerProps {
-  const CResizerProps({this.label, this.disabled = false});
-  final String? label;
-  final bool disabled;
-}

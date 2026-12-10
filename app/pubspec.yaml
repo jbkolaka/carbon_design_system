@@ -1,0 +1,94 @@
+name: carbon_flutter_demo
+description: 'Design System Toolbox demo application for Carbon Design System Flutter.'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.35.0'
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  provider: ^6.1.5
+  get: ^4.7.3
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+  dotted_border: ^2.0.0
+  flutter_svg: ^2.2.3
+  markdown: ^7.1.1
+  webview_flutter: ^4.13.0
+  url_launcher: ^6.0.3
+  carbon_core: ^1.0.0
+  carbon_global_raw_tokens: ^1.0.0
+  carbon_theme_contract: ^1.0.0
+  carbon_theme_white: ^1.0.0
+  carbon_theme_g10: ^1.0.0
+  carbon_theme_g90: ^1.0.0
+  carbon_theme_g100: ^1.0.0
+  package_info_plus: ^8.3.1
+  app_settings: ^7.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  archive: ^4.2.0
+  path: ^1.9.0
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/
+    - assets/illustration/token/
+    - assets/illustration/component/
+    - ./CHANGELOG.md
+    - assets/white/
+    - assets/white/functional/
+    - assets/white/functional/actions/
+    - assets/white/functional/social-and-engagement/
+    - assets/white/functional/settings-and-tools/
+    - assets/white/functional/status-and-indicators/
+    - assets/white/functional/navigation/
+    - assets/white/communication/
+    - assets/white/communication/design/
+    - assets/white/communication/device/
+    - assets/white/communication/assistance/
+    - assets/g10/
+    - assets/g10/functional/
+    - assets/g10/functional/actions/
+    - assets/g10/functional/social-and-engagement/
+    - assets/g10/functional/settings-and-tools/
+    - assets/g10/functional/status-and-indicators/
+    - assets/g10/functional/navigation/
+    - assets/g10/communication/
+    - assets/g10/communication/design/
+    - assets/g10/communication/device/
+    - assets/g10/communication/assistance/
+    - assets/g90/
+    - assets/g90/functional/
+    - assets/g90/functional/actions/
+    - assets/g90/functional/social-and-engagement/
+    - assets/g90/functional/settings-and-tools/
+    - assets/g90/functional/status-and-indicators/
+    - assets/g90/functional/navigation/
+    - assets/g90/communication/
+    - assets/g90/communication/design/
+    - assets/g90/communication/device/
+    - assets/g90/communication/assistance/
+    - assets/g100/
+    - assets/g100/functional/
+    - assets/g100/functional/actions/
+    - assets/g100/functional/social-and-engagement/
+    - assets/g100/functional/settings-and-tools/
+    - assets/g100/functional/status-and-indicators/
+    - assets/g100/functional/navigation/
+    - assets/g100/communication/
+    - assets/g100/communication/design/
+    - assets/g100/communication/device/
+    - assets/g100/communication/assistance/

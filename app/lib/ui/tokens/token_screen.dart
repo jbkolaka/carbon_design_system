@@ -1,0 +1,74 @@
+/*
+ * Software Name : Orange Design System
+ * SPDX-FileCopyrightText: Copyright (c) Orange SA
+ * SPDX-License-Identifier: MIT
+ *
+ * This software is distributed under the MIT license,
+ * the text of which is available at https://opensource.org/license/MIT/
+ * or see the "LICENSE" file for more details.
+ *
+ * Software description: Flutter library of reusable graphical components for Android and iOS
+ */
+
+import 'package:material_ui/material_ui.dart';
+import 'package:get/get.dart';
+import 'package:carbon_flutter_demo/ui/theme/theme_controller.dart';
+import 'package:carbon_flutter_demo/ui/tokens/token_detail_screen.dart';
+import 'package:carbon_flutter_demo/ui/tokens/token_entities.dart';
+import 'package:carbon_flutter_demo/ui/utilities/cards/carbon_cards_common.dart';
+import 'package:carbon_flutter_demo/ui/utilities/cards/carbon_vertical_image_first_card.dart';
+import 'package:provider/provider.dart';
+
+class TokensScreen extends StatelessWidget {
+  final List<Token> carbonTokens;
+
+  const TokensScreen({super.key, required this.carbonTokens});
+
+  @override
+  Widget build(BuildContext context) {
+    final themeController = Provider.of<ThemeController>(
+      context,
+      listen: false,
+    );
+
+    return ListView.builder(
+      itemCount: carbonTokens.length,
+      itemBuilder: (context, index) {
+        var token = carbonTokens[index];
+        return Padding(
+          padding: EdgeInsetsDirectional.symmetric(
+            vertical: themeController.currentTheme
+                .spaceScheme(context)
+                .scaledExtraSmall,
+            horizontal: themeController.currentTheme
+                .spaceScheme(context)
+                .scaledSmall,
+          ),
+          child: Column(
+            children: [
+              CarbonVerticalImageFirstCard(
+                title: token.title,
+                image: CarbonCardImage(
+                  image: token.imageResourceName,
+                  contentDescription: '', //Optional
+                  alignment: Alignment.center,
+                  contentScale: BoxFit.cover,
+                ),
+                onClick: () {
+                  if (token.screen != null) {
+                    Get.to(token.screen!, transition: Transition.rightToLeft);
+                  } else {
+                    Get.to(
+                      TokenDetailScreen(token: token),
+                      transition: Transition.rightToLeft,
+                    );
+                  }
+                },
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}

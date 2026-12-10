@@ -1,0 +1,32 @@
+//
+// Software Name: Carbon Design System Flutter
+// SPDX-FileCopyrightText: Copyright (c) IBM Corp.
+// SPDX-License-Identifier: Apache-2.0
+//
+// This software is distributed under the Apache-2.0 license,
+// the text of which is available at https://www.apache.org/licenses/LICENSE-2.0
+// or see the "LICENSE" file for more details.
+//
+// Software description: Flutter library of reusable graphical components
+//
+
+// Carbon v11 Gray 10 theme tokens
+import 'package:carbon_global_raw_tokens/dimension_raw_tokens.dart';
+import 'package:carbon_theme_contract/carbon_tokens_provider.dart';
+import 'package:carbon_theme_contract/theme/tokens/components/carbon_resizeHandle_tokens.dart';
+import 'package:material_ui/material_ui.dart';
+
+class G10ResizeHandleTokens extends CarbonResizeHandleTokens {
+  final CarbonProvidersTokens providersTokens;
+
+  G10ResizeHandleTokens(this.providersTokens);
+
+  @override
+  Color get colorHandle => providersTokens.colorScheme.borderSubtle01;
+  @override
+  Color get colorHandleActive => providersTokens.colorScheme.interactive;
+  @override
+  double get sizeHitThickness => DimensionRawTokens.spacing04;
+  @override
+  double get sizeVisualThickness => DimensionRawTokens.spacing01;
+}

@@ -1,0 +1,418 @@
+/*
+ * // Software Name: OUDS Flutter
+ * // SPDX-FileCopyrightText: Copyright (c) Orange SA
+ * // SPDX-License-Identifier: MIT
+ * //
+ * // This software is distributed under the MIT license,
+ * // the text of which is available at https://opensource.org/license/MIT/
+ * // or see the "LICENSE" file for more details.
+ * //
+ * // Software description: Flutter library of reusable graphical components
+ * //
+ */
+
+import 'package:material_ui/material_ui.dart';
+import 'package:carbon_core/components/common/carbon_icon.dart';
+import 'package:carbon_core/components/country_selector/countries.dart';
+import 'package:carbon_core/components/country_selector/carbon_country_selector.dart';
+import 'package:carbon_core/components/form_input/internal/carbon_form_input_decoration.dart';
+import 'package:carbon_core/components/form_input/carbon_phone_number_input.dart';
+import 'package:carbon_flutter_demo/l10n/app_localizations.dart';
+import 'package:carbon_flutter_demo/main_app_bar.dart';
+import 'package:carbon_flutter_demo/ui/components/form_input/form_fields_code_generator.dart';
+import 'package:carbon_flutter_demo/ui/components/form_input/form_fields_customization.dart';
+import 'package:carbon_flutter_demo/ui/components/form_input/form_fields_customization_utils.dart';
+import 'package:carbon_flutter_demo/ui/components/form_input/form_fields_enum.dart';
+import 'package:carbon_flutter_demo/ui/theme/theme_controller.dart';
+import 'package:carbon_flutter_demo/ui/utilities/app_assets.dart';
+import 'package:carbon_flutter_demo/ui/utilities/code.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_section.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_switch.dart';
+import 'package:carbon_flutter_demo/ui/utilities/customizable/customizable_textfield.dart';
+import 'package:carbon_flutter_demo/ui/utilities/detail_screen_header.dart';
+import 'package:carbon_flutter_demo/ui/utilities/dismiss_keyboard.dart';
+import 'package:carbon_flutter_demo/ui/utilities/light_dark_box.dart';
+import 'package:carbon_flutter_demo/ui/utilities/reference_design_version_component.dart';
+import 'package:carbon_flutter_demo/ui/utilities/sheets_bottom/customize_bottom_sheet.dart';
+import 'package:carbon_theme_contract/carbon_component_version.dart';
+import 'package:provider/provider.dart';
+
+class PhoneNumberInputDemoScreen extends StatefulWidget {
+  final String? previousPageTitle;
+  const PhoneNumberInputDemoScreen({super.key, this.previousPageTitle});
+
+  @override
+  State<PhoneNumberInputDemoScreen> createState() =>
+      _PhoneNumberInputDemoScreenState();
+}
+
+class _PhoneNumberInputDemoScreenState
+    extends State<PhoneNumberInputDemoScreen> {
+  @override
+  Widget build(BuildContext context) {
+    return DismissKeyboard(
+      child: FormFieldsCustomization(
+        inputType: FormFieldsTypeEnum.phoneNumberInput,
+        child: CustomizeBottomSheet(
+          topBar: MainAppBar(
+            showBackButton: true,
+            title: context.l10n.app_components_phoneNumberInput_label,
+            previousPageTitle: widget.previousPageTitle,
+          ),
+          title: context.l10n.app_common_customize_label,
+          customizationContent: const _CustomizationContent(),
+          body: const _Body(),
+        ),
+      ),
+    );
+  }
+}
+
+class _Body extends StatefulWidget {
+  const _Body();
+
+  @override
+  State<_Body> createState() => _BodyState();
+}
+
+class _BodyState extends State<_Body> {
+  @override
+  Widget build(BuildContext context) {
+    final themeController = Provider.of<ThemeController>(
+      context,
+      listen: false,
+    );
+    return DetailScreenDescription(
+      description:
+          context.l10n.app_components_phoneNumberInput_description_text,
+      widget: Column(
+        children: [
+          const _PhoneNumberInputDemo(),
+          SizedBox(
+            height: themeController.currentTheme
+                .spaceScheme(context)
+                .fixedMedium,
+          ),
+          Code(
+            code: FormFieldsCodeGenerator.updateCode(
+              context,
+              FormFieldsTypeEnum.phoneNumberInput,
+            ),
+          ),
+          ReferenceDesignVersionComponent(
+            version: CarbonComponentVersion.phoneNumberInput,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _PhoneNumberInputDemo extends StatefulWidget {
+  const _PhoneNumberInputDemo();
+
+  @override
+  State<_PhoneNumberInputDemo> createState() => _PhoneNumberInputDemoState();
+}
+
+class _PhoneNumberInputDemoState extends State<_PhoneNumberInputDemo> {
+  late final TextEditingController controller;
+  late final FocusNode textInputFocus;
+  bool _isTyping = false;
+  Country? selectedCountry;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = TextEditingController();
+    textInputFocus = FocusNode();
+
+    controller.addListener(_handleTextChanged);
+  }
+
+  void onCountryChanged(Country country) {
+    setState(() {
+      if (selectedCountry != country) {
+        onFlagChanged();
+      }
+      selectedCountry = country;
+    });
+  }
+
+  void onFlagChanged() {
+    setState(() {
+      controller.text = '';
+    });
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    textInputFocus.dispose();
+    controller.removeListener(_handleTextChanged);
+    super.dispose();
+  }
+
+  void _handleTextChanged() {
+    // Get the current text from the controller
+    final text = controller.text;
+
+    // Trigger a rebuild only when the "typing" state actually changes
+    // (prevents unnecessary rebuilds on every keystroke)
+    final typing = text.isNotEmpty;
+    if (typing != _isTyping) {
+      setState(() {
+        _isTyping = typing;
+      });
+    }
+
+    final customizationState = FormFieldsCustomization.of(context);
+    if (customizationState != null) {
+      customizationState.isTyping = typing;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final customizationState = FormFieldsCustomization.of(
+      context,
+    )!; // safe to use !
+    final themeController = Provider.of<ThemeController>(context, listen: true);
+
+    return LightDarkBox(
+      hasConstrainedMaxWidthOption: true,
+      child: CarbonPhoneNumberInput(
+        controller: controller,
+        focusNode: textInputFocus,
+        enabled: customizationState.hasEnabled,
+        readOnly: customizationState.hasReadOnly,
+        countrySelector: customizationState.hasCountrySelector
+            ? CountrySelector(
+                readOnly:
+                    customizationState.isCountrySelectorWhenReadOnlyAndEnable,
+                countryFilter: CountryFilter.all,
+                //codes: ["fr", "tn", "us"],
+                selectedCountry: selectedCountry,
+                onCountryChanged: onCountryChanged,
+              )
+            : null,
+        keyboardType: TextInputType.phone,
+        onEditingComplete: (phoneNumberTapped) {
+          ///
+          /// To Be implemented if needed
+          ///
+        },
+        decoration: CarbonInputDecoration(
+          labelText: customizationState.labelText.isNotEmpty
+              ? FormFieldsCustomizationUtils.getLabelText(customizationState)
+              : null,
+          helperText: customizationState.hasAnnotatedHelper
+              ? customizationState.annotatedHelperText
+              : (customizationState.helperText.isNotEmpty
+                    ? FormFieldsCustomizationUtils.getHelperText(
+                        customizationState,
+                      )
+                    : null),
+          hintText: customizationState.placeholderText.isNotEmpty
+              ? FormFieldsCustomizationUtils.getPlaceholderText(
+                  customizationState,
+                )
+              : null,
+          prefix: customizationState.prefixText.isNotEmpty
+              ? FormFieldsCustomizationUtils.getPrefixText(customizationState)
+              : null,
+          hasPrefix: customizationState.hasPrefix,
+          prefixIcon: customizationState.hasLeadingIcon
+              ? CarbonIcon(AppAssets.icons.deviceSmartphone(themeController))
+              : null,
+          errorText: customizationState.hasError
+              ? (customizationState.hasAnnotatedHelper
+                    ? customizationState.annotatedErrorText
+                    : context.l10n.app_components_phoneNumberInput_error_label)
+              : null,
+          loader: customizationState.loader,
+          outlined: customizationState.hasOutlined,
+          constrainedMaxWidth: customizationState.hasConstrainedMaxWidth
+              ? true
+              : false,
+        ),
+        skeleton: customizationState.hasSkeleton,
+      ),
+    );
+  }
+}
+
+/// This widget represents the customization content section that appears in the bottom sheet
+class _CustomizationContent extends StatefulWidget {
+  const _CustomizationContent();
+
+  @override
+  State<_CustomizationContent> createState() => _CustomizationContentState();
+}
+
+/// This state class handles the customization options for the text input
+class _CustomizationContentState extends State<_CustomizationContent> {
+  late final FocusNode labelFocus;
+  late final FocusNode prefixFocus;
+  late final FocusNode suffixFocus;
+  late final FocusNode placeholderFocus;
+  late final FocusNode helperFocus;
+
+  @override
+  void initState() {
+    super.initState();
+    labelFocus = FocusNode();
+    prefixFocus = FocusNode();
+    suffixFocus = FocusNode();
+    placeholderFocus = FocusNode();
+    helperFocus = FocusNode();
+  }
+
+  @override
+  void dispose() {
+    labelFocus.dispose();
+    prefixFocus.dispose();
+    suffixFocus.dispose();
+    placeholderFocus.dispose();
+    helperFocus.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final customizationState = FormFieldsCustomization.of(context)!;
+
+    return CustomizableSection(
+      children: [
+        CustomizableSwitch(
+          title: context.l10n.app_components_common_outlined_label,
+          value: customizationState.hasOutlined,
+          onChanged: (value) {
+            customizationState.hasOutlined = value;
+          },
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_common_enabled_label,
+          value: customizationState.hasEnabled,
+          onChanged:
+              /// Specific case: The switch is disabled if there is an error (hasError is true).
+              customizationState.isEnabledWhenError == true
+              ? null // Disable the switch if there is an error
+              : (value) {
+                  customizationState.hasEnabled = value;
+                },
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_common_readOnly_label,
+          value: customizationState.hasReadOnly,
+          onChanged: customizationState.isReadOnlyWhenError
+              ? null
+              : (value) {
+                  customizationState.hasReadOnly = value;
+                },
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_common_error_label,
+          value: customizationState.hasError,
+          onChanged:
+              customizationState.isErrorWhenEnabled ||
+                  customizationState.isErrorWhenLoader ||
+                  customizationState.isErrorWhenReadOnly
+              ? null
+              : (value) {
+                  customizationState.hasError = value;
+                },
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_textInput_leadingIcon_label,
+          value: !customizationState.hasCountrySelector,
+          onChanged: (value) {
+            customizationState.hasLeadingIcon = value;
+            customizationState.hasCountrySelector = !value;
+          },
+        ),
+        CustomizableSwitch(
+          title: context
+              .l10n
+              .app_components_phoneNumberInput_country_selector_label,
+          value: !customizationState.hasLeadingIcon,
+          onChanged: (value) {
+            customizationState.hasCountrySelector = value;
+            customizationState.hasLeadingIcon = !value;
+          },
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_phoneNumberInput_prefix_label,
+          value: customizationState.hasPrefix,
+          onChanged: (value) {
+            customizationState.hasPrefix = value;
+          },
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_common_loader_label,
+          value: customizationState.hasLoader,
+          onChanged:
+              customizationState.isLoaderWhenError ||
+                  !customizationState.isTyping ||
+                  customizationState.isLoaderWhenEnabled ||
+                  customizationState.isEnabledWhenPlaceHolderIsNotEmpty
+              ? null
+              : (value) {
+                  customizationState.hasLoader = value;
+                },
+        ),
+        CustomizableTextField(
+          title: context.l10n.app_components_common_label_label,
+          text: customizationState.labelText,
+          focusNode: labelFocus,
+          fieldType: FieldType.label,
+        ),
+        CustomizableTextField(
+          fieldEnable: !customizationState.hasCountrySelector,
+          title: context.l10n.app_components_textInput_prefix_label,
+          text: customizationState.prefixText,
+          focusNode: prefixFocus,
+          fieldType: FieldType.prefix,
+        ),
+        CustomizableTextField(
+          title: context.l10n.app_components_common_placeholder_label,
+          text: customizationState.placeholderText,
+          focusNode: placeholderFocus,
+          fieldType: FieldType.placeholder,
+        ),
+        CustomizableTextField(
+          title: context.l10n.app_components_common_helperText_label,
+          text: customizationState.helperText,
+          focusNode: helperFocus,
+          fieldType: FieldType.helper,
+          fieldEnable: customizationState.isHelperTextEnabled,
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_common_constrainedMaxWidth_label,
+          value: customizationState.hasConstrainedMaxWidth,
+          onChanged: (value) {
+            setState(() {
+              customizationState.hasConstrainedMaxWidth = value;
+            });
+          },
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_common_annotatedText_tech,
+          value: customizationState.hasAnnotatedHelper,
+          onChanged: (value) {
+            setState(() {
+              customizationState.hasAnnotatedHelper = value;
+            });
+          },
+        ),
+        CustomizableSwitch(
+          title: context.l10n.app_components_common_skeleton_tech,
+          value: customizationState.hasSkeleton,
+          onChanged: (value) {
+            customizationState.hasSkeleton = value;
+          },
+        ),
+      ],
+    );
+  }
+}
