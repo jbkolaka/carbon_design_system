@@ -747,8 +747,11 @@ class _CarbonButtonState extends State<CarbonButton> {
                         fit: FlexFit.loose,
                         child: Text(
                           widget.label ?? "",
-                          style: _labelTypography(context)
-                              .copyWith(color: Colors.transparent),
+                          style: _labelTypography(context).copyWith(
+                            color: CarbonTheme.of(context)
+                                .colorScheme(context)
+                                .opacityTransparent,
+                          ),
                         ),
                       ),
                       SizedBox(
