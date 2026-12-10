@@ -21,6 +21,7 @@ import 'package:carbon_core/components/pin_code_input/internal/modifier/carbon_p
 import 'package:carbon_core/components/skeleton/carbon_skeleton_provider.dart';
 import 'package:carbon_core/components/utilities/markdown_span_builder.dart';
 import 'package:carbon_core/l10n/gen/carbon_localizations.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/carbon_theme.dart';
 
 /// Number of digit cells in an [CarbonPinCodeInput]: [four], [six] or [eight].
@@ -307,7 +308,7 @@ class _CarbonPinCodeInputState extends State<CarbonPinCodeInput>
 
     //when focus moves to the next field, the new focused input shall be vocalized to inform the user
     if (_hiddenFocusNode.hasFocus && trimmed.length < totalDigits) {
-      Future.delayed(const Duration(milliseconds: 100), () {
+      Future.delayed(motion.durationFast02, () {
         if (!mounted) return;
 
         final nextIndex = _activeIndex + 1;
@@ -339,7 +340,7 @@ class _CarbonPinCodeInputState extends State<CarbonPinCodeInput>
     try {
       final data = await Clipboard.getData(
         Clipboard.kTextPlain,
-      ).timeout(const Duration(seconds: 2), onTimeout: () => null);
+      ).timeout(motion.durationSlow02 + motion.durationSlow02 + motion.durationSlow02 - motion.durationFast02, onTimeout: () => null);
       if (!mounted) return;
       final text = data?.text;
       if (text == null || text.isEmpty) return;
