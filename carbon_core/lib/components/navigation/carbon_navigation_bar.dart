@@ -20,6 +20,7 @@ import 'package:carbon_core/components/navigation/internal/carbon_navigation_bar
 import 'package:carbon_core/components/navigation/internal/carbon_navigation_bar_state.dart';
 import 'package:carbon_core/components/navigation/internal/carbon_navigation_bar_status_modifier.dart';
 import 'package:carbon_core/components/navigation/carbon_navigation_bar_item.dart';
+import 'package:carbon_global_raw_tokens/font_raw_tokens.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 
 /// Height of the Carbon Navigation Bar.
@@ -221,7 +222,7 @@ class _CarbonNavigationBarState extends State<CarbonNavigationBar> {
                 ),
                 overflow: TextOverflow.ellipsis,
                 fontFamily: CarbonTheme.of(context).fontFamily,
-              ).copyWith(fontSize: 12);
+              ).copyWith(fontSize: FontRawTokens.fontSize150);
             }),
             destinations: List.generate(
               widget.destinations.length,
