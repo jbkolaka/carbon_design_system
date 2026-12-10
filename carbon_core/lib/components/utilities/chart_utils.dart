@@ -13,6 +13,9 @@
 /// @nodoc
 library;
 
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
+import 'package:carbon_global_raw_tokens/dimension_raw_tokens.dart';
+import 'package:carbon_global_raw_tokens/opacity_raw_tokens.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,20 +23,20 @@ import 'package:material_ui/material_ui.dart';
 abstract final class CarbonChartUtils {
   /// 14-color Carbon categorical chart palette.
   static const List<Color> categoricalPalette = [
-    Color(0xFF6929C4),
-    Color(0xFF1192E8),
-    Color(0xFF005D5D),
-    Color(0xFF9F1853),
-    Color(0xFFFA4D56),
-    Color(0xFF570408),
-    Color(0xFF198038),
-    Color(0xFF002D9C),
-    Color(0xFFB28600),
-    Color(0xFF009D9A),
-    Color(0xFF8A3800),
-    Color(0xFF8A3FFC),
-    Color(0xFF007D79),
-    Color(0xFF5B0E4E),
+    ColorRawTokens.purple70,
+    ColorRawTokens.cyan50,
+    ColorRawTokens.teal70,
+    ColorRawTokens.magenta70,
+    ColorRawTokens.red50,
+    ColorRawTokens.red90,
+    ColorRawTokens.green60,
+    ColorRawTokens.blue80,
+    ColorRawTokens.yellow50,
+    ColorRawTokens.teal50,
+    ColorRawTokens.orange70,
+    ColorRawTokens.purple60,
+    ColorRawTokens.teal60,
+    ColorRawTokens.magenta90,
   ];
 
   /// Formats numeric axis/tooltip values concisely (`1.2M`, `3.4k`, integers).
@@ -62,7 +65,7 @@ abstract final class CarbonChartUtils {
         text: message,
         style: TextStyle(
           color: textColor,
-          fontSize: 13,
+          fontSize: DimensionRawTokens.dimension150 + DimensionRawTokens.dimensionOutOfSystem25,
           fontWeight: FontWeight.w400,
         ),
       ),
@@ -85,7 +88,7 @@ abstract final class CarbonChartUtils {
         text: label,
         style: TextStyle(
           color: color,
-          fontSize: 11,
+          fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -105,7 +108,7 @@ abstract final class CarbonChartUtils {
         text: label,
         style: TextStyle(
           color: color,
-          fontSize: 11,
+          fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -145,9 +148,15 @@ class CarbonChartLegendItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final space = CarbonTheme.of(context).spaceScheme(context);
+    final theme = CarbonTheme.of(context);
+    final space = theme.spaceScheme(context);
+    final typography = theme.typographyTokens;
+    final borderRadius = theme.borderTokens.radiusSmall;
     final row = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+      padding: EdgeInsets.symmetric(
+        horizontal: space.fixedTwoExtraSmall,
+        vertical: space.fixedThreeExtraSmall,
+      ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -156,7 +165,9 @@ class CarbonChartLegendItem extends StatelessWidget {
             width: swatchSize,
             height: swatchSize,
             decoration: BoxDecoration(
-              color: isDisabled ? color.withValues(alpha: 0.25) : color,
+              color: isDisabled
+                  ? color.withValues(alpha: theme.opacityTokens.weak)
+                  : color,
               shape: isCircularSwatch ? BoxShape.circle : BoxShape.rectangle,
               borderRadius: isCircularSwatch
                   ? null
@@ -166,12 +177,12 @@ class CarbonChartLegendItem extends StatelessWidget {
           SizedBox(width: space.fixedExtraSmall),
           Text(
             name,
-            style: TextStyle(
-              fontSize: 12,
-              color: isDisabled ? textColor.withValues(alpha: 0.4) : textColor,
-              fontWeight: FontWeight.w400,
-              decoration: isDisabled ? TextDecoration.lineThrough : null,
-            ),
+            style: typography.typeBodyDefaultSmall(context).copyWith(
+                  color: isDisabled
+                      ? textColor.withValues(alpha: theme.opacityTokens.medium)
+                      : textColor,
+                  decoration: isDisabled ? TextDecoration.lineThrough : null,
+                ),
           ),
         ],
       ),
@@ -183,7 +194,7 @@ class CarbonChartLegendItem extends StatelessWidget {
 
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(2),
+      borderRadius: BorderRadius.circular(borderRadius),
       child: row,
     );
   }
@@ -215,15 +226,18 @@ class CarbonChartTooltipCard extends StatelessWidget {
       child: IgnorePointer(
         child: Container(
           width: width,
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          padding: EdgeInsets.symmetric(
+            horizontal: DimensionRawTokens.dimensionOutOfSystem250,
+            vertical: DimensionRawTokens.spacing03,
+          ),
           decoration: BoxDecoration(
             color: chartTokens.colorTooltipBg,
             borderRadius: BorderRadius.circular(chartTokens.borderRadius),
             boxShadow: [
               BoxShadow(
-                color: colors.alwaysBlack.withValues(alpha: 0.22),
+                color: colors.alwaysBlack.withValues(alpha: OpacityRawTokens.opacity240),
                 offset: const Offset(0, 3),
-                blurRadius: 8,
+                blurRadius: DimensionRawTokens.spacing03,
               ),
             ],
           ),
