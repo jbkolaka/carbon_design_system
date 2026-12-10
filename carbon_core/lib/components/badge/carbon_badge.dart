@@ -15,6 +15,7 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:carbon_core/components/badge/internal/carbon_badge_size_modifier.dart';
 import 'package:carbon_core/components/badge/internal/carbon_badge_status_modifier.dart';
@@ -383,7 +384,8 @@ class _CarbonBadgeState extends State<CarbonBadge> {
     }
 
     return Container(
-      color: widget.status.getBackgroundColor ?? Colors.transparent,
+      color: widget.status.getBackgroundColor ??
+          ColorRawTokens.transparent,
       child: SizedBox.expand(
         child: SvgPicture.asset(
           matchTextDirection: true,
