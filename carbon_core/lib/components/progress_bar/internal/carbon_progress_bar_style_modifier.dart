@@ -15,11 +15,12 @@ library;
 
 import 'package:carbon_core/components/progress_bar/carbon_progress_bar.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:material_ui/material_ui.dart';
 
 /// Style modifier for [CarbonProgressBar].
 class CarbonProgressBarStyleModifier {
-  static const Duration fillAnimationDuration = Duration(milliseconds: 150);
+  static final Duration fillAnimationDuration = motion.durationModerate01;
   static const Duration indeterminateCycleDuration = Duration(
     milliseconds: 1400,
   );
