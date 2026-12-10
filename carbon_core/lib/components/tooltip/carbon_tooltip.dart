@@ -18,6 +18,7 @@ import 'dart:async';
 import 'package:carbon_core/components/popover/carbon_popover.dart';
 import 'package:carbon_core/components/popover/internal/carbon_popover_style_modifier.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:material_ui/material_ui.dart';
 
 /// Displays brief, contextual helper text when hovering or focusing on [child].
@@ -26,13 +27,13 @@ class CarbonTooltip extends StatefulWidget {
     super.key,
     required this.label,
     this.align = CarbonPopoverAlignment.bottom,
-    this.enterDelay = const Duration(milliseconds: 100),
-    this.leaveDelay = const Duration(milliseconds: 300),
+    this.enterDelay = motion.durationFast02,
+    this.leaveDelay = motion.durationModerate02,
     this.autoAlign = true,
     this.closeOnActivation = true,
     this.highContrast = true,
     this.caret = true,
-    this.offset = 4.0,
+    this.offset,
     this.enabled = true,
     required this.child,
   });
@@ -45,7 +46,7 @@ class CarbonTooltip extends StatefulWidget {
   final bool closeOnActivation;
   final bool highContrast;
   final bool caret;
-  final double offset;
+  final double? offset;
   final bool enabled;
   final Widget child;
 
@@ -105,6 +106,7 @@ class _CarbonTooltipState extends State<CarbonTooltip> {
   Widget _buildOverlayContent(BuildContext overlayContext) {
     final theme = CarbonTheme.of(context);
     final tokens = theme.componentsTokens(context).popover;
+    final space = theme.spaceScheme(context);
     final bgColor = CarbonPopoverStyleModifier.getBackgroundColor(
       context,
       highContrast: widget.highContrast,
@@ -125,7 +127,7 @@ class _CarbonTooltipState extends State<CarbonTooltip> {
         border: Border.all(color: borderColor),
         boxShadow: CarbonPopoverStyleModifier.getDropShadow(context),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: EdgeInsets.all(tokens.spacePadding),
       child: Text(
         widget.label,
         style: theme.typographyTokens
@@ -140,8 +142,8 @@ class _CarbonTooltipState extends State<CarbonTooltip> {
               align: widget.align,
               backgroundColor: bgColor,
               borderColor: borderColor,
-              caretWidth: 8.0,
-              caretHeight: 4.0,
+              caretWidth: tokens.sizeCaretWidth,
+              caretHeight: tokens.sizeCaretHeight,
             ),
             child: container,
           )
@@ -157,8 +159,8 @@ class _CarbonTooltipState extends State<CarbonTooltip> {
         followerAnchor: CarbonPopoverStyleModifier.followerAnchor(widget.align),
         offset: CarbonPopoverStyleModifier.alignmentOffset(
           widget.align,
-          widget.offset,
-          caretHeight: 4.0,
+          widget.offset ?? tokens.spaceOffset,
+          caretHeight: tokens.sizeCaretHeight,
           hasCaret: widget.caret,
         ),
         child: ConstrainedBox(
@@ -221,7 +223,9 @@ class CarbonDefinitionTooltip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final borderColor = CarbonTheme.of(context).colorScheme(context).borderStrong01;
+    final borderColor = CarbonTheme.of(context)
+        .colorScheme(context)
+        .borderStrong01;
     return CarbonTooltip(
       label: definition,
       align: align,
