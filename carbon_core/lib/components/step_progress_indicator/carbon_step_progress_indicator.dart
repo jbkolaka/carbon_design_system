@@ -14,6 +14,7 @@
 library;
 
 import 'package:carbon_core/components/step_progress_indicator/internal/carbon_step_progress_indicator_style_modifier.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -309,8 +310,8 @@ class CarbonProgressStep extends StatelessWidget {
         mouseCursor: isInteractive
             ? SystemMouseCursors.click
             : SystemMouseCursors.basic,
-        splashColor: Colors.transparent,
-        highlightColor: Colors.transparent,
+        splashColor: ColorRawTokens.transparent,
+        highlightColor: ColorRawTokens.transparent,
         child: IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -350,7 +351,7 @@ class CarbonProgressStep extends StatelessWidget {
       children: [
         Container(
           height: tokens.sizeLineThickness,
-          color: isLast ? Colors.transparent : lineColor,
+          color: isLast ? ColorRawTokens.transparent : lineColor,
           margin: EdgeInsets.only(bottom: space.fixedExtraSmall),
         ),
         Row(
@@ -370,8 +371,8 @@ class CarbonProgressStep extends StatelessWidget {
       mouseCursor: isInteractive
           ? SystemMouseCursors.click
           : SystemMouseCursors.basic,
-      splashColor: Colors.transparent,
-      highlightColor: Colors.transparent,
+      splashColor: ColorRawTokens.transparent,
+      highlightColor: ColorRawTokens.transparent,
       child: Container(
         constraints: const BoxConstraints(minWidth: 128),
         padding: EdgeInsets.only(right: space.fixedMedium),
