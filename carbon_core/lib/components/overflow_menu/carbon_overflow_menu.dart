@@ -14,7 +14,9 @@
 library;
 
 import 'package:carbon_core/components/overflow_menu/carbon_overflow_menu_item.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_core/components/overflow_menu/internal/carbon_overflow_menu_style_modifier.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -100,7 +102,7 @@ class _CarbonOverflowMenuState extends State<CarbonOverflowMenu>
     );
     _animation = CurvedAnimation(
       parent: _animationController,
-      curve: Curves.linear,
+      curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
     );
     widget.controller.addListener(_onControllerChanged);
   }
@@ -205,7 +207,7 @@ class _CarbonOverflowMenuState extends State<CarbonOverflowMenu>
             left: _menuOffset.dx,
             top: _menuOffset.dy,
             child: Material(
-              color: Colors.transparent,
+              color: ColorRawTokens.transparent,
               child: FadeTransition(
                 opacity: _animation,
                 child: Container(
