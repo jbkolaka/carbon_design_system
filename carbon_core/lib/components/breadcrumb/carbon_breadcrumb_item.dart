@@ -13,6 +13,7 @@
 /// {@category Breadcrumb}
 library;
 
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -56,8 +57,8 @@ class _CarbonBreadcrumbItemState extends State<CarbonBreadcrumbItem> {
         ),
         margin: EdgeInsets.symmetric(horizontal: tokens.spaceItemGap),
         padding: EdgeInsets.all(tokens.spaceItemGap),
-        duration: const Duration(milliseconds: 100),
-        curve: Curves.linear,
+        duration: motion.durationFast02,
+        curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
         child: DefaultTextStyle(
           style: theme.typographyTokens
               .typeBodyDefaultMedium(context)
