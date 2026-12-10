@@ -16,6 +16,7 @@ library;
 import 'package:material_ui/material_ui.dart';
 import 'package:carbon_core/components/skeleton/carbon_skeleton_provider.dart';
 import 'package:carbon_core/l10n/gen/carbon_localizations.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/carbon_theme.dart';
 
 /// [Carbon Skeleton Design Guidelines](https://r.orange.fr/r/S-carbon-doc-skeleton)
@@ -128,8 +129,8 @@ class _CarbonSkeletonState extends State<CarbonSkeleton>
     with SingleTickerProviderStateMixin {
   // The shimmer sweeps across the skeleton in 800ms, then holds at the end position for 450ms
   // before the next sweep starts, giving the animation a brief pause between each pass.
-  static const _shimmerMoveDuration = Duration(milliseconds: 800);
-  static const _shimmerPauseDuration = Duration(milliseconds: 450);
+  static const _shimmerMoveDuration = motion.durationSlow02; // closest raw token (700ms)
+  static final _shimmerPauseDuration = motion.durationSlow01;
   static final _shimmerTotalDuration =
       _shimmerMoveDuration + _shimmerPauseDuration;
   static final _shimmerMoveFraction =
@@ -205,7 +206,7 @@ class _CarbonSkeletonState extends State<CarbonSkeleton>
             final progress = Interval(
               0.0,
               _shimmerMoveFraction,
-              curve: Curves.easeInOut,
+              curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
             ).transform(_controller.value);
             final dx = -maxWidth + progress * 2 * maxWidth;
             return Transform.translate(offset: Offset(dx, 0), child: child);
