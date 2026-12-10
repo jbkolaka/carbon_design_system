@@ -15,6 +15,7 @@ library;
 
 import 'package:carbon_core/components/progress_bar/internal/carbon_progress_bar_style_modifier.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:material_ui/material_ui.dart';
 
 /// Height variants for [CarbonProgressBar].
@@ -137,7 +138,7 @@ class _CarbonProgressBarState extends State<CarbonProgressBar>
       barContent = TweenAnimationBuilder<double>(
         tween: Tween<double>(begin: 0.0, end: effectiveRatio),
         duration: CarbonProgressBarStyleModifier.fillAnimationDuration,
-        curve: Curves.easeOut,
+        curve: motion.motion(motion.EasingName.exit, motion.EasingMode.productive),
         builder: (context, value, child) {
           return Align(
             alignment: Alignment.centerLeft,
