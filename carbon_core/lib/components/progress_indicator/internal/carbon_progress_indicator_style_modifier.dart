@@ -12,6 +12,7 @@
 library;
 
 import 'dart:math' as math;
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:carbon_core/components/progress_indicator/carbon_progress_indicator.dart';
@@ -85,6 +86,6 @@ class CarbonProgressIndicatorStyleModifier {
     final trackColor = CarbonTheme.of(
       context,
     ).componentsTokens(context).progressIndicatorMono.colorContentTrack;
-    return track ? trackColor : Colors.transparent;
+    return track ? trackColor : ColorRawTokens.transparent;
   }
 }
