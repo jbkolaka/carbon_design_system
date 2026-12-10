@@ -13,6 +13,7 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:carbon_core/components/common/carbon_icon_status.dart';
 import 'package:carbon_core/components/tag/internal/carbon_tag_border_modifier.dart';
@@ -193,7 +194,7 @@ class _CarbonTagState extends State<CarbonTag> {
             : widget.label,
         enabled: widget.enabled,
         child: Material(
-          color: Colors.transparent,
+          color: ColorRawTokens.transparent,
           child: ExcludeSemantics(
             child: _buildTag(
               context,
@@ -422,7 +423,7 @@ class _CarbonTagState extends State<CarbonTag> {
                   00,
             ),
             child: Container(
-              color: widget.status.getBackgroundColor ?? Colors.transparent,
+              color: widget.status.getBackgroundColor ?? ColorRawTokens.transparent,
               child: _buildIcon(
                 context,
                 widget.status,
