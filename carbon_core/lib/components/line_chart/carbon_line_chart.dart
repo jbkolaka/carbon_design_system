@@ -17,6 +17,7 @@ import 'package:carbon_core/components/line_chart/internal/carbon_line_chart_pai
 import 'package:carbon_core/components/utilities/chart_utils.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:carbon_theme_contract/theme/tokens/components/carbon_chart_tokens.dart';
+import 'package:carbon_global_raw_tokens/dimension_raw_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Rendering variant for [CarbonLineChart].
@@ -307,7 +308,7 @@ class _CarbonLineChartState extends State<CarbonLineChart> {
             ? widget.xAxisLabels[hp.pointIndex]
             : CarbonChartUtils.formatValue(hp.point.x));
     final tooltipStyle = TextStyle(
-      fontSize: 11,
+      fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
       color: chartTokens.colorTooltipText,
     );
 
@@ -350,7 +351,7 @@ class _CarbonLineChartState extends State<CarbonLineChart> {
             Text(
               'Cumulative: ${CarbonChartUtils.formatValue(hp.renderedY)}',
               style: tooltipStyle.copyWith(
-                fontSize: 10,
+                fontSize: DimensionRawTokens.dimensionOutOfSystem250,
                 color: chartTokens.colorTooltipText.withValues(alpha: 0.85),
               ),
             ),
