@@ -17,6 +17,7 @@ import 'package:carbon_core/components/bubble_chart/internal/carbon_bubble_chart
 import 'package:carbon_core/components/utilities/chart_utils.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:carbon_theme_contract/theme/tokens/components/carbon_chart_tokens.dart';
+import 'package:carbon_global_raw_tokens/dimension_raw_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// 3-dimensional bubble data point for [CarbonBubbleChart].
@@ -300,7 +301,7 @@ class _CarbonBubbleChartState extends State<CarbonBubbleChart> {
             ? widget.xAxisLabels[hb.pointIndex]
             : CarbonChartUtils.formatValue(hb.point.x));
     final tooltipStyle = TextStyle(
-      fontSize: 11,
+      fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
       color: chartTokens.colorTooltipText,
     );
 
