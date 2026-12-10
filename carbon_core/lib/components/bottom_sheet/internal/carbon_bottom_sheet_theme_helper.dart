@@ -15,6 +15,7 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 
 /// Builds a [BottomSheetThemeData] from Carbon tokens so both modal and
@@ -32,7 +33,7 @@ class CarbonBottomSheetThemeHelper {
     return BottomSheetThemeData(
       backgroundColor: colorScheme.overlayModal,
       modalBackgroundColor: colorScheme.overlayModal,
-      surfaceTintColor: Colors.transparent,
+      surfaceTintColor: ColorRawTokens.transparent,
       modalBarrierColor: colorScheme.alwaysBlack.withAlpha(
         (0.64 * 255).round(),
       ),
