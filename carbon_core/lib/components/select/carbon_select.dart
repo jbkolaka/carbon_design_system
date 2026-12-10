@@ -14,6 +14,7 @@
 library;
 
 import 'package:carbon_core/components/select/internal/carbon_select_style_modifier.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -284,7 +285,7 @@ class _CarbonSelectState<T> extends State<CarbonSelect<T>> {
             onTap: isEnabled ? _toggleMenu : null,
             behavior: HitTestBehavior.opaque,
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 70),
+              duration: motion.durationFast01,
               height: fieldH,
               decoration: BoxDecoration(
                 color: isVisualDisabled
@@ -323,7 +324,7 @@ class _CarbonSelectState<T> extends State<CarbonSelect<T>> {
                     ),
                     AnimatedRotation(
                       turns: _isOpen ? 0.5 : 0.0,
-                      duration: const Duration(milliseconds: 150),
+                      duration: motion.durationModerate01,
                       child: Icon(
                         Icons.keyboard_arrow_down,
                         size: 16,
