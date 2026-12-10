@@ -14,6 +14,7 @@
 library;
 
 import 'package:carbon_core/components/menu/carbon_menu.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_core/components/menu_button/internal/carbon_menu_button_style_modifier.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -90,7 +91,7 @@ class _CarbonMenuButtonState extends State<CarbonMenuButton> {
               child: GestureDetector(
                 onTap: _closeMenu,
                 behavior: HitTestBehavior.opaque,
-                child: const ColoredBox(color: Colors.transparent),
+                child: ColoredBox(color: ColorRawTokens.transparent),
               ),
             ),
             Positioned(
