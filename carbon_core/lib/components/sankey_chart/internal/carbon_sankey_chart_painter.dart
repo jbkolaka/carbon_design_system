@@ -19,6 +19,7 @@ import 'package:carbon_core/components/sankey_chart/carbon_sankey_chart.dart';
 import 'package:carbon_core/components/utilities/chart_utils.dart';
 import 'package:carbon_theme_contract/theme/scheme/color/carbon_color_scheme.dart';
 import 'package:carbon_theme_contract/theme/tokens/components/carbon_chart_tokens.dart';
+import 'package:carbon_global_raw_tokens/dimension_raw_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Layout constants for [CarbonSankeyChart].
@@ -422,7 +423,7 @@ class CarbonSankeyChartPainter extends CustomPainter {
             text: n.label,
             style: TextStyle(
               color: chartTokens.colorTitle,
-              fontSize: 12,
+              fontSize: DimensionRawTokens.dimension150,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -431,7 +432,7 @@ class CarbonSankeyChartPainter extends CustomPainter {
               text: '\n${CarbonChartUtils.formatValue(n.value)}',
               style: TextStyle(
                 color: chartTokens.colorLabel,
-                fontSize: 11,
+                fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
                 fontWeight: FontWeight.w400,
               ),
             ),
