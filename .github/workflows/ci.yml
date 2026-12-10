@@ -1,0 +1,231 @@
+name: CI
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+    branches: [main, development]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+env:
+  FLUTTER_VERSION: '3.50.1'
+  JAVA_VERSION: '17'
+
+jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      dart: ${{ steps.filter.outputs.dart }}
+      android: ${{ steps.filter.outputs.android }}
+      ios: ${{ steps.filter.outputs.ios }}
+      workflow: ${{ steps.filter.outputs.workflow }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Filter paths
+        id: filter
+        uses: dorny/paths-filter@v3
+        with:
+          token: ${{ github.token }}
+          filters: |
+            dart:
+              - '**/*.dart'
+              - '**/pubspec.yaml'
+              - '**/pubspec.lock'
+              - 'analysis_options.yaml'
+              - '**/analysis_options.yaml'
+              - '**/l10n.yaml'
+              - '**/assets/**'
+              - '.github/workflows/ci.yml'
+              - '.github/actions/**'
+            android:
+              - 'app/android/**'
+              - 'app/lib/**'
+              - 'app/pubspec.yaml'
+              - 'carbon_core/**'
+              - 'carbon_*/**'
+              - 'pubspec.*'
+              - '.github/workflows/ci.yml'
+              - '.github/actions/**'
+            ios:
+              - 'app/ios/**'
+              - 'app/lib/**'
+              - 'app/pubspec.yaml'
+              - 'carbon_core/**'
+              - 'carbon_*/**'
+              - 'pubspec.*'
+              - '.github/workflows/ci.yml'
+              - '.github/actions/**'
+            workflow:
+              - '.github/workflows/**'
+              - '.github/actions/**'
+
+  format:
+    name: Format
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    needs: changes
+    if: needs.changes.outputs.dart == 'true' || needs.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Flutter workspace
+        uses: ./.github/actions/setup-flutter
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          install-java: 'false'
+
+      - name: Verify formatting (non-generated source packages)
+        run: |
+          set -euo pipefail
+          # Generated token/theme packages are intentionally excluded.
+          # Test formatting is tracked separately to avoid blocking CI on legacy formatting debt.
+          targets=(
+            app/lib
+            carbon_core/lib
+            carbon_accessibility_plugin/lib
+            carbon_accessibility_plugin/example/lib
+          )
+          existing=()
+          for t in "${targets[@]}"; do
+            if [ -e "$t" ]; then existing+=("$t"); fi
+          done
+          dart format --output=none --set-exit-if-changed "${existing[@]}"
+
+  quality:
+    name: Analyze & Test (${{ matrix.package }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: changes
+    if: needs.changes.outputs.dart == 'true' || needs.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - app
+          - carbon_core
+          - carbon_global_raw_tokens
+          - carbon_theme_contract
+          - carbon_theme_white
+          - carbon_theme_g10
+          - carbon_theme_g90
+          - carbon_theme_g100
+          - carbon_accessibility_plugin
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Flutter workspace
+        uses: ./.github/actions/setup-flutter
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          java-version: ${{ env.JAVA_VERSION }}
+          install-java: 'false'
+
+      - name: Analyze
+        working-directory: ${{ matrix.package }}
+        run: flutter analyze --no-pub --no-fatal-infos --no-fatal-warnings
+
+      - name: Test
+        working-directory: ${{ matrix.package }}
+        run: |
+          if [ -d test ]; then
+            flutter test --no-pub --reporter expanded
+          else
+            echo "No tests for ${{ matrix.package }}, skipping."
+          fi
+
+  dependency-audit:
+    name: Dependency audit (advisory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: changes
+    if: needs.changes.outputs.dart == 'true' || needs.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Flutter workspace
+        uses: ./.github/actions/setup-flutter
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          install-java: 'false'
+
+      - name: Show dependency tree
+        run: dart pub deps --style=compact
+
+      - name: Check outdated dependencies (advisory)
+        run: dart pub outdated || true
+
+  build-android:
+    name: Build Android (Demo App)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: [changes, format, quality]
+    if: needs.format.result == 'success' && needs.quality.result == 'success' && (needs.changes.outputs.android == 'true' || needs.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch')
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Flutter workspace
+        uses: ./.github/actions/setup-flutter
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          java-version: ${{ env.JAVA_VERSION }}
+          install-java: 'true'
+
+      - name: Build debug APK
+        working-directory: app
+        run: flutter build apk --debug --no-pub
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: carbon-flutter-demo-debug-apk
+          path: app/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  build-ios:
+    name: Build iOS (Demo App, no codesign)
+    runs-on: macos-latest
+    timeout-minutes: 45
+    needs: [changes, format, quality]
+    if: needs.format.result == 'success' && needs.quality.result == 'success' && (needs.changes.outputs.ios == 'true' || needs.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch')
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Flutter workspace
+        uses: ./.github/actions/setup-flutter
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          install-java: 'false'
+
+      - name: Build iOS (no codesign)
+        working-directory: app
+        run: flutter build ios --debug --no-codesign --no-pub
