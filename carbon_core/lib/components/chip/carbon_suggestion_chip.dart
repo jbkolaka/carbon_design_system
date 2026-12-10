@@ -13,6 +13,7 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:carbon_accessibility_plugin/carbon_accessibility_plugin.dart';
 import 'package:carbon_core/components/chip/internal/carbon_chip_background_modifier.dart';
@@ -256,7 +257,7 @@ class _CarbonSuggestionChipState extends State<CarbonSuggestionChip> {
     return Semantics(
       enabled: isSkeletonVisible ? null : !isDisabled,
       child: Material(
-        color: Colors.transparent,
+        color: ColorRawTokens.transparent,
         child: Container(
           constraints: BoxConstraints(
             minHeight: chipToken.sizeMinHeightInteractiveArea,
@@ -265,10 +266,10 @@ class _CarbonSuggestionChipState extends State<CarbonSuggestionChip> {
             onTap: isSkeletonVisible ? null : widget.onPressed,
             focusNode: _focusNode,
             canRequestFocus: !isDisabled && !isSkeletonVisible,
-            splashColor: Colors.transparent,
-            highlightColor: Colors.transparent,
-            focusColor: Colors.transparent,
-            hoverColor: Colors.transparent,
+            splashColor: ColorRawTokens.transparent,
+            highlightColor: ColorRawTokens.transparent,
+            focusColor: ColorRawTokens.transparent,
+            hoverColor: ColorRawTokens.transparent,
             onHover: (hovering) {
               setState(() {
                 if (!isDisabled) {
@@ -333,7 +334,7 @@ class _CarbonSuggestionChipState extends State<CarbonSuggestionChip> {
                             ? CarbonTheme.of(
                                 context,
                               ).colorScheme(context).borderFocusInset
-                            : Colors.transparent,
+                            : ColorRawTokens.transparent,
                         width: borderTokens.widthFocusInset,
                       ),
                       borderRadius: BorderRadius.circular(
