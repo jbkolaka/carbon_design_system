@@ -212,11 +212,10 @@ class CarbonListItemAssetBuilder {
     'This method will be removed together with countries.dart.',
   )
   static Widget buildFlag(BuildContext context, ImageProvider asset) {
-    final tokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final theme = CarbonTheme.of(context);
+    final tokens = theme.componentsTokens(context).controlListItem;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(2),
+      borderRadius: BorderRadius.circular(theme.borderTokens.radiusSmall),
       child: Image(
         image: asset,
         width: tokens.sizeAssetMedium,
