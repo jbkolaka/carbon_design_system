@@ -68,7 +68,8 @@ class _CarbonCodeSnippetState extends State<CarbonCodeSnippet> {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = CarbonTheme.of(context).componentsTokens(context).codeSnippet;
+    final theme = CarbonTheme.of(context);
+    final tokens = theme.componentsTokens(context).codeSnippet;
 
     if (widget.type == CarbonCodeSnippetType.inline) {
       final code = Container(
@@ -121,14 +122,16 @@ class _CarbonCodeSnippetState extends State<CarbonCodeSnippet> {
               ),
               if (!widget.hideCopyButton)
                 Padding(
-                  padding: const EdgeInsets.all(4),
+                  padding: EdgeInsets.all(
+                    theme.spaceScheme(context).fixedTwoExtraSmall,
+                  ),
                   child: Tooltip(
                     message: _copied ? widget.feedback : widget.semanticsLabel,
                     child: IconButton(
                       onPressed: _copy,
                       icon: Icon(
                         _copied ? Icons.check : Icons.copy,
-                        size: 16,
+                        size: theme.sizeScheme(context).iconDecorativeSmall,
                         color: tokens.colorIcon,
                       ),
                     ),
