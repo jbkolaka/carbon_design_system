@@ -20,6 +20,7 @@ import 'package:carbon_core/components/progress_indicator/internal/carbon_progre
 import 'package:carbon_core/components/progress_indicator/internal/carbon_progress_indicator_utils.dart';
 import 'package:carbon_core/l10n/gen/carbon_localizations.dart';
 import 'package:carbon_theme_contract/config/carbon_theme_config_model.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/carbon_theme.dart';
 
 /// Defines whether a progress indicator shows a known progress value
@@ -37,7 +38,7 @@ enum CarbonProgressIndicatorHelperTextAlignment { start, center, end }
 const double _carbonCircularProgressIndicatorSize = 48.0;
 
 /// Default animation duration used when the determinate value changes.
-const _animationDuration = Duration(milliseconds: 800);
+final _animationDuration = motion.durationSlow02;
 
 /// Abstract base class for all Carbon progress indicator widgets.
 ///
@@ -212,7 +213,7 @@ class _CarbonCircularProgressIndicatorState
       indicator = TweenAnimationBuilder<double>(
         tween: Tween<double>(begin: 0, end: progressValue ?? 0.0),
         duration: _animationDuration,
-        curve: Curves.easeOutCubic,
+        curve: motion.motion(motion.EasingName.exit, motion.EasingMode.productive),
         builder: (context, animatedValue, child) {
           return _buildIndicator(
             value: animatedValue,
@@ -786,7 +787,7 @@ class _CarbonLinearProgressIndicatorState
       return TweenAnimationBuilder<double>(
         tween: Tween<double>(begin: 0, end: progressValue ?? 0.0),
         duration: _animationDuration,
-        curve: Curves.easeOutCubic,
+        curve: motion.motion(motion.EasingName.exit, motion.EasingMode.productive),
         builder: (context, animatedValue, child) {
           return _buildIndicator(
             semanticsLabel: semanticsLabel,
