@@ -14,6 +14,7 @@
 library;
 
 import 'package:carbon_core/components/menu/carbon_menu.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_core/components/menu_button/carbon_menu_button.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -58,7 +59,7 @@ class CarbonMenuButtonStyleModifier {
     if (disabled) {
       return kind == CarbonMenuButtonKind.ghost ||
               kind == CarbonMenuButtonKind.tertiary
-          ? Colors.transparent
+          ? ColorRawTokens.transparent
           : colors.actionDisabled;
     }
 
@@ -73,10 +74,10 @@ class CarbonMenuButtonStyleModifier {
           ? colors.actionEnabled
           : (isHovered
               ? colors.actionEnabled.withValues(alpha: 0.15)
-              : Colors.transparent),
+              : ColorRawTokens.transparent),
       CarbonMenuButtonKind.ghost => isOpen
           ? colors.actionSelected
-          : (isHovered ? colors.layer01 : Colors.transparent),
+          : (isHovered ? colors.layer01 : ColorRawTokens.transparent),
     };
   }
 
