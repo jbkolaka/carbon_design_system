@@ -16,6 +16,7 @@ library;
 import 'package:carbon_core/components/overflow_menu/carbon_overflow_menu.dart';
 import 'package:carbon_core/components/overflow_menu/carbon_overflow_menu_item.dart';
 import 'package:carbon_core/components/overflow_menu/internal/carbon_overflow_menu_style_modifier.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -121,7 +122,7 @@ class _CarbonOverflowMenuButtonState extends State<CarbonOverflowMenuButton> {
               width: dimensions.width,
               alignment: Alignment.center,
               duration: CarbonOverflowMenuStyleModifier.animationDuration,
-              curve: Curves.linear,
+              curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
               decoration: BoxDecoration(
                 color: bgColor,
                 boxShadow: [
