@@ -14,7 +14,9 @@
 library;
 
 import 'package:carbon_core/components/ai_label/carbon_ai_agent_icon.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_core/components/ai_label/internal/carbon_ai_label_style_modifier.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -90,7 +92,7 @@ class _CarbonAiLabelState extends State<CarbonAiLabel> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Material(
-            color: Colors.transparent,
+            color: ColorRawTokens.transparent,
             child: InkWell(
               onTap: _toggle,
               borderRadius: BorderRadius.circular(tokens.borderRadius),
@@ -128,8 +130,8 @@ class _CarbonAiLabelState extends State<CarbonAiLabel> {
           ),
           if (widget.content != null || widget.actions != null)
             AnimatedSize(
-              duration: const Duration(milliseconds: 160),
-              curve: Curves.easeInOut,
+              duration: motion.durationModerate01,
+              curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
               alignment: Alignment.topLeft,
               child: _isOpen
                   ? Container(
