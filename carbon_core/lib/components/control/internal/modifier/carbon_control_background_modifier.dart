@@ -13,6 +13,7 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_core/components/control/internal/carbon_control_item_state.dart';
 import 'package:carbon_core/components/control/internal/carbon_control_state.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
@@ -28,17 +29,18 @@ class CarbonControlBackgroundModifier {
     final controlListItem = CarbonTheme.of(
       context,
     ).componentsTokens(context).controlListItem;
+    final transparent = ColorRawTokens.transparent;
     switch (state) {
       case CarbonControlState.hovered:
         return controlListItem.colorBgHover;
       case CarbonControlState.pressed:
         return controlListItem.colorBgPressed;
       case CarbonControlState.disabled:
-        return Colors.transparent;
+        return transparent;
       case CarbonControlState.enabled:
-        return Colors.transparent;
+        return transparent;
       default:
-        return Colors.transparent;
+        return transparent;
     }
   }
 
@@ -47,19 +49,20 @@ class CarbonControlBackgroundModifier {
     final controlListItem = CarbonTheme.of(
       context,
     ).componentsTokens(context).controlListItem;
+    final transparent = ColorRawTokens.transparent;
     switch (state) {
       case CarbonControlItemState.hovered:
         return controlListItem.colorBgHover;
       case CarbonControlItemState.pressed:
         return controlListItem.colorBgPressed;
       case CarbonControlItemState.disabled:
-        return Colors.transparent;
+        return transparent;
       case CarbonControlItemState.enabled:
-        return Colors.transparent;
+        return transparent;
       case CarbonControlItemState.readOnly:
-        return Colors.transparent;
+        return transparent;
       default:
-        return Colors.transparent;
+        return transparent;
     }
   }
 }
