@@ -34,7 +34,7 @@ class CarbonBadgeStatusModifier {
               status is! Warning &&
               status is! Accent &&
               status is! Neutral)
-          ? Colors.transparent
+          ? colorTheme.opacityTransparent
           : colorTheme.actionDisabled;
     }
 
@@ -102,7 +102,7 @@ class CarbonBadgeStatusModifier {
         Negative() => colorTheme.contentStatusNegative,
       };
     }
-    return Colors.black;
+    return colorTheme.contentDefault;
   }
 
   /// Return the icon based on badge status
