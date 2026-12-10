@@ -14,6 +14,7 @@
 library;
 
 import 'package:carbon_core/components/content_switcher/internal/carbon_content_switcher_style_modifier.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -117,7 +118,7 @@ class _CarbonContentSwitcherState extends State<CarbonContentSwitcher> {
                 ),
                 padding: EdgeInsets.all(space.fixedTwoExtraSmall),
                 decoration: BoxDecoration(
-                  color: widget.lowContrast ? tokens.colorBg : Colors.transparent,
+                  color: widget.lowContrast ? tokens.colorBg : ColorRawTokens.transparent,
                   border: widget.lowContrast
                       ? null
                       : Border.all(
@@ -179,7 +180,7 @@ class _CarbonContentSwitcherState extends State<CarbonContentSwitcher> {
           decoration: BoxDecoration(
             color: selected && widget.lowContrast
                 ? tokens.colorSelectedBg
-                : Colors.transparent,
+                : ColorRawTokens.transparent,
             border: selected && !widget.lowContrast
                 ? Border.all(
                     color: tokens.colorBorder,
