@@ -13,6 +13,7 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:carbon_accessibility_plugin/carbon_accessibility_plugin.dart';
@@ -164,7 +165,7 @@ class _CarbonCheckboxState extends State<CarbonCheckbox> {
         // onTap allows TalkBack to say "double tap to activate," so we need to do an exclude semantics here.
         excludeSemantics: true,
         child: Material(
-          color: Colors.transparent,
+          color: ColorRawTokens.transparent,
           child: SizedBox(
             width: checkbox.sizeMaxHeight,
             child: InkWell(
@@ -190,8 +191,8 @@ class _CarbonCheckboxState extends State<CarbonCheckbox> {
                       });
                     }
                   : null,
-              splashColor: Colors.transparent,
-              highlightColor: Colors.transparent,
+              splashColor: ColorRawTokens.transparent,
+              highlightColor: ColorRawTokens.transparent,
               onHover: (hovering) {
                 setState(() {
                   _isHovered = hovering;
@@ -213,7 +214,7 @@ class _CarbonCheckboxState extends State<CarbonCheckbox> {
                       ? checkboxBackgroundModifier.getBackgroundColor(
                           checkboxState,
                         )
-                      : Colors.transparent,
+                      : ColorRawTokens.transparent,
                   borderRadius: BorderRadius.circular(
                     checkboxBorderModifier.getBorderRadius(
                       controlListItem.borderRadiusItemOnly,
