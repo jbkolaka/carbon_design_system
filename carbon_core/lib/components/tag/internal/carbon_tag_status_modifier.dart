@@ -189,7 +189,7 @@ class CarbonTagStatusModifier {
       };
     }
 
-    return Colors.black;
+    return CarbonTheme.of(context).colorScheme(context).contentDefault;
   }
 
   /// Returns the icon color for the **neutral** status.
