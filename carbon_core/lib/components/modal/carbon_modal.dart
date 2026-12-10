@@ -14,6 +14,7 @@
 library;
 
 import 'dart:math' as math;
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 
 import 'package:carbon_core/components/modal/internal/carbon_modal_style_modifier.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
@@ -109,7 +110,7 @@ class CarbonModal extends StatelessWidget {
     return Dialog(
       insetPadding: EdgeInsets.all(tokens.spacePadding),
       backgroundColor: tokens.colorBg,
-      surfaceTintColor: Colors.transparent,
+      surfaceTintColor: ColorRawTokens.transparent,
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(tokens.borderRadius),
