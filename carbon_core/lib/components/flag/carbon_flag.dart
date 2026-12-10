@@ -13,6 +13,7 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:carbon_theme_contract/carbon_theme.dart';
 
 // Base dimensions of a flag (logical pixels, before text-scale is applied).
 const double _kFlagBaseWidth = 67.0;
@@ -79,11 +80,13 @@ class CarbonFlag extends StatelessWidget {
 
     // Flags are purely decorative — always excluded from the semantics tree.
     // The country name must be communicated through a sibling text element.
+    final borderRadius = CarbonTheme.of(context).borderTokens.radiusSmall;
+
     return ExcludeSemantics(
       child: ClipRRect(
         // Rounded corners ensure the flag is visually contained regardless
         // of the surrounding background or the flag's own shape.
-        borderRadius: BorderRadius.circular(2),
+        borderRadius: BorderRadius.circular(borderRadius),
         child: SvgPicture.asset(
           'assets/flags/${countryCode.toLowerCase()}.svg',
           width: scaledWidth,
