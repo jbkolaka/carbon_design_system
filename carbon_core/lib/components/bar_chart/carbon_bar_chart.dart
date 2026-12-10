@@ -15,6 +15,8 @@ library;
 
 import 'package:carbon_core/components/bar_chart/internal/carbon_bar_chart_painter.dart';
 import 'package:carbon_core/components/utilities/chart_utils.dart';
+import 'package:carbon_global_raw_tokens/dimension_raw_tokens.dart';
+import 'package:carbon_global_raw_tokens/opacity_raw_tokens.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:carbon_theme_contract/theme/tokens/components/carbon_chart_tokens.dart';
 import 'package:material_ui/material_ui.dart';
@@ -345,7 +347,7 @@ class _CarbonBarChartState extends State<CarbonBarChart> {
     }
 
     final tooltipStyle = TextStyle(
-      fontSize: 11,
+      fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
       color: chartTokens.colorTooltipText,
     );
 
@@ -360,14 +362,14 @@ class _CarbonBarChartState extends State<CarbonBarChart> {
           Row(
             children: [
               Container(
-                width: 8,
-                height: 8,
+                width: DimensionRawTokens.dimension100,
+                height: DimensionRawTokens.dimension100,
                 decoration: BoxDecoration(
                   color: hb.seriesColor,
-                  borderRadius: BorderRadius.circular(1),
+                  borderRadius: BorderRadius.circular(DimensionRawTokens.dimensionOutOfSystem25),
                 ),
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: DimensionRawTokens.dimensionOutOfSystem150),
               Expanded(
                 child: Text(
                   hb.series.name,
@@ -378,7 +380,7 @@ class _CarbonBarChartState extends State<CarbonBarChart> {
               ),
             ],
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: DimensionRawTokens.dimension50),
           Text('Category: ${hb.item.category}', style: tooltipStyle),
           Text(
             'Value: ${CarbonChartUtils.formatValue(hb.item.value)}',
@@ -388,7 +390,7 @@ class _CarbonBarChartState extends State<CarbonBarChart> {
             Text(
               hb.item.label!,
               style: tooltipStyle.copyWith(
-                fontSize: 10,
+                fontSize: DimensionRawTokens.dimensionOutOfSystem250,
                 color: chartTokens.colorTooltipText.withValues(alpha: 0.85),
               ),
             ),
