@@ -262,7 +262,9 @@ class _CarbonFileUploadState extends State<CarbonFileUpload> {
       }
     } catch (_) {
       if (mounted) {
-        setState(() => _errorMessage = 'Files could not be selected. Try again.');
+        setState(
+          () => _errorMessage = 'Files could not be selected. Try again.',
+        );
       }
     }
   }
@@ -283,9 +285,7 @@ class _CarbonFileUploadState extends State<CarbonFileUpload> {
     setState(() {
       _errorMessage = rejected.isEmpty ? null : rejected.join('\n');
       if (accepted.isNotEmpty) {
-        _files = widget.multiple
-            ? [..._files, ...accepted]
-            : [accepted.first];
+        _files = widget.multiple ? [..._files, ...accepted] : [accepted.first];
       }
     });
     if (accepted.isNotEmpty) {

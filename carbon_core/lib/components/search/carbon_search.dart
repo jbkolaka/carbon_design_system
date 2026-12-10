@@ -185,7 +185,10 @@ class _CarbonSearchState extends State<CarbonSearch> {
 
     final searchField = AnimatedContainer(
       duration: motion.durationModerate01,
-      curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+      curve: motion.motion(
+        motion.EasingName.standard,
+        motion.EasingMode.productive,
+      ),
       height: height,
       width: widget.isExpandable
           ? (isExpanded ? (widget.defaultWidth ?? 300.0) : minWidth)
@@ -220,7 +223,9 @@ class _CarbonSearchState extends State<CarbonSearch> {
                   icon: Icon(
                     Icons.search,
                     size: iconSize,
-                    color: isEnabled ? tokens.colorIcon : tokens.colorTextDisabled,
+                    color: isEnabled
+                        ? tokens.colorIcon
+                        : tokens.colorTextDisabled,
                   ),
                   tooltip: widget.label ?? widget.placeholder,
                   onPressed: isEnabled ? _toggleExpand : null,
@@ -232,7 +237,9 @@ class _CarbonSearchState extends State<CarbonSearch> {
                 child: Icon(
                   Icons.search,
                   size: iconSize,
-                  color: isEnabled ? tokens.colorIcon : tokens.colorTextDisabled,
+                  color: isEnabled
+                      ? tokens.colorIcon
+                      : tokens.colorTextDisabled,
                 ),
               ),
               Expanded(
@@ -244,7 +251,9 @@ class _CarbonSearchState extends State<CarbonSearch> {
                   autofocus: widget.autoFocus,
                   style: TextStyle(
                     fontSize: fontSize,
-                    color: isEnabled ? tokens.colorText : tokens.colorTextDisabled,
+                    color: isEnabled
+                        ? tokens.colorText
+                        : tokens.colorTextDisabled,
                   ),
                   cursorColor: tokens.colorBorderFocus,
                   cursorWidth: 1.0,
@@ -305,7 +314,9 @@ class _CarbonSearchState extends State<CarbonSearch> {
             style: theme.typographyTokens
                 .typeLabelDefaultSmall(context)
                 .copyWith(
-                  color: isEnabled ? colors.textSecondary : tokens.colorTextDisabled,
+                  color: isEnabled
+                      ? colors.textSecondary
+                      : tokens.colorTextDisabled,
                 ),
           ),
           SizedBox(height: space.fixedExtraSmall),

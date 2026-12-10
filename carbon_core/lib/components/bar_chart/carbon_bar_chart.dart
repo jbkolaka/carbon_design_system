@@ -113,7 +113,7 @@ class CarbonBarChart extends StatefulWidget {
   final double barCornerRadius;
   final double height;
   final void Function(CarbonBarChartSeries series, CarbonBarChartItem item)?
-      onBarTap;
+  onBarTap;
 
   @override
   State<CarbonBarChart> createState() => _CarbonBarChartState();
@@ -207,8 +207,9 @@ class _CarbonBarChartState extends State<CarbonBarChart> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final chartWidth =
-            constraints.maxWidth.isFinite ? constraints.maxWidth : 400.0;
+        final chartWidth = constraints.maxWidth.isFinite
+            ? constraints.maxWidth
+            : 400.0;
         final chartSize = Size(chartWidth, widget.height);
         final chartRect = calculateBarChartRect(
           chartSize,
@@ -238,9 +239,9 @@ class _CarbonBarChartState extends State<CarbonBarChart> {
                     padding: EdgeInsets.only(bottom: space.fixedExtraSmall),
                     child: Text(
                       widget.title!,
-                      style: typography.typeHeadingSmall(context).copyWith(
-                        color: chartTokens.colorTitle,
-                      ),
+                      style: typography
+                          .typeHeadingSmall(context)
+                          .copyWith(color: chartTokens.colorTitle),
                     ),
                   ),
                 ],
@@ -254,12 +255,14 @@ class _CarbonBarChartState extends State<CarbonBarChart> {
                         for (int i = 0; i < widget.series.length; i++)
                           CarbonChartLegendItem(
                             name: widget.series[i].name,
-                            color: widget.series[i].color ??
+                            color:
+                                widget.series[i].color ??
                                 palette[i % palette.length],
                             textColor: chartTokens.colorLabel,
                             swatchRadius: 1.0,
-                            isDisabled:
-                                _hiddenSeries.contains(widget.series[i].name),
+                            isDisabled: _hiddenSeries.contains(
+                              widget.series[i].name,
+                            ),
                             onTap: () => _toggleSeries(widget.series[i].name),
                           ),
                       ],
@@ -270,7 +273,8 @@ class _CarbonBarChartState extends State<CarbonBarChart> {
                   height: widget.height,
                   width: chartWidth,
                   child: MouseRegion(
-                    onHover: (event) => _onHover(event.localPosition, chartRect),
+                    onHover: (event) =>
+                        _onHover(event.localPosition, chartRect),
                     onExit: (_) => _onExit(),
                     child: GestureDetector(
                       onTapDown: (details) {
@@ -347,7 +351,9 @@ class _CarbonBarChartState extends State<CarbonBarChart> {
     }
 
     final tooltipStyle = TextStyle(
-      fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
+      fontSize:
+          DimensionRawTokens.dimension150 -
+          DimensionRawTokens.dimensionOutOfSystem25,
       color: chartTokens.colorTooltipText,
     );
 
@@ -366,7 +372,9 @@ class _CarbonBarChartState extends State<CarbonBarChart> {
                 height: DimensionRawTokens.dimension100,
                 decoration: BoxDecoration(
                   color: hb.seriesColor,
-                  borderRadius: BorderRadius.circular(DimensionRawTokens.dimensionOutOfSystem25),
+                  borderRadius: BorderRadius.circular(
+                    DimensionRawTokens.dimensionOutOfSystem25,
+                  ),
                 ),
               ),
               const SizedBox(width: DimensionRawTokens.dimensionOutOfSystem150),

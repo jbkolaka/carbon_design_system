@@ -59,7 +59,8 @@ enum InteractionAspect { hover, pressed, focused, readOnly }
 /// ## Update Notifications
 /// The model will notify its dependents when the interaction states change,
 /// allowing for responsive UI updates based on user interactions.
-class CarbonInheritedInteractionModel extends InheritedModel<InteractionAspect> {
+class CarbonInheritedInteractionModel
+    extends InheritedModel<InteractionAspect> {
   final CarbonInteractionStateController state;
 
   const CarbonInheritedInteractionModel({
@@ -68,8 +69,14 @@ class CarbonInheritedInteractionModel extends InheritedModel<InteractionAspect> 
     required super.child,
   });
 
-  static CarbonInheritedInteractionModel? of(BuildContext context, InteractionAspect aspect) {
-    return InheritedModel.inheritFrom<CarbonInheritedInteractionModel>(context, aspect: aspect);
+  static CarbonInheritedInteractionModel? of(
+    BuildContext context,
+    InteractionAspect aspect,
+  ) {
+    return InheritedModel.inheritFrom<CarbonInheritedInteractionModel>(
+      context,
+      aspect: aspect,
+    );
   }
 
   @override
@@ -78,14 +85,20 @@ class CarbonInheritedInteractionModel extends InheritedModel<InteractionAspect> 
   }
 
   @override
-  bool updateShouldNotifyDependent(CarbonInheritedInteractionModel oldWidget, Set<InteractionAspect> aspects) {
-    if (aspects.contains(InteractionAspect.hover) && state.isHovered != oldWidget.state.isHovered) {
+  bool updateShouldNotifyDependent(
+    CarbonInheritedInteractionModel oldWidget,
+    Set<InteractionAspect> aspects,
+  ) {
+    if (aspects.contains(InteractionAspect.hover) &&
+        state.isHovered != oldWidget.state.isHovered) {
       return true;
     }
-    if (aspects.contains(InteractionAspect.pressed) && state.isPressed != oldWidget.state.isPressed) {
+    if (aspects.contains(InteractionAspect.pressed) &&
+        state.isPressed != oldWidget.state.isPressed) {
       return true;
     }
-    if (aspects.contains(InteractionAspect.focused) && state.isFocused != oldWidget.state.isFocused) {
+    if (aspects.contains(InteractionAspect.focused) &&
+        state.isFocused != oldWidget.state.isFocused) {
       return true;
     }
     return false;

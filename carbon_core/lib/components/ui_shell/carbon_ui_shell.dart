@@ -221,7 +221,9 @@ class CarbonUiShellLeftPanel extends StatelessWidget {
     return Container(
       height: tokens.sizeHeaderHeight,
       padding: EdgeInsets.symmetric(
-        horizontal: collapsed ? space.fixedExtraSmall : tokens.spacePaddingInline,
+        horizontal: collapsed
+            ? space.fixedExtraSmall
+            : tokens.spacePaddingInline,
       ),
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: tokens.colorPanelBorder)),
@@ -264,12 +266,16 @@ class CarbonUiShellLeftPanel extends StatelessWidget {
           return Padding(
             padding: const EdgeInsets.only(bottom: 2),
             child: Material(
-              color: isSelected ? tokens.colorNavSelectedBg : ColorRawTokens.transparent,
+              color: isSelected
+                  ? tokens.colorNavSelectedBg
+                  : ColorRawTokens.transparent,
               child: InkWell(
                 onTap: () => onSelect?.call(index),
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    horizontal: collapsed ? space.fixedExtraSmall : space.fixedSmall,
+                    horizontal: collapsed
+                        ? space.fixedExtraSmall
+                        : space.fixedSmall,
                     vertical: space.fixedExtraSmall,
                   ),
                   child: Row(
@@ -320,7 +326,9 @@ class CarbonUiShellLeftPanel extends StatelessWidget {
     final space = theme.spaceScheme(context);
 
     return Container(
-      padding: EdgeInsets.all(collapsed ? space.fixedExtraSmall : space.fixedSmall),
+      padding: EdgeInsets.all(
+        collapsed ? space.fixedExtraSmall : space.fixedSmall,
+      ),
       decoration: BoxDecoration(
         border: Border(top: BorderSide(color: tokens.colorPanelBorder)),
       ),

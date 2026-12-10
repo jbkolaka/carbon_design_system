@@ -23,21 +23,34 @@ class CarbonChipControlBackgroundColorModifier {
 
   CarbonChipControlBackgroundColorModifier(this.context);
 
-  Color? getBackgroundColor(CarbonChipControlState state, [bool isSelected = false]) {
+  Color? getBackgroundColor(
+    CarbonChipControlState state, [
+    bool isSelected = false,
+  ]) {
     final chipToken = CarbonTheme.of(context).componentsTokens(context).chip;
     final selected = isSelected == true;
 
     switch (state) {
       case CarbonChipControlState.enabled:
-        return selected ? chipToken.colorBgSelectedEnabled : chipToken.colorBgUnselectedEnabled;
+        return selected
+            ? chipToken.colorBgSelectedEnabled
+            : chipToken.colorBgUnselectedEnabled;
       case CarbonChipControlState.disabled:
-        return selected ? chipToken.colorBgSelectedDisabled : chipToken.colorBgUnselectedDisabled;
+        return selected
+            ? chipToken.colorBgSelectedDisabled
+            : chipToken.colorBgUnselectedDisabled;
       case CarbonChipControlState.hovered:
-        return selected ? chipToken.colorBgSelectedHover : chipToken.colorBgUnselectedHover;
+        return selected
+            ? chipToken.colorBgSelectedHover
+            : chipToken.colorBgUnselectedHover;
       case CarbonChipControlState.pressed:
-        return selected ? chipToken.colorBgSelectedPressed : chipToken.colorBgUnselectedPressed;
+        return selected
+            ? chipToken.colorBgSelectedPressed
+            : chipToken.colorBgUnselectedPressed;
       case CarbonChipControlState.focused:
-        return selected ? chipToken.colorBgSelectedFocus : chipToken.colorBgUnselectedFocus;
+        return selected
+            ? chipToken.colorBgSelectedFocus
+            : chipToken.colorBgUnselectedFocus;
     }
   }
 }

@@ -118,7 +118,8 @@ class CarbonBottomSheetScaffold extends StatefulWidget {
   final ValueChanged<bool>? onExpansionChanged;
 
   @override
-  CarbonBottomSheetScaffoldState createState() => CarbonBottomSheetScaffoldState();
+  CarbonBottomSheetScaffoldState createState() =>
+      CarbonBottomSheetScaffoldState();
 }
 
 /// State for [CarbonBottomSheetScaffold].
@@ -215,7 +216,9 @@ class CarbonBottomSheetScaffoldState extends State<CarbonBottomSheetScaffold>
   Widget build(BuildContext context) {
     final theme = CarbonTheme.of(context);
     final contentColor = theme.colorScheme(context).contentDefault;
-    final bottomSheetTheme = CarbonBottomSheetThemeHelper.buildThemeData(context);
+    final bottomSheetTheme = CarbonBottomSheetThemeHelper.buildThemeData(
+      context,
+    );
     final l10n = CarbonLocalizations.of(context);
 
     return Scaffold(

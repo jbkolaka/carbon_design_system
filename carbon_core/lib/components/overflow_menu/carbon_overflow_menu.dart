@@ -102,7 +102,10 @@ class _CarbonOverflowMenuState extends State<CarbonOverflowMenu>
     );
     _animation = CurvedAnimation(
       parent: _animationController,
-      curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+      curve: motion.motion(
+        motion.EasingName.standard,
+        motion.EasingMode.productive,
+      ),
     );
     widget.controller.addListener(_onControllerChanged);
   }

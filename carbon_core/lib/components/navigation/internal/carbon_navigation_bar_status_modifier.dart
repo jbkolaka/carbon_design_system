@@ -31,7 +31,9 @@ class CarbonNavigationBarStatusModifier {
     bool isSelected = false,
   ]) {
     final barTheme = CarbonTheme.of(context).componentsTokens(context).bar;
-    final colorTokens = CarbonTheme.of(context).colorScheme(context).colorTokens;
+    final colorTokens = CarbonTheme.of(context)
+        .colorScheme(context)
+        .colorTokens;
 
     switch (state) {
       case CarbonNavigationBarControlState.enabled:

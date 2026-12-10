@@ -46,8 +46,7 @@ class CarbonGrid extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final maxBpWidth =
-            CarbonGridConfig.gridBreakpoints.values.last.width;
+        final maxBpWidth = CarbonGridConfig.gridBreakpoints.values.last.width;
         final maxWidth = fullWidth ? constraints.maxWidth : maxBpWidth;
         final innerWidth = (fullWidth ? constraints.maxWidth : maxWidth).clamp(
           0.0,

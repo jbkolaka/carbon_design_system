@@ -70,15 +70,17 @@ class CarbonToolbarTopActionModifier {
   }
 
   Widget buildActionIcon(String? customIcon, bool enabled, bool isPressed) {
-    final enabledColorToken = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).button.colorContentMinimalEnabled;
-    final disabledColorToken = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).button.colorContentMinimalDisabled;
-    final pressedColor = CarbonTheme.of(
-      context,
-    ).colorScheme(context).actionPressed;
+    final enabledColorToken = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .button
+        .colorContentMinimalEnabled;
+    final disabledColorToken = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .button
+        .colorContentMinimalDisabled;
+    final pressedColor = CarbonTheme.of(context)
+        .colorScheme(context)
+        .actionPressed;
 
     return SvgPicture.asset(
       alignment: AlignmentDirectional.center,
@@ -100,15 +102,17 @@ class CarbonToolbarTopActionModifier {
   }
 
   Widget buildBackIcon(bool enabled, bool isPressed) {
-    final enabledColorToken = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).button.colorContentMinimalEnabled;
-    final disabledColorToken = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).button.colorContentMinimalDisabled;
-    final pressedColor = CarbonTheme.of(
-      context,
-    ).colorScheme(context).actionPressed;
+    final enabledColorToken = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .button
+        .colorContentMinimalEnabled;
+    final disabledColorToken = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .button
+        .colorContentMinimalDisabled;
+    final pressedColor = CarbonTheme.of(context)
+        .colorScheme(context)
+        .actionPressed;
 
     return SvgPicture.asset(
       width: 28,

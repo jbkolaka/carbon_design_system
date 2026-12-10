@@ -85,7 +85,8 @@ class CarbonBubbleChart extends StatefulWidget {
   final void Function(
     CarbonBubbleChartSeries series,
     CarbonBubbleChartPoint point,
-  )? onBubbleTap;
+  )?
+  onBubbleTap;
 
   @override
   State<CarbonBubbleChart> createState() => _CarbonBubbleChartState();
@@ -183,8 +184,9 @@ class _CarbonBubbleChartState extends State<CarbonBubbleChart> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final chartWidth =
-            constraints.maxWidth.isFinite ? constraints.maxWidth : 400.0;
+        final chartWidth = constraints.maxWidth.isFinite
+            ? constraints.maxWidth
+            : 400.0;
         final chartSize = Size(chartWidth, widget.height);
 
         return SizedBox(
@@ -200,9 +202,9 @@ class _CarbonBubbleChartState extends State<CarbonBubbleChart> {
                     padding: EdgeInsets.only(bottom: space.fixedExtraSmall),
                     child: Text(
                       widget.title!,
-                      style: typography.typeHeadingSmall(context).copyWith(
-                        color: chartTokens.colorTitle,
-                      ),
+                      style: typography
+                          .typeHeadingSmall(context)
+                          .copyWith(color: chartTokens.colorTitle),
                     ),
                   ),
                 ],
@@ -216,12 +218,14 @@ class _CarbonBubbleChartState extends State<CarbonBubbleChart> {
                         for (int i = 0; i < widget.series.length; i++)
                           CarbonChartLegendItem(
                             name: widget.series[i].name,
-                            color: widget.series[i].color ??
+                            color:
+                                widget.series[i].color ??
                                 palette[i % palette.length],
                             textColor: chartTokens.colorLabel,
                             isCircularSwatch: true,
-                            isDisabled:
-                                _hiddenSeries.contains(widget.series[i].name),
+                            isDisabled: _hiddenSeries.contains(
+                              widget.series[i].name,
+                            ),
                             onTap: () => _toggleSeries(widget.series[i].name),
                           ),
                       ],
@@ -296,12 +300,15 @@ class _CarbonBubbleChartState extends State<CarbonBubbleChart> {
       top = pos.dy + hb.radius + 10;
     }
 
-    final xLabel = hb.point.label ??
+    final xLabel =
+        hb.point.label ??
         (widget.xAxisLabels.length > hb.pointIndex
             ? widget.xAxisLabels[hb.pointIndex]
             : CarbonChartUtils.formatValue(hb.point.x));
     final tooltipStyle = TextStyle(
-      fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
+      fontSize:
+          DimensionRawTokens.dimension150 -
+          DimensionRawTokens.dimensionOutOfSystem25,
       color: chartTokens.colorTooltipText,
     );
 

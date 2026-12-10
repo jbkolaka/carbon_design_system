@@ -56,7 +56,8 @@ class CarbonSearchStyleModifier {
     final space = CarbonTheme.of(context).spaceScheme(context);
     return switch (size) {
       CarbonSearchSize.small => space.fixedTwoExtraSmall,
-      CarbonSearchSize.medium || CarbonSearchSize.large => space.fixedExtraSmall,
+      CarbonSearchSize.medium ||
+      CarbonSearchSize.large => space.fixedExtraSmall,
     };
   }
 

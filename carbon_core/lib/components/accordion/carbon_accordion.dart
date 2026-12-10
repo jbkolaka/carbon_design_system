@@ -151,12 +151,14 @@ class _CarbonAccordionState extends State<CarbonAccordion> {
     final title = Expanded(
       child: Text(
         widget.ordered ? '${index + 1}. ${item.title}' : item.title,
-        style: theme.typographyTokens.typeBodyStrongMedium(context).copyWith(
-          color: CarbonAccordionStyleModifier.getTextColor(
-            context,
-            disabled: disabled,
-          ),
-        ),
+        style: theme.typographyTokens
+            .typeBodyStrongMedium(context)
+            .copyWith(
+              color: CarbonAccordionStyleModifier.getTextColor(
+                context,
+                disabled: disabled,
+              ),
+            ),
       ),
     );
 
@@ -182,7 +184,9 @@ class _CarbonAccordionState extends State<CarbonAccordion> {
               child: SizedBox(
                 height: headerHeight,
                 child: Padding(
-                  padding: CarbonAccordionStyleModifier.getHeaderPadding(context),
+                  padding: CarbonAccordionStyleModifier.getHeaderPadding(
+                    context,
+                  ),
                   child: Row(
                     children:
                         widget.iconPosition ==
@@ -197,7 +201,10 @@ class _CarbonAccordionState extends State<CarbonAccordion> {
           ClipRect(
             child: AnimatedSize(
               duration: motion.durationModerate01,
-              curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+              curve: motion.motion(
+                motion.EasingName.standard,
+                motion.EasingMode.productive,
+              ),
               alignment: Alignment.topCenter,
               child: expanded
                   ? Padding(

@@ -165,13 +165,19 @@ class _CarbonToolbarTopState extends State<CarbonToolbarTop> {
             middle: Text(
               textAlign: TextAlign.center,
               widget.title ?? "",
-              style: TextStyle(
-                color: CarbonTheme.of(
-                  context,
-                ).colorScheme(context).contentDefault,
-                overflow: TextOverflow.ellipsis,
-                fontFamily: CarbonTheme.of(context).fontFamily,
-              ).copyWith(letterSpacing: -0.43, fontSize: DimensionRawTokens.dimension200 + DimensionRawTokens.dimensionOutOfSystem25),
+              style:
+                  TextStyle(
+                    color: CarbonTheme.of(context)
+                        .colorScheme(context)
+                        .contentDefault,
+                    overflow: TextOverflow.ellipsis,
+                    fontFamily: CarbonTheme.of(context).fontFamily,
+                  ).copyWith(
+                    letterSpacing: -0.43,
+                    fontSize:
+                        DimensionRawTokens.dimension200 +
+                        DimensionRawTokens.dimensionOutOfSystem25,
+                  ),
             ),
             automaticBackgroundVisibility: false,
             automaticallyImplyLeading: false,
@@ -237,7 +243,9 @@ class _CarbonToolbarTopState extends State<CarbonToolbarTop> {
                 .typeDisplayMedium(context)
                 .copyWith(
                   color: colorToken.contentDefault,
-                  fontSize: DimensionRawTokens.dimension400 + DimensionRawTokens.dimensionOutOfSystem50,
+                  fontSize:
+                      DimensionRawTokens.dimension400 +
+                      DimensionRawTokens.dimensionOutOfSystem50,
                   letterSpacing: 0.4,
                 ),
           ),

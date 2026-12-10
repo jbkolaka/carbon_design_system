@@ -1,4 +1,3 @@
-
 /*
  * // Software Name: Carbon Design System Flutter
  * // SPDX-FileCopyrightText: Copyright (c) IBM Corp.
@@ -23,7 +22,6 @@ import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:carbon_core/components/button/carbon_button.dart';
 
 class CarbonTopAppBarActionsModifier {
-
   /// Retrieves and reorders the trailing action widgets to ensure avatar is positioned last.
   ///
   /// Parameters:
@@ -37,13 +35,15 @@ class CarbonTopAppBarActionsModifier {
   /// - The original [actions] list if no avatar is found
   ///
   List<Widget>? getTrailingActionList(
-      BuildContext context,
-      List<CarbonTopBarActionConfig>? actionsList,
-      List<Widget> actions) {
+    BuildContext context,
+    List<CarbonTopBarActionConfig>? actionsList,
+    List<Widget> actions,
+  ) {
     if (actionsList == null) return null;
 
-    final avatarIndex = actionsList
-        .indexWhere((a) => a.type == CarbonTopBarActionType.avatar);
+    final avatarIndex = actionsList.indexWhere(
+      (a) => a.type == CarbonTopBarActionType.avatar,
+    );
 
     final orderedList = List<Widget>.from(actions);
 
@@ -58,10 +58,11 @@ class CarbonTopAppBarActionsModifier {
   ///
   /// Returns `null` if [action] is null or has type [CarbonTopBarActionType.none].
   Widget? getLeadingIconButton(
-      BuildContext context,
-      CarbonTopBarActionConfig? action,
-      ) {
-    if (action == null || action.type == CarbonTopBarActionType.none) return null;
+    BuildContext context,
+    CarbonTopBarActionConfig? action,
+  ) {
+    if (action == null || action.type == CarbonTopBarActionType.none)
+      return null;
 
     final modifier = CarbonTopAppBarNavigationIconModifier();
     final isCustom = action.type == CarbonTopBarActionType.custom;
@@ -79,15 +80,15 @@ class CarbonTopAppBarActionsModifier {
       child: isCustom
           ? button
           : Semantics(
-        label: modifier.getNavigationIconLabel(
-          context,
-          action.type,
-          action.contentDescription,
-        ),
-        button: true,
-        onTap: action.onActionPressed,
-        child: ExcludeSemantics(child: button),
-      ),
+              label: modifier.getNavigationIconLabel(
+                context,
+                action.type,
+                action.contentDescription,
+              ),
+              button: true,
+              onTap: action.onActionPressed,
+              child: ExcludeSemantics(child: button),
+            ),
     );
   }
 }

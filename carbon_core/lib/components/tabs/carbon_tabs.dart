@@ -153,12 +153,12 @@ class _CarbonTabsState extends State<CarbonTabs> {
             children: [for (final tab in tabs) Expanded(child: tab)],
           )
         : horizontal
-            ? Row(mainAxisSize: MainAxisSize.min, children: tabs)
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
-                children: tabs,
-              );
+        ? Row(mainAxisSize: MainAxisSize.min, children: tabs)
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: tabs,
+          );
     final listContent = horizontal && !widget.fullWidth
         ? SingleChildScrollView(scrollDirection: Axis.horizontal, child: tabRow)
         : tabRow;
@@ -205,8 +205,7 @@ class _CarbonTabsState extends State<CarbonTabs> {
     final borderColor = focused
         ? colors.focus
         : (selected ? tokens.colorIndicator : ColorRawTokens.transparent);
-    final borderWidth =
-        selected || focused ? tokens.sizeIndicatorWidth : 0.0;
+    final borderWidth = selected || focused ? tokens.sizeIndicatorWidth : 0.0;
 
     return Semantics(
       container: true,
@@ -261,7 +260,10 @@ class _CarbonTabsState extends State<CarbonTabs> {
                 children: [
                   if (tab.icon != null) ...[
                     IconTheme(
-                      data: IconThemeData(size: tokens.sizeIcon, color: fgColor),
+                      data: IconThemeData(
+                        size: tokens.sizeIcon,
+                        color: fgColor,
+                      ),
                       child: tab.icon!,
                     ),
                     SizedBox(width: tokens.spaceIconGap),
@@ -275,8 +277,9 @@ class _CarbonTabsState extends State<CarbonTabs> {
                           .typeBodyDefaultMedium(context)
                           .copyWith(
                             color: fgColor,
-                            fontWeight:
-                                selected ? FontWeight.w600 : FontWeight.w400,
+                            fontWeight: selected
+                                ? FontWeight.w600
+                                : FontWeight.w400,
                           ),
                     ),
                   ),
@@ -303,10 +306,12 @@ class _CarbonTabsState extends State<CarbonTabs> {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
     final horizontal = widget.orientation == CarbonTabsOrientation.horizontal;
     final key = event.logicalKey;
-    final forwardKey =
-        horizontal ? LogicalKeyboardKey.arrowRight : LogicalKeyboardKey.arrowDown;
-    final backwardKey =
-        horizontal ? LogicalKeyboardKey.arrowLeft : LogicalKeyboardKey.arrowUp;
+    final forwardKey = horizontal
+        ? LogicalKeyboardKey.arrowRight
+        : LogicalKeyboardKey.arrowDown;
+    final backwardKey = horizontal
+        ? LogicalKeyboardKey.arrowLeft
+        : LogicalKeyboardKey.arrowUp;
 
     if (key == forwardKey || key == backwardKey) {
       _moveFocus(key == forwardKey ? 1 : -1);
@@ -361,7 +366,9 @@ class _CarbonTabsState extends State<CarbonTabs> {
   }
 
   void _select(int index) {
-    if (index < 0 || index >= widget.tabs.length || widget.tabs[index].disabled) {
+    if (index < 0 ||
+        index >= widget.tabs.length ||
+        widget.tabs[index].disabled) {
       return;
     }
     final selectionChanged = _selectedIndex != index;

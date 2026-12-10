@@ -29,23 +29,20 @@ class CarbonFormFieldsTextColorModifier {
     if (error) {
       switch (state) {
         case CarbonFormFieldsControlState.enabled:
-          return colorsScheme(
-            context,
-          ).actionNegativeEnabled; // Color for enabled state with error
+          return colorsScheme(context)
+              .actionNegativeEnabled; // Color for enabled state with error
         case CarbonFormFieldsControlState.disabled:
           throw StateError(
             "Color not allowed for disabled state when error is true",
           ); // Handle disabled state
         case CarbonFormFieldsControlState.hovered:
-          return colorsScheme(
-            context,
-          ).actionNegativeHover; // Color for hovered state with error
+          return colorsScheme(context)
+              .actionNegativeHover; // Color for hovered state with error
         case CarbonFormFieldsControlState.pressed:
           throw UnimplementedError();
         case CarbonFormFieldsControlState.focused:
-          return colorsScheme(
-            context,
-          ).actionNegativePressed; // Color for focused state with error
+          return colorsScheme(context)
+              .actionNegativePressed; // Color for focused state with error
         case CarbonFormFieldsControlState.readOnly:
           throw StateError(
             "Color not allowed for readOnly state when error is true",
@@ -60,15 +57,13 @@ class CarbonFormFieldsTextColorModifier {
         case CarbonFormFieldsControlState.enabled:
           return colorsScheme(context).contentMuted; // Color for selected state
         case CarbonFormFieldsControlState.disabled:
-          return colorsScheme(
-            context,
-          ).actionDisabled; // Color for disabled state
+          return colorsScheme(context)
+              .actionDisabled; // Color for disabled state
         case CarbonFormFieldsControlState.hovered:
           return colorsScheme(context).contentMuted; // Color for hovered state
         case CarbonFormFieldsControlState.pressed:
-          return colorsScheme(
-            context,
-          ).contentDefault; // Color for pressed state
+          return colorsScheme(context)
+              .contentDefault; // Color for pressed state
         case CarbonFormFieldsControlState.focused:
           return colorsScheme(context).contentMuted; // Color for focused state
         case CarbonFormFieldsControlState.readOnly:
@@ -101,23 +96,20 @@ class CarbonFormFieldsTextColorModifier {
     if (error) {
       switch (state) {
         case CarbonFormFieldsControlState.enabled:
-          return colorsScheme(
-            context,
-          ).contentStatusNegative; // Color for enabled state with error
+          return colorsScheme(context)
+              .contentStatusNegative; // Color for enabled state with error
         case CarbonFormFieldsControlState.disabled:
           throw StateError(
             "Color not allowed for disabled state when error is true",
           ); // Handle disabled state
         case CarbonFormFieldsControlState.hovered:
-          return colorsScheme(
-            context,
-          ).contentStatusNegative; // Color for hovered state with error
+          return colorsScheme(context)
+              .contentStatusNegative; // Color for hovered state with error
         case CarbonFormFieldsControlState.pressed:
           throw UnimplementedError();
         case CarbonFormFieldsControlState.focused:
-          return colorsScheme(
-            context,
-          ).contentStatusNegative; // Color for focused state with error
+          return colorsScheme(context)
+              .contentStatusNegative; // Color for focused state with error
         case CarbonFormFieldsControlState.readOnly:
           throw StateError(
             "Color not allowed for readOnly state when error is true",
@@ -136,9 +128,8 @@ class CarbonFormFieldsTextColorModifier {
         case CarbonFormFieldsControlState.hovered:
           return colorsScheme(context).contentMuted; // Color for hovered state
         case CarbonFormFieldsControlState.pressed:
-          return colorsScheme(
-            context,
-          ).contentDefault; // Color for pressed state
+          return colorsScheme(context)
+              .contentDefault; // Color for pressed state
         case CarbonFormFieldsControlState.focused:
           return colorsScheme(context).contentMuted; // Color for focused state
         case CarbonFormFieldsControlState.readOnly:
@@ -200,27 +191,22 @@ class CarbonFormFieldsTextColorModifier {
     if (error) {
       switch (state) {
         case CarbonFormFieldsControlState.enabled:
-          return colorsScheme(
-            context,
-          ).actionNegativePressed; // Color for focused state with error
+          return colorsScheme(context)
+              .actionNegativePressed; // Color for focused state with error
         case CarbonFormFieldsControlState.disabled:
-          return colorsScheme(
-            context,
-          ).actionNegativePressed; // Color for focused state with error
+          return colorsScheme(context)
+              .actionNegativePressed; // Color for focused state with error
         case CarbonFormFieldsControlState.hovered:
-          return colorsScheme(
-            context,
-          ).actionNegativePressed; // Color for focused state with error
+          return colorsScheme(context)
+              .actionNegativePressed; // Color for focused state with error
         case CarbonFormFieldsControlState.pressed:
           throw UnimplementedError();
         case CarbonFormFieldsControlState.focused:
-          return colorsScheme(
-            context,
-          ).actionNegativePressed; // Color for focused state with error
+          return colorsScheme(context)
+              .actionNegativePressed; // Color for focused state with error
         case CarbonFormFieldsControlState.readOnly:
-          return colorsScheme(
-            context,
-          ).actionNegativePressed; // Color for focused state with error
+          return colorsScheme(context)
+              .actionNegativePressed; // Color for focused state with error
         case CarbonFormFieldsControlState.loading:
           throw UnimplementedError(
             "Error status for Loading state is not relevant",
@@ -229,33 +215,26 @@ class CarbonFormFieldsTextColorModifier {
     } else {
       switch (state) {
         case CarbonFormFieldsControlState.enabled:
-          return colorsScheme(
-            context,
-          ).contentDefault; // Color for focused state
+          return colorsScheme(context)
+              .contentDefault; // Color for focused state
         case CarbonFormFieldsControlState.disabled:
-          return colorsScheme(
-            context,
-          ).contentDefault; // Color for focused state
+          return colorsScheme(context)
+              .contentDefault; // Color for focused state
         case CarbonFormFieldsControlState.hovered:
-          return colorsScheme(
-            context,
-          ).contentDefault; // Color for focused state
+          return colorsScheme(context)
+              .contentDefault; // Color for focused state
         case CarbonFormFieldsControlState.pressed:
-          return colorsScheme(
-            context,
-          ).contentDefault; // Color for focused state
+          return colorsScheme(context)
+              .contentDefault; // Color for focused state
         case CarbonFormFieldsControlState.focused:
-          return colorsScheme(
-            context,
-          ).contentDefault; // Color for focused state
+          return colorsScheme(context)
+              .contentDefault; // Color for focused state
         case CarbonFormFieldsControlState.readOnly:
-          return colorsScheme(
-            context,
-          ).contentDefault; // Color for focused state
+          return colorsScheme(context)
+              .contentDefault; // Color for focused state
         case CarbonFormFieldsControlState.loading:
-          return colorsScheme(
-            context,
-          ).contentDefault; // Color for focused state
+          return colorsScheme(context)
+              .contentDefault; // Color for focused state
       }
     }
   }

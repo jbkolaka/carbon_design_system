@@ -50,17 +50,14 @@ class CarbonTopAppBarNavigationIconModifier {
   ) {
     switch (type) {
       case CarbonTopBarActionType.back:
-        return CarbonLocalizations.of(
-          context,
-        )?.core_topAppBar_backNavigationIcon_a11y;
+        return CarbonLocalizations.of(context)
+            ?.core_topAppBar_backNavigationIcon_a11y;
       case CarbonTopBarActionType.close:
-        return CarbonLocalizations.of(
-          context,
-        )?.core_topAppBar_closeNavigationIcon_a11y;
+        return CarbonLocalizations.of(context)
+            ?.core_topAppBar_closeNavigationIcon_a11y;
       case CarbonTopBarActionType.menu:
-        return CarbonLocalizations.of(
-          context,
-        )?.core_topAppBar_menuNavigationIcon_a11y;
+        return CarbonLocalizations.of(context)
+            ?.core_topAppBar_menuNavigationIcon_a11y;
       case CarbonTopBarActionType.custom:
         return semanticLabel;
       default:

@@ -167,7 +167,9 @@ class CarbonControlItemState extends State<CarbonControlItem> {
           padding: widget.edgeToEdge
               ? EdgeInsets.zero
               : EdgeInsets.symmetric(
-                  horizontal: CarbonTheme.of(context).gridScheme(context).margin,
+                  horizontal: CarbonTheme.of(context)
+                      .gridScheme(context)
+                      .margin,
                 ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -266,15 +268,15 @@ class CarbonControlItemState extends State<CarbonControlItem> {
                     // and to prevent a common 1-pixel rendering offset that can occur
                     // when using standard layout widgets, ensuring pixel-perfect alignment.
                     Positioned(
-                      bottom: CarbonTheme.of(
-                        context,
-                      ).spaceScheme(context).fixedNone,
-                      left: CarbonTheme.of(
-                        context,
-                      ).spaceScheme(context).fixedNone,
-                      right: CarbonTheme.of(
-                        context,
-                      ).spaceScheme(context).fixedNone,
+                      bottom: CarbonTheme.of(context)
+                          .spaceScheme(context)
+                          .fixedNone,
+                      left: CarbonTheme.of(context)
+                          .spaceScheme(context)
+                          .fixedNone,
+                      right: CarbonTheme.of(context)
+                          .spaceScheme(context)
+                          .fixedNone,
                       child: controlItemDivider(context),
                     ),
                 ],
@@ -315,9 +317,10 @@ class CarbonControlItemState extends State<CarbonControlItem> {
   }
 
   Widget controlItemDivider(BuildContext context) {
-    final actualThickness = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).divider.borderWidth;
+    final actualThickness = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .divider
+        .borderWidth;
     final divider = CarbonDivider.horizontal(thickness: actualThickness);
 
     return Padding(
@@ -341,16 +344,15 @@ class CarbonControlItemState extends State<CarbonControlItem> {
         alignment: Alignment.center,
         child: SizedBox(
           height: widget.componentType != CarbonControlItemType.switchButton
-              ? CarbonControlIndicatorModifier(
-                  context,
-                ).getSizeIndicator(widget.componentType, context)
-              : CarbonTheme.of(
-                  context,
-                ).componentsTokens(context).switchButton.sizeHeightTrack,
+              ? CarbonControlIndicatorModifier(context)
+                    .getSizeIndicator(widget.componentType, context)
+              : CarbonTheme.of(context)
+                    .componentsTokens(context)
+                    .switchButton
+                    .sizeHeightTrack,
           width: widget.componentType != CarbonControlItemType.switchButton
-              ? CarbonControlIndicatorModifier(
-                  context,
-                ).getSizeIndicator(widget.componentType, context)
+              ? CarbonControlIndicatorModifier(context)
+                    .getSizeIndicator(widget.componentType, context)
               : null,
           child: widget.indicator(),
         ),
@@ -394,9 +396,8 @@ class CarbonControlItemState extends State<CarbonControlItem> {
             AppAssets.icons.componentAlertImportantFill,
             package: CarbonTheme.of(context).packageName,
             colorFilter: ColorFilter.mode(
-              CarbonControlTickModifier(
-                context,
-              ).getIconErrorColor(controlItemState),
+              CarbonControlTickModifier(context)
+                  .getIconErrorColor(controlItemState),
               BlendMode.srcIn,
             ),
           ),
@@ -440,9 +441,8 @@ class CarbonControlItemState extends State<CarbonControlItem> {
             AppAssets.icons.componentAlertImportantFill,
             package: CarbonTheme.of(context).packageName,
             colorFilter: ColorFilter.mode(
-              CarbonControlTickModifier(
-                context,
-              ).getIconErrorColor(controlItemState),
+              CarbonControlTickModifier(context)
+                  .getIconErrorColor(controlItemState),
               BlendMode.srcIn,
             ),
           ),
@@ -462,9 +462,10 @@ class CarbonControlItemState extends State<CarbonControlItem> {
         child: SizedBox(
           height: widget.componentType != CarbonControlItemType.switchButton
               ? controlListItem.sizeLoader
-              : CarbonTheme.of(
-                  context,
-                ).componentsTokens(context).switchButton.sizeHeightTrack,
+              : CarbonTheme.of(context)
+                    .componentsTokens(context)
+                    .switchButton
+                    .sizeHeightTrack,
           width: widget.componentType != CarbonControlItemType.switchButton
               ? controlListItem.sizeLoader
               : null,

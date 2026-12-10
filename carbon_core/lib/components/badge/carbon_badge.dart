@@ -221,7 +221,8 @@ class _CarbonBadgeState extends State<CarbonBadge> {
       width: type == _CarbonBadgeType.count || type == _CarbonBadgeType.standard
           ? null
           : scaledSize,
-      height: type == _CarbonBadgeType.count || type == _CarbonBadgeType.standard
+      height:
+          type == _CarbonBadgeType.count || type == _CarbonBadgeType.standard
           ? null
           : scaledSize,
       constraints: BoxConstraints(
@@ -374,9 +375,9 @@ class _CarbonBadgeState extends State<CarbonBadge> {
                 fit: BoxFit.contain,
                 package: CarbonTheme.of(context).packageName,
                 colorFilter: ColorFilter.mode(
-                  CarbonTheme.of(
-                    context,
-                  ).colorScheme(context).contentOnActionDisabled,
+                  CarbonTheme.of(context)
+                      .colorScheme(context)
+                      .contentOnActionDisabled,
                   BlendMode.srcIn,
                 ),
               ),
@@ -384,15 +385,16 @@ class _CarbonBadgeState extends State<CarbonBadge> {
     }
 
     return Container(
-      color: widget.status.getBackgroundColor ??
-          ColorRawTokens.transparent,
+      color: widget.status.getBackgroundColor ?? ColorRawTokens.transparent,
       child: SizedBox.expand(
         child: SvgPicture.asset(
           matchTextDirection: true,
           excludeFromSemantics: true,
           iconPath,
           fit: BoxFit.contain,
-          package: fixedIcon != null ? CarbonTheme.of(context).packageName : null,
+          package: fixedIcon != null
+              ? CarbonTheme.of(context).packageName
+              : null,
           colorFilter: userDefinedIcon != null && !isTinted
               ? null
               : ColorFilter.mode(

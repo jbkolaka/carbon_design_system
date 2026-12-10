@@ -25,39 +25,74 @@ class CarbonChipControlBorderModifier {
   CarbonChipControlBorderModifier(this.context);
 
   /// Gets the borderSide based on the chip state and whether it is selected
-  Border? getBorder(CarbonChipControlState state, bool isHighContrast, [bool isSelected = false]) {
+  Border? getBorder(
+    CarbonChipControlState state,
+    bool isHighContrast, [
+    bool isSelected = false,
+  ]) {
     final chipToken = CarbonTheme.of(context).componentsTokens(context).chip;
-    final highContrastColor = CarbonTheme.of(context).colorScheme(context).contentDefault;
+    final highContrastColor = CarbonTheme.of(context)
+        .colorScheme(context)
+        .contentDefault;
 
     if (isSelected) {
       switch (state) {
         case CarbonChipControlState.enabled:
-        // In order to reach the a11y AAA level, the selected chip is black
-          return CarbonBorder().borderAll(color: isHighContrast
-              ? highContrastColor
-              : chipToken.colorBorderSelectedEnabled,
-              width: chipToken.borderWidthSelected);
+          // In order to reach the a11y AAA level, the selected chip is black
+          return CarbonBorder().borderAll(
+            color: isHighContrast
+                ? highContrastColor
+                : chipToken.colorBorderSelectedEnabled,
+            width: chipToken.borderWidthSelected,
+          );
         case CarbonChipControlState.disabled:
-          return CarbonBorder().borderAll(color: chipToken.colorBorderSelectedDisabled, width: chipToken.borderWidthSelected);
+          return CarbonBorder().borderAll(
+            color: chipToken.colorBorderSelectedDisabled,
+            width: chipToken.borderWidthSelected,
+          );
         case CarbonChipControlState.hovered:
-          return CarbonBorder().borderAll(color: chipToken.colorBorderSelectedHover, width: chipToken.borderWidthSelected);
+          return CarbonBorder().borderAll(
+            color: chipToken.colorBorderSelectedHover,
+            width: chipToken.borderWidthSelected,
+          );
         case CarbonChipControlState.pressed:
-          return CarbonBorder().borderAll(color: chipToken.colorBorderSelectedPressed, width: chipToken.borderWidthSelected);
+          return CarbonBorder().borderAll(
+            color: chipToken.colorBorderSelectedPressed,
+            width: chipToken.borderWidthSelected,
+          );
         case CarbonChipControlState.focused:
-          return CarbonBorder().borderAll(color: chipToken.colorBorderSelectedFocus, width: chipToken.borderWidthSelected);
+          return CarbonBorder().borderAll(
+            color: chipToken.colorBorderSelectedFocus,
+            width: chipToken.borderWidthSelected,
+          );
       }
     } else {
       switch (state) {
         case CarbonChipControlState.enabled:
-          return CarbonBorder().borderAll(color: chipToken.colorBorderUnselectedEnabled, width: chipToken.borderWidthUnselected);
+          return CarbonBorder().borderAll(
+            color: chipToken.colorBorderUnselectedEnabled,
+            width: chipToken.borderWidthUnselected,
+          );
         case CarbonChipControlState.disabled:
-          return CarbonBorder().borderAll(color: chipToken.colorBorderUnselectedDisabled, width: chipToken.borderWidthUnselected);
+          return CarbonBorder().borderAll(
+            color: chipToken.colorBorderUnselectedDisabled,
+            width: chipToken.borderWidthUnselected,
+          );
         case CarbonChipControlState.hovered:
-          return CarbonBorder().borderAll(color: chipToken.colorBorderUnselectedHover, width: chipToken.borderWidthUnselectedInteraction);
+          return CarbonBorder().borderAll(
+            color: chipToken.colorBorderUnselectedHover,
+            width: chipToken.borderWidthUnselectedInteraction,
+          );
         case CarbonChipControlState.pressed:
-          return CarbonBorder().borderAll(color: chipToken.colorBorderUnselectedPressed, width: chipToken.borderWidthUnselectedInteraction);
+          return CarbonBorder().borderAll(
+            color: chipToken.colorBorderUnselectedPressed,
+            width: chipToken.borderWidthUnselectedInteraction,
+          );
         case CarbonChipControlState.focused:
-          return CarbonBorder().borderAll(color: chipToken.colorBorderUnselectedFocus, width: chipToken.borderWidthUnselectedInteraction);
+          return CarbonBorder().borderAll(
+            color: chipToken.colorBorderUnselectedFocus,
+            width: chipToken.borderWidthUnselectedInteraction,
+          );
       }
     }
   }

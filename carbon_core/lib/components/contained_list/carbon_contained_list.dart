@@ -104,9 +104,9 @@ class _CarbonContainedListState extends State<CarbonContainedList> {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).containedList;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .containedList;
     final bgColor = CarbonContainedListStyleModifier.getBackgroundColor(
       context,
       widget.kind,
@@ -300,15 +300,17 @@ class _CarbonContainedListItemWidgetState
     final rowBg = item.disabled
         ? widget.bgColor
         : (_isPressed
-            ? colors.actionSelected
-            : (_isHovered && isClickable
-                ? tokens.colorRowHover
-                : widget.bgColor));
+              ? colors.actionSelected
+              : (_isHovered && isClickable
+                    ? tokens.colorRowHover
+                    : widget.bgColor));
 
-    final labelColor =
-        item.disabled ? tokens.colorTextDisabled : tokens.colorText;
-    final descriptionColor =
-        item.disabled ? tokens.colorTextDisabled : tokens.colorTextSecondary;
+    final labelColor = item.disabled
+        ? tokens.colorTextDisabled
+        : tokens.colorText;
+    final descriptionColor = item.disabled
+        ? tokens.colorTextDisabled
+        : tokens.colorTextSecondary;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -323,8 +325,8 @@ class _CarbonContainedListItemWidgetState
           cursor: isClickable
               ? SystemMouseCursors.click
               : (item.disabled
-                  ? SystemMouseCursors.forbidden
-                  : MouseCursor.defer),
+                    ? SystemMouseCursors.forbidden
+                    : MouseCursor.defer),
           child: GestureDetector(
             onTapDown: isClickable
                 ? (_) => setState(() => _isPressed = true)

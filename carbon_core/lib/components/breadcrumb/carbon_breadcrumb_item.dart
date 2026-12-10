@@ -42,8 +42,9 @@ class _CarbonBreadcrumbItemState extends State<CarbonBreadcrumbItem> {
     final theme = CarbonTheme.of(context);
     final tokens = theme.componentsTokens(context).breadcrumb;
     final bgColor = _focused ? tokens.colorBgHover : tokens.colorBgFocus;
-    final textColor =
-        widget.isCurrentPage ? tokens.colorLinkCurrent : tokens.colorLink;
+    final textColor = widget.isCurrentPage
+        ? tokens.colorLinkCurrent
+        : tokens.colorLink;
 
     return GestureDetector(
       onTap: widget.onTap,
@@ -58,7 +59,10 @@ class _CarbonBreadcrumbItemState extends State<CarbonBreadcrumbItem> {
         margin: EdgeInsets.symmetric(horizontal: tokens.spaceItemGap),
         padding: EdgeInsets.all(tokens.spaceItemGap),
         duration: motion.durationFast02,
-        curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+        curve: motion.motion(
+          motion.EasingName.standard,
+          motion.EasingMode.productive,
+        ),
         child: DefaultTextStyle(
           style: theme.typographyTokens
               .typeBodyDefaultMedium(context)

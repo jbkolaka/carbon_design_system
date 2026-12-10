@@ -25,28 +25,50 @@ class CarbonPinCodeInputBorderModifier {
   CarbonPinCodeInputBorderModifier(this.context);
 
   /// Gets the borderSide based on the pin code input state and whether it is selected
-  Border getPinCodeBorder(CarbonPinCodeInputControlState state, [bool isError = false, bool? isOutlined]) {
+  Border getPinCodeBorder(
+    CarbonPinCodeInputControlState state, [
+    bool isError = false,
+    bool? isOutlined,
+  ]) {
     switch (state) {
       case CarbonPinCodeInputControlState.enabled:
         return Border(
           bottom: getPinCodeBorderSideByState(state, isError),
-          top: !isOutlined! ? BorderSide.none : getPinCodeBorderSideByState(state, isError),
-          left: !isOutlined ? BorderSide.none : getPinCodeBorderSideByState(state, isError),
-          right: !isOutlined ? BorderSide.none : getPinCodeBorderSideByState(state, isError),
+          top: !isOutlined!
+              ? BorderSide.none
+              : getPinCodeBorderSideByState(state, isError),
+          left: !isOutlined
+              ? BorderSide.none
+              : getPinCodeBorderSideByState(state, isError),
+          right: !isOutlined
+              ? BorderSide.none
+              : getPinCodeBorderSideByState(state, isError),
         );
       case CarbonPinCodeInputControlState.hovered:
         return Border(
           bottom: getPinCodeBorderSideByState(state, isError),
-          top: !isOutlined! ? BorderSide.none : getPinCodeBorderSideByState(state, isError),
-          left: !isOutlined ? BorderSide.none : getPinCodeBorderSideByState(state, isError),
-          right: !isOutlined ? BorderSide.none : getPinCodeBorderSideByState(state, isError),
+          top: !isOutlined!
+              ? BorderSide.none
+              : getPinCodeBorderSideByState(state, isError),
+          left: !isOutlined
+              ? BorderSide.none
+              : getPinCodeBorderSideByState(state, isError),
+          right: !isOutlined
+              ? BorderSide.none
+              : getPinCodeBorderSideByState(state, isError),
         );
       case CarbonPinCodeInputControlState.focused:
         return Border(
           bottom: getPinCodeBorderSideByState(state, isError),
-          top: !isOutlined! ? BorderSide.none : getPinCodeBorderSideByState(state, isError),
-          left: !isOutlined ? BorderSide.none : getPinCodeBorderSideByState(state, isError),
-          right: !isOutlined ? BorderSide.none : getPinCodeBorderSideByState(state, isError),
+          top: !isOutlined!
+              ? BorderSide.none
+              : getPinCodeBorderSideByState(state, isError),
+          left: !isOutlined
+              ? BorderSide.none
+              : getPinCodeBorderSideByState(state, isError),
+          right: !isOutlined
+              ? BorderSide.none
+              : getPinCodeBorderSideByState(state, isError),
         );
     }
   }
@@ -54,23 +76,46 @@ class CarbonPinCodeInputBorderModifier {
   /// Returns a [BorderSide] based on the given [CarbonPinCodeInputControlState].
   ///
   /// Uses [CarbonTheme] to pick the border color and width for each state for PinCodeInput
-  BorderSide getPinCodeBorderSideByState(CarbonPinCodeInputControlState state, bool isError) {
-    final textInputToken = CarbonTheme.of(context).componentsTokens(context).textInput;
+  BorderSide getPinCodeBorderSideByState(
+    CarbonPinCodeInputControlState state,
+    bool isError,
+  ) {
+    final textInputToken = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .textInput;
     final colorToken = CarbonTheme.of(context).colorScheme(context);
 
     switch (state) {
       case CarbonPinCodeInputControlState.enabled:
         return isError
-            ? BorderSide(color: colorToken.actionNegativeEnabled, width: textInputToken.borderWidthDefault)
-            : BorderSide(color: textInputToken.colorBorderEnabled, width: textInputToken.borderWidthDefault);
+            ? BorderSide(
+                color: colorToken.actionNegativeEnabled,
+                width: textInputToken.borderWidthDefault,
+              )
+            : BorderSide(
+                color: textInputToken.colorBorderEnabled,
+                width: textInputToken.borderWidthDefault,
+              );
       case CarbonPinCodeInputControlState.hovered:
         return isError
-            ? BorderSide(color: colorToken.actionNegativeEnabled, width: textInputToken.borderWidthDefault)
-            : BorderSide(color: textInputToken.colorBorderHover, width: textInputToken.borderWidthDefault);
+            ? BorderSide(
+                color: colorToken.actionNegativeEnabled,
+                width: textInputToken.borderWidthDefault,
+              )
+            : BorderSide(
+                color: textInputToken.colorBorderHover,
+                width: textInputToken.borderWidthDefault,
+              );
       case CarbonPinCodeInputControlState.focused:
         return isError
-            ? BorderSide(color: colorToken.actionNegativeEnabled, width: textInputToken.borderWidthDefault)
-            : BorderSide(color: textInputToken.colorBorderFocus, width: textInputToken.borderWidthFocus);
+            ? BorderSide(
+                color: colorToken.actionNegativeEnabled,
+                width: textInputToken.borderWidthDefault,
+              )
+            : BorderSide(
+                color: textInputToken.colorBorderFocus,
+                width: textInputToken.borderWidthFocus,
+              );
     }
   }
 }

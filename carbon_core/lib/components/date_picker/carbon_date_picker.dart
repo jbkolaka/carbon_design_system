@@ -92,8 +92,8 @@ class _CarbonDatePickerState extends State<CarbonDatePicker> {
     final value = widget.mode == CarbonDatePickerMode.single
         ? (_date == null ? null : _formatDate(_date!))
         : (_dateRange == null
-            ? null
-            : '${_formatDate(_dateRange!.start)} – ${_formatDate(_dateRange!.end)}');
+              ? null
+              : '${_formatDate(_dateRange!.start)} – ${_formatDate(_dateRange!.end)}');
     final text = value ?? '';
     if (_controller.text != text) _controller.text = text;
 
@@ -103,9 +103,11 @@ class _CarbonDatePickerState extends State<CarbonDatePicker> {
       children: [
         Text(
           widget.label,
-          style: theme.typographyTokens.typeBodyStrongMedium(context).copyWith(
-            color: widget.disabled ? colors.textDisabled : tokens.colorText,
-          ),
+          style: theme.typographyTokens
+              .typeBodyStrongMedium(context)
+              .copyWith(
+                color: widget.disabled ? colors.textDisabled : tokens.colorText,
+              ),
         ),
         SizedBox(height: tokens.spaceHelperGap),
         Semantics(

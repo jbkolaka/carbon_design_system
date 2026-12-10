@@ -1,4 +1,3 @@
-
 //
 // Software Name: Carbon Design System Flutter
 // SPDX-FileCopyrightText: Copyright (c) IBM Corp.
@@ -23,23 +22,36 @@ import 'package:carbon_theme_contract/carbon_theme.dart';
 /// This class centralizes the logic for determining the text style of actions
 /// based on their enabled or disabled state.
 class CarbonToolbarTopTextStyleModifier {
-
   final BuildContext context;
 
   CarbonToolbarTopTextStyleModifier(this.context);
 
   /// Returns the [TextStyle] for a text-based action in the toolbar.
   TextStyle getTextActionStyle(VoidCallback? onActionPressed, bool isPressed) {
-    final enabledColorToken = CarbonTheme.of(context).componentsTokens(context)
-        .button.colorContentMinimalEnabled;
-    final disabledColorToken = CarbonTheme.of(context).componentsTokens(context)
-        .button.colorContentMinimalDisabled;
-    final pressedColor = CarbonTheme.of(context).colorScheme(context).actionPressed;
+    final enabledColorToken = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .button
+        .colorContentMinimalEnabled;
+    final disabledColorToken = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .button
+        .colorContentMinimalDisabled;
+    final pressedColor = CarbonTheme.of(context)
+        .colorScheme(context)
+        .actionPressed;
 
-    return CarbonTheme.of(context).typographyTokens.typeLabelDefaultMedium(context).copyWith(
-      color: (onActionPressed != null && !isPressed) ? enabledColorToken : (onActionPressed != null && isPressed) ? pressedColor : disabledColorToken,
-      fontSize: DimensionRawTokens.dimension200 + DimensionRawTokens.dimensionOutOfSystem25,
-      letterSpacing: -0.43
-    );
+    return CarbonTheme.of(context).typographyTokens
+        .typeLabelDefaultMedium(context)
+        .copyWith(
+          color: (onActionPressed != null && !isPressed)
+              ? enabledColorToken
+              : (onActionPressed != null && isPressed)
+              ? pressedColor
+              : disabledColorToken,
+          fontSize:
+              DimensionRawTokens.dimension200 +
+              DimensionRawTokens.dimensionOutOfSystem25,
+          letterSpacing: -0.43,
+        );
   }
 }

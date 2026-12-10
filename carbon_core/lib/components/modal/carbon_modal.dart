@@ -14,6 +14,7 @@
 library;
 
 import 'dart:math' as math;
+
 import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 
 import 'package:carbon_core/components/modal/internal/carbon_modal_style_modifier.dart';
@@ -102,10 +103,12 @@ class CarbonModal extends StatelessWidget {
     final tokens = theme.componentsTokens(context).modal;
     final space = theme.spaceScheme(context);
     final viewport = MediaQuery.sizeOf(context);
-    final availableWidth =
-        math.max(0.0, viewport.width - space.fixedExtraLarge).toDouble();
-    final availableHeight =
-        math.max(0.0, viewport.height - space.fixedExtraLarge).toDouble();
+    final availableWidth = math
+        .max(0.0, viewport.width - space.fixedExtraLarge)
+        .toDouble();
+    final availableHeight = math
+        .max(0.0, viewport.height - space.fixedExtraLarge)
+        .toDouble();
 
     return Dialog(
       insetPadding: EdgeInsets.all(tokens.spacePadding),
@@ -216,9 +219,7 @@ class CarbonModal extends StatelessWidget {
         alignment: WrapAlignment.end,
         spacing: space.fixedExtraSmall,
         runSpacing: space.fixedExtraSmall,
-        children: [
-          for (final action in actions) _buildAction(context, action),
-        ],
+        children: [for (final action in actions) _buildAction(context, action)],
       ),
     );
   }

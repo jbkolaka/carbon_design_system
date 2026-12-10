@@ -88,7 +88,9 @@ class CarbonDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final actualThickness = thickness ?? CarbonTheme.of(context).componentsTokens(context).divider.borderWidth;
+    final actualThickness =
+        thickness ??
+        CarbonTheme.of(context).componentsTokens(context).divider.borderWidth;
 
     final divider = Container(
       color: color.getColor(context),
@@ -97,7 +99,12 @@ class CarbonDivider extends StatelessWidget {
       margin: margin,
     );
 
-    return Padding(padding: EdgeInsetsDirectional.all(CarbonTheme.of(context).spaceScheme(context).fixedNone), child: divider);
+    return Padding(
+      padding: EdgeInsetsDirectional.all(
+        CarbonTheme.of(context).spaceScheme(context).fixedNone,
+      ),
+      child: divider,
+    );
   }
 }
 

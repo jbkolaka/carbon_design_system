@@ -155,8 +155,7 @@ CarbonSankeyComputedLayout computeSankeyLayout({
       visited.remove(id);
     }
 
-    final rootNodes =
-        nodes.where((n) => incomingMap[n.id]!.isEmpty).toList();
+    final rootNodes = nodes.where((n) => incomingMap[n.id]!.isEmpty).toList();
     if (rootNodes.isEmpty && nodes.isNotEmpty) {
       rootNodes.add(nodes.first);
     }
@@ -179,7 +178,10 @@ CarbonSankeyComputedLayout computeSankeyLayout({
 
   for (int i = 0; i < nodes.length; i++) {
     final n = nodes[i];
-    final outSum = outgoingMap[n.id]!.fold<double>(0, (sum, l) => sum + l.value);
+    final outSum = outgoingMap[n.id]!.fold<double>(
+      0,
+      (sum, l) => sum + l.value,
+    );
     final inSum = incomingMap[n.id]!.fold<double>(0, (sum, l) => sum + l.value);
     final val = math.max(outSum, inSum);
     final finalVal = val > 0 ? val : 1.0;
@@ -200,8 +202,14 @@ CarbonSankeyComputedLayout computeSankeyLayout({
   const topMargin = 20.0;
   const bottomMargin = 24.0;
 
-  final chartWidth = math.max(100.0, canvasSize.width - leftMargin - rightMargin);
-  final chartHeight = math.max(60.0, canvasSize.height - topMargin - bottomMargin);
+  final chartWidth = math.max(
+    100.0,
+    canvasSize.width - leftMargin - rightMargin,
+  );
+  final chartHeight = math.max(
+    60.0,
+    canvasSize.height - topMargin - bottomMargin,
+  );
 
   final columnGroups = <int, List<CarbonSankeyLayoutNode>>{
     for (int c = 0; c < totalColumns; c++) c: [],
@@ -233,14 +241,20 @@ CarbonSankeyComputedLayout computeSankeyLayout({
 
     double totalRenderedHeight = totalGaps;
     for (final n in group) {
-      totalRenderedHeight +=
-          math.max(CarbonSankeyChartLayout.minNodeHeight, n.value * scale);
+      totalRenderedHeight += math.max(
+        CarbonSankeyChartLayout.minNodeHeight,
+        n.value * scale,
+      );
     }
 
-    double curY = topMargin + math.max(0, (chartHeight - totalRenderedHeight) / 2);
+    double curY =
+        topMargin + math.max(0, (chartHeight - totalRenderedHeight) / 2);
 
     for (final n in group) {
-      final h = math.max(CarbonSankeyChartLayout.minNodeHeight, n.value * scale);
+      final h = math.max(
+        CarbonSankeyChartLayout.minNodeHeight,
+        n.value * scale,
+      );
       n.rect = Rect.fromLTWH(colX, curY, nodeWidth, h);
       n.currentInY = curY;
       n.currentOutY = curY;
@@ -254,10 +268,12 @@ CarbonSankeyComputedLayout computeSankeyLayout({
     final tNode = layoutNodeMap[l.targetId];
     if (sNode == null || tNode == null) continue;
 
-    final sThickness =
-        sNode.value > 0 ? (l.value / sNode.value) * sNode.rect.height : 0.0;
-    final tThickness =
-        tNode.value > 0 ? (l.value / tNode.value) * tNode.rect.height : 0.0;
+    final sThickness = sNode.value > 0
+        ? (l.value / sNode.value) * sNode.rect.height
+        : 0.0;
+    final tThickness = tNode.value > 0
+        ? (l.value / tNode.value) * tNode.rect.height
+        : 0.0;
 
     final x0 = sNode.rect.right;
     final y0Top = sNode.currentOutY;
@@ -432,7 +448,9 @@ class CarbonSankeyChartPainter extends CustomPainter {
               text: '\n${CarbonChartUtils.formatValue(n.value)}',
               style: TextStyle(
                 color: chartTokens.colorLabel,
-                fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
+                fontSize:
+                    DimensionRawTokens.dimension150 -
+                    DimensionRawTokens.dimensionOutOfSystem25,
                 fontWeight: FontWeight.w400,
               ),
             ),

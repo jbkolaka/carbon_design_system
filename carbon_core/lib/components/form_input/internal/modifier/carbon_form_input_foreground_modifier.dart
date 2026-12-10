@@ -29,7 +29,9 @@ class CarbonFormFieldsForegroundColorModifier {
       case CarbonFormFieldsControlState.enabled:
         return theme.colorScheme(context).actionNegativeEnabled;
       case CarbonFormFieldsControlState.disabled:
-        throw UnimplementedError("Error status for Disabled state is not relevant");
+        throw UnimplementedError(
+          "Error status for Disabled state is not relevant",
+        );
       case CarbonFormFieldsControlState.hovered:
         return theme.colorScheme(context).actionNegativeHover;
       case CarbonFormFieldsControlState.pressed:
@@ -37,9 +39,13 @@ class CarbonFormFieldsForegroundColorModifier {
       case CarbonFormFieldsControlState.focused:
         return theme.colorScheme(context).actionNegativePressed;
       case CarbonFormFieldsControlState.readOnly:
-        throw UnimplementedError("Error status for Read only state is not relevant");
+        throw UnimplementedError(
+          "Error status for Read only state is not relevant",
+        );
       case CarbonFormFieldsControlState.loading:
-        throw UnimplementedError("Error status for Loading state is not relevant");
+        throw UnimplementedError(
+          "Error status for Loading state is not relevant",
+        );
     }
   }
 

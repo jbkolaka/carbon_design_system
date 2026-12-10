@@ -348,13 +348,13 @@ class _CarbonTagState extends State<CarbonTag> {
             child: Semantics(
               child: CircularProgressIndicator(
                 padding: tagSizeModifier.getLoadingAssetsPadding(widget.size),
-                color: CarbonTheme.of(
-                  context,
-                ).colorScheme(context).contentDefault,
+                color: CarbonTheme.of(context)
+                    .colorScheme(context)
+                    .contentDefault,
                 strokeWidth: MediaQuery.textScalerOf(context).scale(
-                  CarbonTheme.of(
-                    context,
-                  ).spaceScheme(context).scaledThreeExtraSmall,
+                  CarbonTheme.of(context)
+                      .spaceScheme(context)
+                      .scaledThreeExtraSmall,
                 ),
               ),
             ),
@@ -416,14 +416,17 @@ class _CarbonTagState extends State<CarbonTag> {
               CarbonTagLayout.textAndIcon,
             ),
             width: MediaQuery.textScalerOf(context).scale(
-              widthAndHeightAssetsContainer[CarbonTagDimensions.width.name] ?? 00,
+              widthAndHeightAssetsContainer[CarbonTagDimensions.width.name] ??
+                  00,
             ),
             height: MediaQuery.textScalerOf(context).scale(
               widthAndHeightAssetsContainer[CarbonTagDimensions.height.name] ??
                   00,
             ),
             child: Container(
-              color: widget.status.getBackgroundColor ?? ColorRawTokens.transparent,
+              color:
+                  widget.status.getBackgroundColor ??
+                  ColorRawTokens.transparent,
               child: _buildIcon(
                 context,
                 widget.status,
@@ -489,10 +492,12 @@ class _CarbonTagState extends State<CarbonTag> {
               CarbonTagLayout.textAndBullet,
             ),
             width: MediaQuery.textScalerOf(context).scale(
-              widthAndHeightAssetsContainer[CarbonTagDimensions.width.name] ?? 0,
+              widthAndHeightAssetsContainer[CarbonTagDimensions.width.name] ??
+                  0,
             ),
             height: MediaQuery.textScalerOf(context).scale(
-              widthAndHeightAssetsContainer[CarbonTagDimensions.height.name] ?? 0,
+              widthAndHeightAssetsContainer[CarbonTagDimensions.height.name] ??
+                  0,
             ),
             child: Container(
               width: 10,

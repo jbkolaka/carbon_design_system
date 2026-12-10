@@ -12,6 +12,7 @@
 library;
 
 import 'dart:math' as math;
+
 import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -33,9 +34,9 @@ class CarbonProgressIndicatorStyleModifier {
 
   /// Retrieves the border radius value depending on whether rounded corners are enabled.
   double getDoubleBorderRadius() {
-    final progressIndicatorTokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).progressIndicator;
+    final progressIndicatorTokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .progressIndicator;
     final progressIndicatorRounded =
         CarbonThemeConfigModel.of(context)?.progressIndicator?.rounded ?? false;
     switch (progressIndicatorRounded) {
@@ -69,7 +70,9 @@ class CarbonProgressIndicatorStyleModifier {
   /// - defaultSize: 4.0 dp (M3 default, matching Android).
   /// - small: 1.0 dp (smaller but visible).
   double linearGapSize(CarbonProgressIndicatorGapSize gapSizeType) {
-    return gapSizeType == CarbonProgressIndicatorGapSize.defaultSize ? 4.0 : 1.0;
+    return gapSizeType == CarbonProgressIndicatorGapSize.defaultSize
+        ? 4.0
+        : 1.0;
   }
 
   /// Determines the stroke cap style based on the border radius and gap size.
@@ -83,9 +86,10 @@ class CarbonProgressIndicatorStyleModifier {
   ///
   /// Returns the theme's content track color if `track` is true; otherwise, transparent.
   Color getTrackColor(bool track) {
-    final trackColor = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).progressIndicatorMono.colorContentTrack;
+    final trackColor = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .progressIndicatorMono
+        .colorContentTrack;
     return track ? trackColor : ColorRawTokens.transparent;
   }
 }

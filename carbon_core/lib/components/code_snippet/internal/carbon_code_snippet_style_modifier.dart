@@ -21,10 +21,16 @@ import 'package:material_ui/material_ui.dart';
 class CarbonCodeSnippetStyleModifier {
   static const double fontSize = 12.0;
   static const double lineHeight = 1.5;
-  static final Duration feedbackDuration = motion.durationSlow02 + motion.durationSlow02 + motion.durationSlow02 - motion.durationFast02;
+  static final Duration feedbackDuration =
+      motion.durationSlow02 +
+      motion.durationSlow02 +
+      motion.durationSlow02 -
+      motion.durationFast02;
 
   static BoxDecoration getBoxDecoration(BuildContext context) {
-    final tokens = CarbonTheme.of(context).componentsTokens(context).codeSnippet;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .codeSnippet;
     return BoxDecoration(
       color: tokens.colorBg,
       border: Border.all(color: tokens.colorBorder),
@@ -35,10 +41,12 @@ class CarbonCodeSnippetStyleModifier {
   static TextStyle getCodeTextStyle(BuildContext context) {
     final theme = CarbonTheme.of(context);
     final tokens = theme.componentsTokens(context).codeSnippet;
-    return theme.typographyTokens.typeCodeMedium(context).copyWith(
-      fontSize: fontSize,
-      height: lineHeight,
-      color: tokens.colorText,
-    );
+    return theme.typographyTokens
+        .typeCodeMedium(context)
+        .copyWith(
+          fontSize: fontSize,
+          height: lineHeight,
+          color: tokens.colorText,
+        );
   }
 }

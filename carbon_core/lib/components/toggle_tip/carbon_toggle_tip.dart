@@ -131,7 +131,8 @@ class _CarbonToggleTipState extends State<CarbonToggleTip> {
     final borderColor = tokens.colorBgHighContrast;
     final textColor = tokens.colorTextHighContrast;
 
-    final body = widget.content ??
+    final body =
+        widget.content ??
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -174,7 +175,9 @@ class _CarbonToggleTipState extends State<CarbonToggleTip> {
           link: _layerLink,
           showWhenUnlinked: false,
           targetAnchor: CarbonPopoverStyleModifier.targetAnchor(widget.align),
-          followerAnchor: CarbonPopoverStyleModifier.followerAnchor(widget.align),
+          followerAnchor: CarbonPopoverStyleModifier.followerAnchor(
+            widget.align,
+          ),
           offset: CarbonPopoverStyleModifier.alignmentOffset(
             widget.align,
             tokens.spaceOffset,

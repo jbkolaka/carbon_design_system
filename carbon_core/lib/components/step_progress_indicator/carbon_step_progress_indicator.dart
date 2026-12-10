@@ -38,8 +38,10 @@ class _CarbonStepProgressIndicatorScope extends InheritedWidget {
   final ValueChanged<int>? onChange;
 
   static _CarbonStepProgressIndicatorScope? of(BuildContext context) {
-    return context.dependOnInheritedWidgetOfExactType<
-        _CarbonStepProgressIndicatorScope>();
+    return context
+        .dependOnInheritedWidgetOfExactType<
+          _CarbonStepProgressIndicatorScope
+        >();
   }
 
   @override
@@ -177,9 +179,9 @@ class CarbonProgressStep extends StatelessWidget {
     required CarbonProgressStepState effectiveState,
     required bool isDisabled,
   }) {
-    final tokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).stepProgressIndicator;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .stepProgressIndicator;
     final iconColor = CarbonStepProgressIndicatorStyleModifier.getIconColor(
       context,
       state: effectiveState,
@@ -241,10 +243,10 @@ class CarbonProgressStep extends StatelessWidget {
         (invalid
             ? CarbonProgressStepState.invalid
             : (complete ?? (stepIndex < currentIndex))
-                ? CarbonProgressStepState.complete
-                : (current ?? (stepIndex == currentIndex))
-                    ? CarbonProgressStepState.current
-                    : CarbonProgressStepState.incomplete);
+            ? CarbonProgressStepState.complete
+            : (current ?? (stepIndex == currentIndex))
+            ? CarbonProgressStepState.current
+            : CarbonProgressStepState.incomplete);
 
     final isLineActive = stepIndex < currentIndex;
     final lineColor = CarbonStepProgressIndicatorStyleModifier.getLineColor(
@@ -265,16 +267,18 @@ class CarbonProgressStep extends StatelessWidget {
       children: [
         Text(
           label,
-          style: theme.typographyTokens.typeBodyDefaultMedium(context).copyWith(
-            fontWeight: effectiveState == CarbonProgressStepState.current
-                ? FontWeight.w600
-                : FontWeight.w400,
-            color: CarbonStepProgressIndicatorStyleModifier.getLabelColor(
-              context,
-              state: effectiveState,
-              disabled: isDisabled,
-            ),
-          ),
+          style: theme.typographyTokens
+              .typeBodyDefaultMedium(context)
+              .copyWith(
+                fontWeight: effectiveState == CarbonProgressStepState.current
+                    ? FontWeight.w600
+                    : FontWeight.w400,
+                color: CarbonStepProgressIndicatorStyleModifier.getLabelColor(
+                  context,
+                  state: effectiveState,
+                  disabled: isDisabled,
+                ),
+              ),
         ),
         if (secondaryLabel != null && secondaryLabel!.isNotEmpty) ...[
           const SizedBox(height: 2),
@@ -283,8 +287,8 @@ class CarbonProgressStep extends StatelessWidget {
             style: theme.typographyTokens
                 .typeLabelDefaultSmall(context)
                 .copyWith(
-                  color: CarbonStepProgressIndicatorStyleModifier
-                      .getSecondaryLabelColor(
+                  color:
+                      CarbonStepProgressIndicatorStyleModifier.getSecondaryLabelColor(
                         context,
                         state: effectiveState,
                         disabled: isDisabled,

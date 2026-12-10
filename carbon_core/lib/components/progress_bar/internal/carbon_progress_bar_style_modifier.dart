@@ -29,7 +29,9 @@ class CarbonProgressBarStyleModifier {
     BuildContext context,
     CarbonProgressBarSize size,
   ) {
-    final tokens = CarbonTheme.of(context).componentsTokens(context).progressBar;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .progressBar;
     return size == CarbonProgressBarSize.small
         ? tokens.sizeHeightSmall
         : tokens.sizeHeightBig;
@@ -46,7 +48,9 @@ class CarbonProgressBarStyleModifier {
     BuildContext context,
     CarbonProgressBarStatus status,
   ) {
-    final tokens = CarbonTheme.of(context).componentsTokens(context).progressBar;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .progressBar;
     return switch (status) {
       CarbonProgressBarStatus.active => tokens.colorBarActive,
       CarbonProgressBarStatus.finished => tokens.colorBarFinished,

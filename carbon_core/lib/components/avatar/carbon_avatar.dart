@@ -93,9 +93,9 @@ class _CarbonAvatarState extends State<CarbonAvatar> {
                   style: TextStyle(
                     color:
                         widget.monogramColor ??
-                        CarbonTheme.of(
-                          context,
-                        ).colorScheme(context).contentInverse,
+                        CarbonTheme.of(context)
+                            .colorScheme(context)
+                            .contentInverse,
                     fontFamily: CarbonTheme.of(context).fontFamily,
                   ),
                 ),

@@ -213,8 +213,7 @@ class _CountryDropdownState extends State<CountrySelector> {
                                 .copyWith(
                                   color: colorsScheme(context).contentDefault,
                                 ),
-                            overflow: TextOverflow
-                                .ellipsis, // Ajoute des points de suspension si trop long
+                            overflow: TextOverflow.ellipsis, // Ajoute des points de suspension si trop long
                             maxLines: 1, // Limite à une ligne
                           ),
                         ),
