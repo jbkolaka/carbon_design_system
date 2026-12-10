@@ -15,6 +15,7 @@ library;
 
 import 'package:carbon_core/components/overflow_menu/carbon_overflow_menu.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:material_ui/material_ui.dart';
 
 /// Controls open/close state of a [CarbonOverflowMenu].
@@ -39,7 +40,7 @@ class CarbonOverflowMenuController extends ChangeNotifier {
 /// Style modifier for [CarbonOverflowMenu], [CarbonOverflowMenuItem], and
 /// [CarbonOverflowMenuButton].
 class CarbonOverflowMenuStyleModifier {
-  static const Duration animationDuration = Duration(milliseconds: 100);
+  static final Duration animationDuration = motion.durationFast02;
 
   static Size getMenuItemSize(CarbonOverflowMenuSize size) {
     return switch (size) {
