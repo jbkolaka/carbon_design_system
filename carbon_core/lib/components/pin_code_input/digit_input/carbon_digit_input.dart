@@ -21,6 +21,7 @@ import 'package:carbon_core/components/pin_code_input/internal/modifier/carbon_p
 import 'package:carbon_core/components/pin_code_input/internal/carbon_pin_code_input_control_state.dart';
 import 'package:carbon_core/components/pin_code_input/carbon_pin_code_input.dart';
 import 'package:carbon_core/components/skeleton/internal/carbon_skeleton_layout.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/carbon_theme.dart';
 
 /// [Carbon Pin Code Input guidelines](https://unified-design-system.orange.com/472794e18/p/9767bc-pin-code-input-v1)
@@ -130,7 +131,7 @@ class _CarbonDigitInputState extends State<CarbonDigitInput>
     super.initState();
     _cursorBlink = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 530),
+      duration: motion.durationSlow01,
     );
     // Start blinking immediately if the cell is already focused.
     if (widget.isFocused) {
