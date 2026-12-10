@@ -13,6 +13,7 @@
 /// @nodoc
 library;
 
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,7 +21,7 @@ import 'package:material_ui/material_ui.dart';
 class CarbonCodeSnippetStyleModifier {
   static const double fontSize = 12.0;
   static const double lineHeight = 1.5;
-  static const Duration feedbackDuration = Duration(milliseconds: 2000);
+  static final Duration feedbackDuration = motion.durationSlow02 + motion.durationSlow02 + motion.durationSlow02 - motion.durationFast02;
 
   static BoxDecoration getBoxDecoration(BuildContext context) {
     final tokens = CarbonTheme.of(context).componentsTokens(context).codeSnippet;
