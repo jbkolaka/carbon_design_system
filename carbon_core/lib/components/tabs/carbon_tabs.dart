@@ -14,6 +14,7 @@
 library;
 
 import 'package:carbon_core/components/tabs/internal/carbon_tabs_style_modifier.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -203,7 +204,7 @@ class _CarbonTabsState extends State<CarbonTabs> {
     );
     final borderColor = focused
         ? colors.focus
-        : (selected ? tokens.colorIndicator : Colors.transparent);
+        : (selected ? tokens.colorIndicator : ColorRawTokens.transparent);
     final borderWidth =
         selected || focused ? tokens.sizeIndicatorWidth : 0.0;
 
@@ -220,7 +221,7 @@ class _CarbonTabsState extends State<CarbonTabs> {
             ? SystemMouseCursors.forbidden
             : SystemMouseCursors.click,
         child: Material(
-          color: Colors.transparent,
+          color: ColorRawTokens.transparent,
           child: InkWell(
             canRequestFocus: false,
             onTap: tab.disabled
