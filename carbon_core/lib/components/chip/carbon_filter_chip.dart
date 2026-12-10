@@ -13,6 +13,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -289,7 +290,7 @@ class _CarbonFilterChipState extends State<CarbonFilterChip> {
       selected: isSkeletonVisible ? null : widget.selected,
       hint: isSkeletonVisible ? null : accessibilityHint,
       child: Material(
-        color: Colors.transparent,
+        color: ColorRawTokens.transparent,
         child: Container(
           constraints: BoxConstraints(
             minHeight: chipToken.sizeMinHeightInteractiveArea,
@@ -302,10 +303,10 @@ class _CarbonFilterChipState extends State<CarbonFilterChip> {
                 : () {
                     _updateSelectedData();
                   },
-            splashColor: Colors.transparent,
-            highlightColor: Colors.transparent,
-            focusColor: Colors.transparent,
-            hoverColor: Colors.transparent,
+            splashColor: ColorRawTokens.transparent,
+            highlightColor: ColorRawTokens.transparent,
+            focusColor: ColorRawTokens.transparent,
+            hoverColor: ColorRawTokens.transparent,
             onHover: (hovering) {
               setState(() {
                 if (!isDisabled) {
