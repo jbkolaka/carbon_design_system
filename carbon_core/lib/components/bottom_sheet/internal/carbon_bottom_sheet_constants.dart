@@ -12,6 +12,9 @@
 /// @nodoc
 library;
 
+import 'package:carbon_global_raw_tokens/border_raw_tokens.dart';
+import 'package:carbon_global_raw_tokens/dimension_raw_tokens.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:flutter/animation.dart';
 
 /// Internal constants shared across Carbon bottom sheet components.
@@ -19,23 +22,23 @@ class CarbonBottomSheetConstants {
   CarbonBottomSheetConstants._();
 
   /// Width of the drag handle pill.
-  static const double handleWidth = 32.0;
+  static const double handleWidth = DimensionRawTokens.dimension400;
 
   /// Height of the drag handle pill.
-  static const double handleHeight = 4.0;
+  static const double handleHeight = DimensionRawTokens.dimension50;
 
   /// Default sheet peek height, matching Material's `BottomSheetDefaults.SheetPeekHeight`.
-  static const double sheetPeekHeight = 56.0;
+  static const double sheetPeekHeight = DimensionRawTokens.dimension700;
 
   /// Radius of the drag handle pill corners.
-  static const double handleRadius = 2.0;
+  static const double handleRadius = BorderRawTokens.borderRadius50;
 
   /// Animation duration for bottom sheet size changes (in milliseconds).
   /// Also used as the velocity threshold (px/s) to trigger expand/collapse on fling gesture.
-  static const Duration animationDuration = Duration(milliseconds: 300);
+  static final Duration animationDuration = motion.durationModerate02;
 
   /// Animation curve for bottom sheet size changes.
-  static const Curve animationCurve = Curves.easeInOut;
+  static final Curve animationCurve = motion.motion(motion.EasingName.standard, motion.EasingMode.productive);
 
   /// Maximum fraction of available body height for the expanded standard sheet.
   static const double maxExpandedFraction = 0.85;
