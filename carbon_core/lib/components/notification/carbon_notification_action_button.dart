@@ -14,7 +14,9 @@
 library;
 
 import 'package:carbon_core/components/notification/carbon_notification.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_core/components/notification/internal/carbon_notification_style_modifier.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -45,17 +47,19 @@ class _CarbonNotificationActionButtonState
   @override
   Widget build(BuildContext context) {
     final theme = CarbonTheme.of(context);
+    final tokens = theme.componentsTokens(context).notification;
     final contrast =
-        CarbonNotification.contrastOf(context) ?? CarbonNotificationContrast.low;
+        CarbonNotification.contrastOf(context) ??
+        CarbonNotificationContrast.low;
     final textColor = CarbonNotificationStyleModifier.getTextColor(
       context,
       contrast,
     );
     final bgColor = _focused
         ? (contrast == CarbonNotificationContrast.high
-            ? theme.colorScheme(context).bgInverseLow
-            : theme.colorScheme(context).layer02)
-        : Colors.transparent;
+              ? theme.colorScheme(context).bgInverseLow
+              : theme.colorScheme(context).layer02)
+        : ColorRawTokens.transparent;
 
     return GestureDetector(
       onTap: widget.onTap,
@@ -67,12 +71,12 @@ class _CarbonNotificationActionButtonState
             .typeBodyDefaultMedium(context)
             .copyWith(color: textColor),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 100),
-          curve: Curves.linear,
+          duration: motion.durationFast02,
+          curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
           height: widget.height,
           width: widget.width,
           alignment: Alignment.center,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
+          padding: EdgeInsets.symmetric(horizontal: tokens.spacePadding),
           color: bgColor,
           child: widget.child,
         ),
