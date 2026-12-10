@@ -14,7 +14,9 @@
 library;
 
 import 'package:carbon_core/components/menu/internal/carbon_menu_style_modifier.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_core/components/search/carbon_search.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
@@ -156,9 +158,9 @@ class CarbonMenu extends StatefulWidget {
       context: context,
       position: rect,
       elevation: elevation,
-      color: Colors.transparent,
-      shadowColor: Colors.transparent,
-      surfaceTintColor: Colors.transparent,
+      color: ColorRawTokens.transparent,
+      shadowColor: ColorRawTokens.transparent,
+      surfaceTintColor: ColorRawTokens.transparent,
       shape: const RoundedRectangleBorder(),
       items: [
         _PopupCarbonMenuWrapper<T>(
@@ -363,7 +365,7 @@ class _CarbonMenuItemWidgetState extends State<_CarbonMenuItemWidget> {
         ? (isDanger
             ? tokens.colorTextDanger.withValues(alpha: 0.12)
             : tokens.colorItemHoverBg)
-        : Colors.transparent;
+        : ColorRawTokens.transparent;
 
     final height = CarbonMenuStyleModifier.getItemHeight(context, widget.size);
     final fontSize = CarbonMenuStyleModifier.getFontSize(widget.size);
@@ -458,7 +460,7 @@ class _CarbonMenuSelectableItemWidgetState
     final textColor =
         isDisabled ? tokens.colorTextDisabled : tokens.colorText;
 
-    var bgColor = Colors.transparent;
+    var bgColor = ColorRawTokens.transparent;
     if (!isDisabled) {
       if (_isHovered) {
         bgColor = tokens.colorItemHoverBg;
@@ -608,7 +610,7 @@ class _CarbonSubmenuWidgetState extends State<_CarbonSubmenuWidget> {
                       _setHovered(true);
                     },
                     onExit: (_) =>
-                        _scheduleHide(const Duration(milliseconds: 100)),
+                        _scheduleHide(motion.durationFast02),
                     child: CarbonMenu(
                       items: widget.submenu.items,
                       size: widget.size,
@@ -671,7 +673,7 @@ class _CarbonSubmenuWidgetState extends State<_CarbonSubmenuWidget> {
         isDisabled ? tokens.colorTextDisabled : tokens.colorText;
     final bgColor = (!isDisabled && _isHovered)
         ? tokens.colorItemHoverBg
-        : Colors.transparent;
+        : ColorRawTokens.transparent;
     final height = CarbonMenuStyleModifier.getItemHeight(context, widget.size);
     final fontSize = CarbonMenuStyleModifier.getFontSize(widget.size);
 
@@ -687,7 +689,7 @@ class _CarbonSubmenuWidgetState extends State<_CarbonSubmenuWidget> {
         onExit: (_) {
           if (!isDisabled) {
             _setHovered(false);
-            _scheduleHide(const Duration(milliseconds: 100));
+            _scheduleHide(motion.durationFast02);
           }
         },
         cursor: isDisabled
