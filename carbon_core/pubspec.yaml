@@ -34,5 +34,10 @@ flutter:
   assets:
     - assets/flags/
     - assets/icons/16/
+    - assets/icons/20/
+    - assets/icons/24/
+    - assets/icons/32/
+    - assets/icons/common/
+    - assets/illustrations/
   uses-material-design: true
   generate: true
