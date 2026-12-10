@@ -14,6 +14,7 @@
 library;
 
 import 'package:carbon_theme_contract/carbon_theme.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Selection mode for [CarbonDatePicker].
@@ -233,7 +234,7 @@ class _CarbonDatePickerState extends State<CarbonDatePicker> {
         ),
         datePickerTheme: DatePickerThemeData(
           backgroundColor: colors.layer01,
-          surfaceTintColor: Colors.transparent,
+          surfaceTintColor: ColorRawTokens.transparent,
           headerBackgroundColor: colors.layer01,
           headerForegroundColor: colors.textPrimary,
           dayBackgroundColor: WidgetStateProperty.resolveWith<Color?>((states) {
