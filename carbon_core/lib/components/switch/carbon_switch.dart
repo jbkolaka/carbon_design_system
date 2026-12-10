@@ -13,6 +13,7 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:carbon_accessibility_plugin/carbon_accessibility_plugin.dart';
@@ -23,6 +24,9 @@ import 'package:carbon_core/components/skeleton/internal/carbon_skeleton_layout.
 import 'package:carbon_core/components/skeleton/carbon_skeleton_provider.dart';
 import 'package:carbon_core/components/utilities/app_assets.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
+import 'package:carbon_global_raw_tokens/dimension_raw_tokens.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
+import 'package:carbon_global_raw_tokens/opacity_raw_tokens.dart';
 import 'package:carbon_theme_contract/theme/tokens/components/carbon_switch_tokens.dart';
 
 ///
@@ -140,7 +144,7 @@ class _CarbonSwitchState extends State<CarbonSwitch> {
         toggled: isSkeletonVisible ? null : widget.value,
         button: isSkeletonVisible ? null : true,
         child: Material(
-          color: Colors.transparent,
+          color: ColorRawTokens.transparent,
           child: SizedBox(
             height: switchButton.sizeMinHeightInteractiveArea,
             child: InkWell(
@@ -160,7 +164,7 @@ class _CarbonSwitchState extends State<CarbonSwitch> {
                     }
                   : null,
               splashFactory: NoSplash.splashFactory,
-              highlightColor: Colors.transparent,
+              highlightColor: ColorRawTokens.transparent,
               onHover: (hovering) {
                 setState(() {
                   _isHovered = hovering;
@@ -231,7 +235,7 @@ class _CarbonSwitchState extends State<CarbonSwitch> {
     final switchButton = CarbonTheme.of(
       context,
     ).componentsTokens(context).switchButton;
-    const animationDuration = Duration(milliseconds: 150);
+    final animationDuration = motion.durationModerate01;
     const customCurve = Cubic(0.2, 0.0, 0.0, 1.0);
     final switchTickModifier = CarbonControlTickModifier(context);
 
@@ -259,9 +263,12 @@ class _CarbonSwitchState extends State<CarbonSwitch> {
             ),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withAlpha((0.30 * 255).round()),
-                offset: Offset(0, 1),
-                blurRadius: 2,
+                color: CarbonTheme.of(context)
+                    .colorScheme(context)
+                    .alwaysBlack
+                    .withAlpha((OpacityRawTokens.opacity300 * 255).round()),
+                offset: Offset(DimensionRawTokens.dimension0, DimensionRawTokens.dimensionOutOfSystem25),
+                blurRadius: DimensionRawTokens.dimensionOutOfSystem50,
                 spreadRadius: 0,
               ),
             ],
