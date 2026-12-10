@@ -15,6 +15,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:carbon_core/components/common/CarbonBorder.dart';
@@ -690,10 +691,10 @@ class _CarbonLinkState extends State<CarbonLink> {
                   onTap: widget.onPressed,
                   focusNode: _focusNode,
                   canRequestFocus: !isDisabled,
-                  splashColor: Colors.transparent,
-                  highlightColor: Colors.transparent,
-                  focusColor: Colors.transparent,
-                  hoverColor: Colors.transparent,
+                  splashColor: ColorRawTokens.transparent,
+                  highlightColor: ColorRawTokens.transparent,
+                  focusColor: ColorRawTokens.transparent,
+                  hoverColor: ColorRawTokens.transparent,
                   onHover: (hovering) {
                     if (!isDisabled) setState(() => _isHovered = hovering);
                   },
@@ -742,10 +743,10 @@ class _CarbonLinkState extends State<CarbonLink> {
               onTap: widget.onPressed,
               focusNode: _focusNode,
               canRequestFocus: !isDisabled,
-              splashColor: Colors.transparent,
-              highlightColor: Colors.transparent,
-              focusColor: Colors.transparent,
-              hoverColor: Colors.transparent,
+              splashColor: ColorRawTokens.transparent,
+              highlightColor: ColorRawTokens.transparent,
+              focusColor: ColorRawTokens.transparent,
+              hoverColor: ColorRawTokens.transparent,
               onHover: (hovering) {
                 if (!isDisabled) setState(() => _isHovered = hovering);
               },
