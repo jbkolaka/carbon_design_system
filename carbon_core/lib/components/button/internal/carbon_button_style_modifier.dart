@@ -14,6 +14,7 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_core/components/button/internal/carbon_button_background_modifier.dart';
 import 'package:carbon_core/components/button/internal/carbon_button_border_modifier.dart';
 import 'package:carbon_core/components/button/internal/carbon_button_control_state.dart';
@@ -21,6 +22,7 @@ import 'package:carbon_core/components/button/internal/carbon_button_foreground_
 import 'package:carbon_core/components/button/internal/carbon_button_padding_modifier.dart';
 import 'package:carbon_core/components/button/internal/carbon_button_utils.dart';
 import 'package:carbon_core/components/button/carbon_button.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/carbon_theme.dart';
 
 class CarbonButtonStyleModifier {
@@ -46,7 +48,9 @@ class CarbonButtonStyleModifier {
         buttonState,
       ),
       splashFactory: NoSplash.splashFactory,
-      overlayColor: WidgetStateProperty.all(Colors.transparent),
+      overlayColor: WidgetStateProperty.all(
+        ColorRawTokens.transparent,
+      ),
       side: CarbonButtonBorderModifier.resolveBorderColor(
         context,
         appearance,
@@ -71,7 +75,7 @@ class CarbonButtonStyleModifier {
       ),
       tapTargetSize: MaterialTapTargetSize
           .shrinkWrap, // this added to eliminate the white space between container and outlined button in orange compact in focus state
-      animationDuration: Duration.zero,
+      animationDuration: motion.durationFast01,
     );
   }
 }
