@@ -25,9 +25,9 @@ class CarbonTile extends StatelessWidget {
     this.title,
     this.description,
     this.label,
-    this.labelSize = 12,
-    this.titleSize = 20,
-    this.descriptionSize = 14,
+    this.labelSize,
+    this.titleSize,
+    this.descriptionSize,
     this.content,
   });
 
@@ -35,14 +35,15 @@ class CarbonTile extends StatelessWidget {
   final String? title;
   final String? description;
   final String? label;
-  final double labelSize;
-  final double titleSize;
-  final double descriptionSize;
+  final double? labelSize;
+  final double? titleSize;
+  final double? descriptionSize;
   final Widget? content;
 
   @override
   Widget build(BuildContext context) {
-    final tokens = CarbonTheme.of(context).componentsTokens(context).tile;
+    final theme = CarbonTheme.of(context);
+    final tokens = theme.componentsTokens(context).tile;
 
     return IgnorePointer(
       ignoring: !enabled,
@@ -59,41 +60,47 @@ class CarbonTile extends StatelessWidget {
             if (label != null) ...[
               Text(
                 label!,
-                style: TextStyle(
-                  fontSize: labelSize,
-                  color: CarbonTileStyleModifier.getLabelColor(
-                    context,
-                    enabled: enabled,
-                  ),
-                ),
+                style: theme.typographyTokens
+                    .typeLabelDefaultSmall(context)
+                    .copyWith(
+                      fontSize: labelSize,
+                      color: CarbonTileStyleModifier.getLabelColor(
+                        context,
+                        enabled: enabled,
+                      ),
+                    ),
               ),
-              const SizedBox(height: 4),
+              SizedBox(height: tokens.spaceGap),
             ],
             if (title != null) ...[
               Text(
                 title!,
-                style: TextStyle(
-                  fontSize: titleSize,
-                  color: CarbonTileStyleModifier.getTitleColor(
-                    context,
-                    enabled: enabled,
-                  ),
-                ),
+                style: theme.typographyTokens
+                    .typeHeadingSmall(context)
+                    .copyWith(
+                      fontSize: titleSize,
+                      color: CarbonTileStyleModifier.getTitleColor(
+                        context,
+                        enabled: enabled,
+                      ),
+                    ),
               ),
-              SizedBox(height: description != null ? 11 : 16),
+              SizedBox(height: tokens.spaceGap),
             ],
             if (description != null) ...[
               Text(
                 description!,
-                style: TextStyle(
-                  fontSize: descriptionSize,
-                  color: CarbonTileStyleModifier.getDescriptionColor(
-                    context,
-                    enabled: enabled,
-                  ),
-                ),
+                style: theme.typographyTokens
+                    .typeBodyDefaultMedium(context)
+                    .copyWith(
+                      fontSize: descriptionSize,
+                      color: CarbonTileStyleModifier.getDescriptionColor(
+                        context,
+                        enabled: enabled,
+                      ),
+                    ),
               ),
-              const SizedBox(height: 20),
+              SizedBox(height: tokens.spaceGap),
             ],
             ?content,
           ],
