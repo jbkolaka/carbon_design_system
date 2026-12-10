@@ -17,6 +17,7 @@ import 'package:carbon_core/components/sankey_chart/internal/carbon_sankey_chart
 import 'package:carbon_core/components/utilities/chart_utils.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:carbon_theme_contract/theme/tokens/components/carbon_chart_tokens.dart';
+import 'package:carbon_global_raw_tokens/dimension_raw_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Single node in a [CarbonSankeyChart] flow network.
@@ -321,7 +322,7 @@ class _CarbonSankeyChartState extends State<CarbonSankeyChart> {
     if (top < 0) top = h.position.dy + 14;
 
     final tooltipStyle = TextStyle(
-      fontSize: 11,
+      fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
       color: chartTokens.colorTooltipText,
     );
 
@@ -348,7 +349,7 @@ class _CarbonSankeyChartState extends State<CarbonSankeyChart> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: tooltipStyle.copyWith(
-                    fontSize: 12,
+                    fontSize: DimensionRawTokens.dimension150,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -373,7 +374,7 @@ class _CarbonSankeyChartState extends State<CarbonSankeyChart> {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: tooltipStyle.copyWith(
-              fontSize: 12,
+              fontSize: DimensionRawTokens.dimension150,
               fontWeight: FontWeight.w600,
             ),
           ),
