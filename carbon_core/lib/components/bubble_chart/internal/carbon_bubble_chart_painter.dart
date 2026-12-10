@@ -154,8 +154,14 @@ Rect calculateBubbleChartRect(Size size) {
   return Rect.fromLTRB(
     CarbonBubbleChartLayout.yAxisGutter,
     topPadding,
-    math.max(CarbonBubbleChartLayout.yAxisGutter + 20, size.width - rightPadding),
-    math.max(topPadding + 20, size.height - CarbonBubbleChartLayout.xAxisGutter),
+    math.max(
+      CarbonBubbleChartLayout.yAxisGutter + 20,
+      size.width - rightPadding,
+    ),
+    math.max(
+      topPadding + 20,
+      size.height - CarbonBubbleChartLayout.xAxisGutter,
+    ),
   );
 }
 
@@ -335,11 +341,7 @@ class CarbonBubbleChartPainter extends CustomPainter {
     }
   }
 
-  void _paintAxes(
-    Canvas canvas,
-    Rect chartRect,
-    CarbonBubbleBounds bounds,
-  ) {
+  void _paintAxes(Canvas canvas, Rect chartRect, CarbonBubbleBounds bounds) {
     final axisPaint = Paint()
       ..color = chartTokens.colorAxis
       ..strokeWidth = 1.0
@@ -358,7 +360,9 @@ class CarbonBubbleChartPainter extends CustomPainter {
 
     final labelStyle = TextStyle(
       color: chartTokens.colorLabel,
-      fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
+      fontSize:
+          DimensionRawTokens.dimension150 -
+          DimensionRawTokens.dimensionOutOfSystem25,
       fontWeight: FontWeight.w400,
     );
 

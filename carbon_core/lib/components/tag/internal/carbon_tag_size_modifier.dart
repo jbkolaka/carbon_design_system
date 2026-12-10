@@ -113,7 +113,10 @@ class CarbonTagSizeModifier {
   }
 
   /// Retrieves the padding (EdgeInsetsGeometry) for the assets based on the provided size enum.
-  EdgeInsetsGeometry getAssetsPadding(CarbonTagSize? size, CarbonTagLayout layout) {
+  EdgeInsetsGeometry getAssetsPadding(
+    CarbonTagSize? size,
+    CarbonTagLayout layout,
+  ) {
     final tagToken = CarbonTheme.of(context).componentsTokens(context).tag;
 
     switch (layout) {

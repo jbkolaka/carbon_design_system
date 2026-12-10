@@ -111,8 +111,8 @@ class _CarbonProgressBarState extends State<CarbonProgressBar>
     final effectiveRatio = widget.status == CarbonProgressBarStatus.finished
         ? 1.0
         : (widget.value == null
-            ? 0.0
-            : (widget.value! / widget.max).clamp(0.0, 1.0));
+              ? 0.0
+              : (widget.value! / widget.max).clamp(0.0, 1.0));
 
     final Widget barContent;
     if (_isIndeterminate && widget.status != CarbonProgressBarStatus.finished) {
@@ -138,7 +138,10 @@ class _CarbonProgressBarState extends State<CarbonProgressBar>
       barContent = TweenAnimationBuilder<double>(
         tween: Tween<double>(begin: 0.0, end: effectiveRatio),
         duration: CarbonProgressBarStyleModifier.fillAnimationDuration,
-        curve: motion.motion(motion.EasingName.exit, motion.EasingMode.productive),
+        curve: motion.motion(
+          motion.EasingName.exit,
+          motion.EasingMode.productive,
+        ),
         builder: (context, value, child) {
           return Align(
             alignment: Alignment.centerLeft,
@@ -170,9 +173,7 @@ class _CarbonProgressBarState extends State<CarbonProgressBar>
     );
 
     Widget? labelWidget;
-    if (!widget.hideLabel &&
-        widget.label != null &&
-        widget.label!.isNotEmpty) {
+    if (!widget.hideLabel && widget.label != null && widget.label!.isNotEmpty) {
       labelWidget = Text(
         widget.label!,
         style: theme.typographyTokens

@@ -45,7 +45,8 @@ class CarbonUiShellHeaderAction {
 
 /// Carbon-style application header with brand title, navigation links, menu,
 /// and action buttons.
-class CarbonUiShellHeader extends StatelessWidget implements PreferredSizeWidget {
+class CarbonUiShellHeader extends StatelessWidget
+    implements PreferredSizeWidget {
   const CarbonUiShellHeader({
     super.key,
     required this.title,
@@ -154,11 +155,7 @@ class CarbonUiShellHeader extends StatelessWidget implements PreferredSizeWidget
 }
 
 class _Brand extends StatelessWidget {
-  const _Brand({
-    required this.title,
-    this.prefix,
-    this.onTitlePressed,
-  });
+  const _Brand({required this.title, this.prefix, this.onTitlePressed});
 
   final String title;
   final String? prefix;
@@ -224,10 +221,14 @@ class _HeaderLink extends StatelessWidget {
         ),
         child: Text(
           link.label,
-          style: theme.typographyTokens.typeBodyDefaultMedium(context).copyWith(
-            color: link.isCurrent ? tokens.colorText : tokens.colorTextSecondary,
-            fontWeight: link.isCurrent ? FontWeight.w600 : FontWeight.w400,
-          ),
+          style: theme.typographyTokens
+              .typeBodyDefaultMedium(context)
+              .copyWith(
+                color: link.isCurrent
+                    ? tokens.colorText
+                    : tokens.colorTextSecondary,
+                fontWeight: link.isCurrent ? FontWeight.w600 : FontWeight.w400,
+              ),
         ),
       ),
     );

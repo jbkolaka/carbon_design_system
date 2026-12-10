@@ -71,10 +71,7 @@ class CarbonAiLabelStyleModifier {
     );
   }
 
-  static Color getContentColor(
-    BuildContext context,
-    CarbonAiLabelKind kind,
-  ) {
+  static Color getContentColor(BuildContext context, CarbonAiLabelKind kind) {
     final tokens = CarbonTheme.of(context).componentsTokens(context).aiLabel;
     return kind == CarbonAiLabelKind.inline
         ? tokens.colorTextInline

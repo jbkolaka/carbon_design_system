@@ -72,7 +72,10 @@ class _CarbonNotificationActionButtonState
             .copyWith(color: textColor),
         child: AnimatedContainer(
           duration: motion.durationFast02,
-          curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+          curve: motion.motion(
+            motion.EasingName.standard,
+            motion.EasingMode.productive,
+          ),
           height: widget.height,
           width: widget.width,
           alignment: Alignment.center,

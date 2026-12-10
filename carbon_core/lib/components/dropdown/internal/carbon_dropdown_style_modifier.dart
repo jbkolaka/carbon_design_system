@@ -68,10 +68,7 @@ class CarbonDropdownStyleModifier {
       return Border.all(color: tokens.colorBorderFocus, width: 2.0);
     }
     return Border(
-      bottom: BorderSide(
-        color: tokens.colorBorder,
-        width: tokens.borderWidth,
-      ),
+      bottom: BorderSide(color: tokens.colorBorder, width: tokens.borderWidth),
     );
   }
 }

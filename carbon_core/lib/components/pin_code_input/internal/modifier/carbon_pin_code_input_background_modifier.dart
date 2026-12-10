@@ -23,7 +23,11 @@ class CarbonPinCodeInputBackgroundColorModifier {
 
   CarbonPinCodeInputBackgroundColorModifier(this.context);
 
-  Color? getPinCodeBackgroundColor(CarbonPinCodeInputControlState state, [bool isError = false, bool? isOutlined]) {
+  Color? getPinCodeBackgroundColor(
+    CarbonPinCodeInputControlState state, [
+    bool isError = false,
+    bool? isOutlined,
+  ]) {
     final theme = CarbonTheme.of(context);
     final error = isError == true;
 
@@ -33,17 +37,22 @@ class CarbonPinCodeInputBackgroundColorModifier {
         case CarbonPinCodeInputControlState.enabled:
         case CarbonPinCodeInputControlState.hovered:
         case CarbonPinCodeInputControlState.focused:
-          return !isOutlined! ? theme.colorScheme(context).surfaceStatusNegativeMuted : null;
+          return !isOutlined!
+              ? theme.colorScheme(context).surfaceStatusNegativeMuted
+              : null;
       }
     } else {
       switch (state) {
         case CarbonPinCodeInputControlState.enabled:
-          return !isOutlined! ? theme.colorScheme(context).actionSupportEnabled : null;
+          return !isOutlined!
+              ? theme.colorScheme(context).actionSupportEnabled
+              : null;
         case CarbonPinCodeInputControlState.hovered:
           return theme.colorScheme(context).actionSupportHover;
         case CarbonPinCodeInputControlState.focused:
-          return !isOutlined! ? theme.colorScheme(context).actionSupportPressed : null;
-
+          return !isOutlined!
+              ? theme.colorScheme(context).actionSupportPressed
+              : null;
       }
     }
   }

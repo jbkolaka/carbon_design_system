@@ -266,7 +266,10 @@ class _CarbonDropdownState<T> extends State<CarbonDropdown<T>> {
           ),
           SizedBox(height: space.fixedExtraSmall),
         ],
-        CompositedTransformTarget(link: _layerLink, child: _buildField(context)),
+        CompositedTransformTarget(
+          link: _layerLink,
+          child: _buildField(context),
+        ),
         _buildValidationMessage(context),
       ],
     );
@@ -368,7 +371,9 @@ class _CarbonDropdownState<T> extends State<CarbonDropdown<T>> {
           child: Container(
             height: height,
             decoration: BoxDecoration(color: bgColor, border: border),
-            padding: EdgeInsets.symmetric(horizontal: tokens.spacePaddingInline),
+            padding: EdgeInsets.symmetric(
+              horizontal: tokens.spacePaddingInline,
+            ),
             child: Row(
               children: [
                 if (hasSelection && _selectedItem!.icon != null) ...[
@@ -408,7 +413,10 @@ class _CarbonDropdownState<T> extends State<CarbonDropdown<T>> {
                           hasSelection
                               ? _selectedItem!.label
                               : widget.placeholder,
-                          style: TextStyle(fontSize: fontSize, color: textColor),
+                          style: TextStyle(
+                            fontSize: fontSize,
+                            color: textColor,
+                          ),
                           overflow: TextOverflow.ellipsis,
                         ),
                 ),
@@ -425,7 +433,11 @@ class _CarbonDropdownState<T> extends State<CarbonDropdown<T>> {
                     behavior: HitTestBehavior.opaque,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: Icon(Icons.close, size: 14, color: tokens.colorIcon),
+                      child: Icon(
+                        Icons.close,
+                        size: 14,
+                        color: tokens.colorIcon,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -594,8 +606,9 @@ class _CarbonDropdownOptionWidgetState<T>
       }
     }
 
-    final textColor =
-        widget.item.disabled ? tokens.colorTextDisabled : tokens.colorText;
+    final textColor = widget.item.disabled
+        ? tokens.colorTextDisabled
+        : tokens.colorText;
 
     return MouseRegion(
       onEnter: (_) {
@@ -629,8 +642,9 @@ class _CarbonDropdownOptionWidgetState<T>
                   style: TextStyle(
                     fontSize: fontSize,
                     color: textColor,
-                    fontWeight:
-                        widget.isSelected ? FontWeight.w600 : FontWeight.w400,
+                    fontWeight: widget.isSelected
+                        ? FontWeight.w600
+                        : FontWeight.w400,
                   ),
                   overflow: TextOverflow.ellipsis,
                 ),

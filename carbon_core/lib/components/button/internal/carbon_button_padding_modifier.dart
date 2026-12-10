@@ -26,7 +26,9 @@ class CarbonButtonPaddingModifier {
     CarbonButtonComponent componentType, {
     CarbonButtonSize size = CarbonButtonSize.defaultSize,
   }) {
-    final buttonTokens = CarbonTheme.of(context).componentsTokens(context).button;
+    final buttonTokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .button;
     final isNavigationButton =
         componentType == CarbonButtonComponent.navigationButton;
     final isNextLayout =

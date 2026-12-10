@@ -22,37 +22,57 @@ class CarbonChipControlIconColorModifier {
   CarbonChipControlIconColorModifier(this.context);
 
   /// Returns the icon color based on chip state and selection
-  Color getIconColor(CarbonChipControlState state, bool isHighContrast,[bool isSelected = false]) {
+  Color getIconColor(
+    CarbonChipControlState state,
+    bool isHighContrast, [
+    bool isSelected = false,
+  ]) {
     final chipToken = CarbonTheme.of(context).componentsTokens(context).chip;
-    final highContrastColor = CarbonTheme.of(context).colorScheme(context).contentDefault;
+    final highContrastColor = CarbonTheme.of(context)
+        .colorScheme(context)
+        .contentDefault;
 
     // Assuming selected icon color == tick color
     switch (state) {
       case CarbonChipControlState.enabled:
-      // In order to reach the a11y AAA level, the selected icon chip is black
-        return isSelected ? (isHighContrast
-            ? highContrastColor
-            : chipToken.colorContentSelectedEnabled) : chipToken.colorContentUnselectedEnabled;
+        // In order to reach the a11y AAA level, the selected icon chip is black
+        return isSelected
+            ? (isHighContrast
+                  ? highContrastColor
+                  : chipToken.colorContentSelectedEnabled)
+            : chipToken.colorContentUnselectedEnabled;
       case CarbonChipControlState.disabled:
-        return isSelected ? chipToken.colorContentSelectedDisabled : chipToken.colorContentUnselectedDisabled;
+        return isSelected
+            ? chipToken.colorContentSelectedDisabled
+            : chipToken.colorContentUnselectedDisabled;
       case CarbonChipControlState.hovered:
-        return isSelected ? chipToken.colorContentSelectedHover : chipToken.colorContentUnselectedHover;
+        return isSelected
+            ? chipToken.colorContentSelectedHover
+            : chipToken.colorContentUnselectedHover;
       case CarbonChipControlState.pressed:
-        return isSelected ? chipToken.colorContentSelectedPressed : chipToken.colorContentUnselectedPressed;
+        return isSelected
+            ? chipToken.colorContentSelectedPressed
+            : chipToken.colorContentUnselectedPressed;
       case CarbonChipControlState.focused:
-        return isSelected ? chipToken.colorContentSelectedFocus : chipToken.colorContentUnselectedFocus;
+        return isSelected
+            ? chipToken.colorContentSelectedFocus
+            : chipToken.colorContentUnselectedFocus;
     }
   }
 
   /// Returns the tick color (always used when selected)
   Color getTickColor(CarbonChipControlState state, bool isHighContrast) {
     final chipToken = CarbonTheme.of(context).componentsTokens(context).chip;
-    final highContrastColor = CarbonTheme.of(context).colorScheme(context).contentDefault;
+    final highContrastColor = CarbonTheme.of(context)
+        .colorScheme(context)
+        .contentDefault;
 
     switch (state) {
       case CarbonChipControlState.enabled:
-      // In order to reach the a11y AAA level, the tick icon chip is black
-        return isHighContrast ? highContrastColor : chipToken.colorContentSelectedTickEnabled;
+        // In order to reach the a11y AAA level, the tick icon chip is black
+        return isHighContrast
+            ? highContrastColor
+            : chipToken.colorContentSelectedTickEnabled;
       case CarbonChipControlState.disabled:
         return chipToken.colorContentSelectedDisabled;
       case CarbonChipControlState.hovered:

@@ -23,8 +23,9 @@ class CarbonContentSwitcherStyleModifier {
     BuildContext context,
     CarbonContentSwitcherSize size,
   ) {
-    final tokens =
-        CarbonTheme.of(context).componentsTokens(context).contentSwitcher;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .contentSwitcher;
     return switch (size) {
       CarbonContentSwitcherSize.small => tokens.sizeHeightSmall,
       CarbonContentSwitcherSize.medium => tokens.sizeHeightMedium,
@@ -37,8 +38,9 @@ class CarbonContentSwitcherStyleModifier {
     required bool enabled,
     required bool selected,
   }) {
-    final tokens =
-        CarbonTheme.of(context).componentsTokens(context).contentSwitcher;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .contentSwitcher;
     if (!enabled) return tokens.colorDisabledText;
     return selected ? tokens.colorSelectedText : tokens.colorText;
   }

@@ -89,10 +89,7 @@ class _CarbonBreadcrumbState extends State<CarbonBreadcrumb> {
             ),
           )
           .toList(),
-      child: CarbonBreadcrumbItem(
-        onTap: _menu.open,
-        child: const Text('...'),
-      ),
+      child: CarbonBreadcrumbItem(onTap: _menu.open, child: const Text('...')),
     );
 
     final divider = _buildDivider(context);

@@ -44,7 +44,8 @@ class CarbonMenuButtonStyleModifier {
     final tokens = CarbonTheme.of(context).componentsTokens(context).menu;
     return switch (size) {
       CarbonMenuSize.small => space.fixedSmall,
-      CarbonMenuSize.medium || CarbonMenuSize.large => tokens.spacePaddingInline,
+      CarbonMenuSize.medium ||
+      CarbonMenuSize.large => tokens.spacePaddingInline,
     };
   }
 
@@ -64,20 +65,26 @@ class CarbonMenuButtonStyleModifier {
     }
 
     return switch (kind) {
-      CarbonMenuButtonKind.primary => isOpen
-          ? colors.actionPressed
-          : (isHovered ? colors.actionHover : colors.actionEnabled),
-      CarbonMenuButtonKind.secondary => isOpen
-          ? colors.actionPressed
-          : (isHovered ? colors.actionSupportHover : colors.actionSupportEnabled),
-      CarbonMenuButtonKind.tertiary => isOpen
-          ? colors.actionEnabled
-          : (isHovered
-              ? colors.actionEnabled.withValues(alpha: 0.15)
-              : ColorRawTokens.transparent),
-      CarbonMenuButtonKind.ghost => isOpen
-          ? colors.actionSelected
-          : (isHovered ? colors.layer01 : ColorRawTokens.transparent),
+      CarbonMenuButtonKind.primary =>
+        isOpen
+            ? colors.actionPressed
+            : (isHovered ? colors.actionHover : colors.actionEnabled),
+      CarbonMenuButtonKind.secondary =>
+        isOpen
+            ? colors.actionPressed
+            : (isHovered
+                  ? colors.actionSupportHover
+                  : colors.actionSupportEnabled),
+      CarbonMenuButtonKind.tertiary =>
+        isOpen
+            ? colors.actionEnabled
+            : (isHovered
+                  ? colors.actionEnabled.withValues(alpha: 0.15)
+                  : ColorRawTokens.transparent),
+      CarbonMenuButtonKind.ghost =>
+        isOpen
+            ? colors.actionSelected
+            : (isHovered ? colors.layer01 : ColorRawTokens.transparent),
     };
   }
 

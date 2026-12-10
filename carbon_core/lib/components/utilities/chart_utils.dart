@@ -65,7 +65,9 @@ abstract final class CarbonChartUtils {
         text: message,
         style: TextStyle(
           color: textColor,
-          fontSize: DimensionRawTokens.dimension150 + DimensionRawTokens.dimensionOutOfSystem25,
+          fontSize:
+              DimensionRawTokens.dimension150 +
+              DimensionRawTokens.dimensionOutOfSystem25,
           fontWeight: FontWeight.w400,
         ),
       ),
@@ -82,33 +84,44 @@ abstract final class CarbonChartUtils {
   }
 
   /// Paints the Y-axis title above the top-left corner of [chartRect].
-  static void paintYAxisTitle(Canvas canvas, Rect chartRect, String label, Color color) {
+  static void paintYAxisTitle(
+    Canvas canvas,
+    Rect chartRect,
+    String label,
+    Color color,
+  ) {
     final tp = TextPainter(
       text: TextSpan(
         text: label,
         style: TextStyle(
           color: color,
-          fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
+          fontSize:
+              DimensionRawTokens.dimension150 -
+              DimensionRawTokens.dimensionOutOfSystem25,
           fontWeight: FontWeight.w600,
         ),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
 
-    tp.paint(
-      canvas,
-      Offset(chartRect.left, chartRect.top - tp.height - 4),
-    );
+    tp.paint(canvas, Offset(chartRect.left, chartRect.top - tp.height - 4));
   }
 
   /// Paints the X-axis title below the bottom-right corner of [chartRect].
-  static void paintXAxisTitle(Canvas canvas, Rect chartRect, String label, Color color) {
+  static void paintXAxisTitle(
+    Canvas canvas,
+    Rect chartRect,
+    String label,
+    Color color,
+  ) {
     final tp = TextPainter(
       text: TextSpan(
         text: label,
         style: TextStyle(
           color: color,
-          fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
+          fontSize:
+              DimensionRawTokens.dimension150 -
+              DimensionRawTokens.dimensionOutOfSystem25,
           fontWeight: FontWeight.w600,
         ),
       ),
@@ -116,10 +129,7 @@ abstract final class CarbonChartUtils {
       textAlign: TextAlign.right,
     )..layout();
 
-    tp.paint(
-      canvas,
-      Offset(chartRect.right - tp.width, chartRect.bottom + 18),
-    );
+    tp.paint(canvas, Offset(chartRect.right - tp.width, chartRect.bottom + 18));
   }
 }
 
@@ -177,7 +187,9 @@ class CarbonChartLegendItem extends StatelessWidget {
           SizedBox(width: space.fixedExtraSmall),
           Text(
             name,
-            style: typography.typeBodyDefaultSmall(context).copyWith(
+            style: typography
+                .typeBodyDefaultSmall(context)
+                .copyWith(
                   color: isDisabled
                       ? textColor.withValues(alpha: theme.opacityTokens.medium)
                       : textColor,
@@ -235,7 +247,9 @@ class CarbonChartTooltipCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(chartTokens.borderRadius),
             boxShadow: [
               BoxShadow(
-                color: colors.alwaysBlack.withValues(alpha: OpacityRawTokens.opacity240),
+                color: colors.alwaysBlack.withValues(
+                  alpha: OpacityRawTokens.opacity240,
+                ),
                 offset: const Offset(0, 3),
                 blurRadius: DimensionRawTokens.spacing03,
               ),

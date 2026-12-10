@@ -159,13 +159,15 @@ class _CarbonDigitInputState extends State<CarbonDigitInput>
 
   @override
   Widget build(BuildContext context) {
-    final pinCodeToken = CarbonTheme.of(
+    final pinCodeToken = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .pinCodeInput;
+    final textInputToken = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .textInput;
+    final backgroundModifier = CarbonPinCodeInputBackgroundColorModifier(
       context,
-    ).componentsTokens(context).pinCodeInput;
-    final textInputToken = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).textInput;
-    final backgroundModifier = CarbonPinCodeInputBackgroundColorModifier(context);
+    );
     final borderModifier = CarbonPinCodeInputBorderModifier(context);
     final formBorderModifier = CarbonFormFieldsBorderModifier(context);
     final theme = CarbonTheme.of(context);

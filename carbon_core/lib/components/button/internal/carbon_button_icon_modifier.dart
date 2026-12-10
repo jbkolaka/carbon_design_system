@@ -237,7 +237,9 @@ class CarbonButtonIconModifier {
     CarbonButtonLayout layout, {
     CarbonButtonSize size = CarbonButtonSize.defaultSize,
   }) {
-    final buttonToken = CarbonTheme.of(context).componentsTokens(context).button;
+    final buttonToken = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .button;
     switch (layout) {
       case CarbonButtonLayout.iconOnly:
         return buttonToken.sizeIconOnly(size);

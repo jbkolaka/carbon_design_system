@@ -26,9 +26,9 @@ class CarbonControlBackgroundModifier {
 
   /// Gets the background color based on the control state.
   Color? getBackgroundColor(dynamic state) {
-    final controlListItem = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final controlListItem = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     final transparent = ColorRawTokens.transparent;
     switch (state) {
       case CarbonControlState.hovered:
@@ -46,9 +46,9 @@ class CarbonControlBackgroundModifier {
 
   /// Gets the background color based on the control state.
   Color? getBackgroundItemColor(dynamic state) {
-    final controlListItem = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final controlListItem = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     final transparent = ColorRawTokens.transparent;
     switch (state) {
       case CarbonControlItemState.hovered:

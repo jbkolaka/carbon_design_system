@@ -131,7 +131,10 @@ class _CarbonAiLabelState extends State<CarbonAiLabel> {
           if (widget.content != null || widget.actions != null)
             AnimatedSize(
               duration: motion.durationModerate01,
-              curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+              curve: motion.motion(
+                motion.EasingName.standard,
+                motion.EasingMode.productive,
+              ),
               alignment: Alignment.topLeft,
               child: _isOpen
                   ? Container(
@@ -163,8 +166,7 @@ class _CarbonAiLabelState extends State<CarbonAiLabel> {
                               SizedBox(height: tokens.spaceRowGap),
                             widget.actions!,
                           ],
-                          if (widget.isReverted &&
-                              widget.onRevert != null) ...[
+                          if (widget.isReverted && widget.onRevert != null) ...[
                             SizedBox(height: tokens.spaceRowGap),
                             TextButton(
                               onPressed: widget.onRevert,

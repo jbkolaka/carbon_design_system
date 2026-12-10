@@ -119,7 +119,8 @@ class CarbonTabBar extends StatefulWidget {
   State<CarbonTabBar> createState() => _CarbonTabBarState();
 }
 
-class _CarbonTabBarState extends State<CarbonTabBar> with TickerProviderStateMixin {
+class _CarbonTabBarState extends State<CarbonTabBar>
+    with TickerProviderStateMixin {
   // TickerProviderStateMixin for multiple controllers
 
   int _selectedIndex = 0;
@@ -183,14 +184,20 @@ class _CarbonTabBarState extends State<CarbonTabBar> with TickerProviderStateMix
     _indicatorControllers[_selectedIndex].animateTo(
       0.0,
       duration: motion.durationModerate02,
-      curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+      curve: motion.motion(
+        motion.EasingName.standard,
+        motion.EasingMode.productive,
+      ),
     );
 
     // Animate in the newly selected tab
     _indicatorControllers[newIndex].animateTo(
       1.0,
       duration: motion.durationModerate02,
-      curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+      curve: motion.motion(
+        motion.EasingName.standard,
+        motion.EasingMode.productive,
+      ),
     );
 
     setState(() {
@@ -262,16 +269,19 @@ class _CarbonTabBarState extends State<CarbonTabBar> with TickerProviderStateMix
     // Cap text scale at 160 % to prevent icon / label / badge overlap at very
     // large accessibility text sizes on iOS.
     return MediaQuery(
-      data: MediaQuery.of(
-        context,
-      ).copyWith(textScaler: clampNavBarTextScaler(context)),
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: clampNavBarTextScaler(context)),
       child: CupertinoTheme(
         data: existingCupertinoTheme.copyWith(
           textTheme: existingCupertinoTheme.textTheme.copyWith(
-            tabLabelTextStyle: TextStyle(
-              overflow: TextOverflow.ellipsis,
-              fontFamily: CarbonTheme.of(context).fontFamily,
-            ).copyWith(fontSize: DimensionRawTokens.dimensionOutOfSystem250, fontWeight: FontWeight.w500),
+            tabLabelTextStyle:
+                TextStyle(
+                  overflow: TextOverflow.ellipsis,
+                  fontFamily: CarbonTheme.of(context).fontFamily,
+                ).copyWith(
+                  fontSize: DimensionRawTokens.dimensionOutOfSystem250,
+                  fontWeight: FontWeight.w500,
+                ),
           ),
         ),
         child: ClipRect(

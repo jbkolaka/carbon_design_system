@@ -127,7 +127,8 @@ class CarbonAnimatedIndicator extends StatefulWidget {
   });
 
   @override
-  State<CarbonAnimatedIndicator> createState() => _CarbonAnimatedIndicatorState();
+  State<CarbonAnimatedIndicator> createState() =>
+      _CarbonAnimatedIndicatorState();
 }
 
 class _CarbonAnimatedIndicatorState extends State<CarbonAnimatedIndicator>
@@ -156,7 +157,10 @@ class _CarbonAnimatedIndicatorState extends State<CarbonAnimatedIndicator>
             _internalController?.animateTo(
               1.0,
               duration: widget.animationDuration,
-              curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+              curve: motion.motion(
+                motion.EasingName.standard,
+                motion.EasingMode.productive,
+              ),
             );
           }
         });
@@ -177,7 +181,10 @@ class _CarbonAnimatedIndicatorState extends State<CarbonAnimatedIndicator>
       _controller.animateTo(
         widget.isSelected ? 1.0 : 0.0,
         duration: widget.animationDuration,
-        curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+        curve: motion.motion(
+          motion.EasingName.standard,
+          motion.EasingMode.productive,
+        ),
       );
     }
   }

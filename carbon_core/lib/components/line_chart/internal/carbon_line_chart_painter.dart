@@ -144,10 +144,7 @@ List<CarbonProcessedLineSeries> processLineSeries(
     }
 
     result.add(
-      CarbonProcessedLineSeries(
-        originalSeries: s,
-        renderPoints: renderPoints,
-      ),
+      CarbonProcessedLineSeries(originalSeries: s, renderPoints: renderPoints),
     );
   }
 
@@ -204,12 +201,7 @@ CarbonLineChartBounds? calculateLineBounds(
   final ySpan = maxY - minY;
   maxY += ySpan * 0.08;
 
-  return CarbonLineChartBounds(
-    minX: minX,
-    maxX: maxX,
-    minY: minY,
-    maxY: maxY,
-  );
+  return CarbonLineChartBounds(minX: minX, maxX: maxX, minY: minY, maxY: maxY);
 }
 
 Rect calculateLineChartRect(Size size) {
@@ -356,7 +348,9 @@ class CarbonLineChartPainter extends CustomPainter {
     const gridCount = CarbonLineChartLayout.gridLineCount;
     final labelStyle = TextStyle(
       color: chartTokens.colorLabel,
-      fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
+      fontSize:
+          DimensionRawTokens.dimension150 -
+          DimensionRawTokens.dimensionOutOfSystem25,
       fontWeight: FontWeight.w400,
     );
 
@@ -386,11 +380,7 @@ class CarbonLineChartPainter extends CustomPainter {
     }
   }
 
-  void _paintAxes(
-    Canvas canvas,
-    Rect chartRect,
-    CarbonLineChartBounds bounds,
-  ) {
+  void _paintAxes(Canvas canvas, Rect chartRect, CarbonLineChartBounds bounds) {
     final axisPaint = Paint()
       ..color = chartTokens.colorAxis
       ..strokeWidth = 1.0
@@ -409,7 +399,9 @@ class CarbonLineChartPainter extends CustomPainter {
 
     final labelStyle = TextStyle(
       color: chartTokens.colorLabel,
-      fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
+      fontSize:
+          DimensionRawTokens.dimension150 -
+          DimensionRawTokens.dimensionOutOfSystem25,
       fontWeight: FontWeight.w400,
     );
 
@@ -592,7 +584,11 @@ class CarbonLineChartPainter extends CustomPainter {
       ..strokeWidth = 2.0
       ..style = PaintingStyle.stroke;
 
-    canvas.drawCircle(pos, CarbonLineChartLayout.pointRadius + 1.5, activePaint);
+    canvas.drawCircle(
+      pos,
+      CarbonLineChartLayout.pointRadius + 1.5,
+      activePaint,
+    );
     canvas.drawCircle(pos, CarbonLineChartLayout.pointRadius + 1.5, ringPaint);
   }
 

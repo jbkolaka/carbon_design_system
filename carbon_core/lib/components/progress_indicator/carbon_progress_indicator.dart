@@ -213,7 +213,10 @@ class _CarbonCircularProgressIndicatorState
       indicator = TweenAnimationBuilder<double>(
         tween: Tween<double>(begin: 0, end: progressValue ?? 0.0),
         duration: _animationDuration,
-        curve: motion.motion(motion.EasingName.exit, motion.EasingMode.productive),
+        curve: motion.motion(
+          motion.EasingName.exit,
+          motion.EasingMode.productive,
+        ),
         builder: (context, animatedValue, child) {
           return _buildIndicator(
             value: animatedValue,
@@ -253,9 +256,10 @@ class _CarbonCircularProgressIndicatorState
     return MergeSemantics(
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        spacing: CarbonTheme.of(
-          context,
-        ).componentsTokens(context).progressIndicator.spacePaddingBlock,
+        spacing: CarbonTheme.of(context)
+            .componentsTokens(context)
+            .progressIndicator
+            .spacePaddingBlock,
         children: [indicator, helperTextWidget],
       ),
     );
@@ -315,9 +319,10 @@ class _CarbonCircularProgressIndicatorState
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.start,
-      spacing: CarbonTheme.of(
-        context,
-      ).componentsTokens(context).progressIndicator.spaceColumnGap,
+      spacing: CarbonTheme.of(context)
+          .componentsTokens(context)
+          .progressIndicator
+          .spaceColumnGap,
       children: [
         ?progressWidget,
         if (labelWidget != null) Flexible(child: labelWidget),
@@ -537,9 +542,10 @@ class _CarbonLinearProgressIndicatorState
 
     return MergeSemantics(
       child: Column(
-        spacing: CarbonTheme.of(
-          context,
-        ).componentsTokens(context).progressIndicator.spacePaddingBlock,
+        spacing: CarbonTheme.of(context)
+            .componentsTokens(context)
+            .progressIndicator
+            .spacePaddingBlock,
         children: [
           _buildLinearProgressIndicator(),
           // Only add the helper text child when there is actual content to
@@ -682,7 +688,8 @@ class _CarbonLinearProgressIndicatorState
     CarbonProgressIndicatorHelperTextAlignment alignment,
   ) {
     final mainAxisAlignment = switch (alignment) {
-      CarbonProgressIndicatorHelperTextAlignment.start => MainAxisAlignment.start,
+      CarbonProgressIndicatorHelperTextAlignment.start =>
+        MainAxisAlignment.start,
       CarbonProgressIndicatorHelperTextAlignment.center =>
         MainAxisAlignment.center,
       CarbonProgressIndicatorHelperTextAlignment.end => MainAxisAlignment.end,
@@ -727,16 +734,15 @@ class _CarbonLinearProgressIndicatorState
   /// If the indicator is determinate and animated, it uses a
   /// [TweenAnimationBuilder] to animate progress changes.
   Widget _buildLinearProgressIndicator() {
-    final progressIndicatorTokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).progressIndicator;
+    final progressIndicatorTokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .progressIndicator;
     // Retrieve style and status modifiers
     final progressIndicatorStyleModifier = CarbonProgressIndicatorStyleModifier(
       context,
     );
-    final progressIndicatorStatusModifier = CarbonProgressIndicatorStatusModifier(
-      context,
-    );
+    final progressIndicatorStatusModifier =
+        CarbonProgressIndicatorStatusModifier(context);
     final textScaler = MediaQuery.textScalerOf(context);
     final minHeight = textScaler.scale(
       progressIndicatorTokens.sizeLinearIndicatorHeight,
@@ -787,7 +793,10 @@ class _CarbonLinearProgressIndicatorState
       return TweenAnimationBuilder<double>(
         tween: Tween<double>(begin: 0, end: progressValue ?? 0.0),
         duration: _animationDuration,
-        curve: motion.motion(motion.EasingName.exit, motion.EasingMode.productive),
+        curve: motion.motion(
+          motion.EasingName.exit,
+          motion.EasingMode.productive,
+        ),
         builder: (context, animatedValue, child) {
           return _buildIndicator(
             semanticsLabel: semanticsLabel,

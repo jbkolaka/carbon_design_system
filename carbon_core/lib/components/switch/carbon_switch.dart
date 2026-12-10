@@ -134,9 +134,9 @@ class _CarbonSwitchState extends State<CarbonSwitch> {
     );
     final switchState = switchStateDeterminer.determineControlState();
     final switchTickModifier = CarbonControlTickModifier(context);
-    final switchButton = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).switchButton;
+    final switchButton = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .switchButton;
 
     return MergeSemantics(
       child: Semantics(
@@ -232,9 +232,9 @@ class _CarbonSwitchState extends State<CarbonSwitch> {
     bool isHovered,
     bool isHighContrast,
   ) {
-    final switchButton = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).switchButton;
+    final switchButton = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .switchButton;
     final animationDuration = motion.durationModerate01;
     const customCurve = Cubic(0.2, 0.0, 0.0, 1.0);
     final switchTickModifier = CarbonControlTickModifier(context);
@@ -267,7 +267,10 @@ class _CarbonSwitchState extends State<CarbonSwitch> {
                     .colorScheme(context)
                     .alwaysBlack
                     .withAlpha((OpacityRawTokens.opacity300 * 255).round()),
-                offset: Offset(DimensionRawTokens.dimension0, DimensionRawTokens.dimensionOutOfSystem25),
+                offset: Offset(
+                  DimensionRawTokens.dimension0,
+                  DimensionRawTokens.dimensionOutOfSystem25,
+                ),
                 blurRadius: DimensionRawTokens.dimensionOutOfSystem50,
                 spreadRadius: 0,
               ),

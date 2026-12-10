@@ -363,8 +363,8 @@ class _CarbonMenuItemWidgetState extends State<_CarbonMenuItemWidget> {
         : (isDanger ? tokens.colorTextDanger : tokens.colorText);
     final bgColor = (!isDisabled && _isHovered)
         ? (isDanger
-            ? tokens.colorTextDanger.withValues(alpha: 0.12)
-            : tokens.colorItemHoverBg)
+              ? tokens.colorTextDanger.withValues(alpha: 0.12)
+              : tokens.colorItemHoverBg)
         : ColorRawTokens.transparent;
 
     final height = CarbonMenuStyleModifier.getItemHeight(context, widget.size);
@@ -377,8 +377,9 @@ class _CarbonMenuItemWidgetState extends State<_CarbonMenuItemWidget> {
       onExit: (_) {
         if (!isDisabled) setState(() => _isHovered = false);
       },
-      cursor:
-          isDisabled ? SystemMouseCursors.forbidden : SystemMouseCursors.click,
+      cursor: isDisabled
+          ? SystemMouseCursors.forbidden
+          : SystemMouseCursors.click,
       child: GestureDetector(
         onTap: isDisabled
             ? null
@@ -422,7 +423,11 @@ class _CarbonMenuItemWidgetState extends State<_CarbonMenuItemWidget> {
               ],
               if (widget.item.hasExternalIcon) ...[
                 const SizedBox(width: 12),
-                Icon(Icons.open_in_new, size: tokens.sizeIcon, color: textColor),
+                Icon(
+                  Icons.open_in_new,
+                  size: tokens.sizeIcon,
+                  color: textColor,
+                ),
               ],
             ],
           ),
@@ -457,8 +462,7 @@ class _CarbonMenuSelectableItemWidgetState
     final tokens = CarbonTheme.of(context).componentsTokens(context).menu;
     final isDisabled = widget.item.disabled;
     final isSelected = widget.item.selected;
-    final textColor =
-        isDisabled ? tokens.colorTextDisabled : tokens.colorText;
+    final textColor = isDisabled ? tokens.colorTextDisabled : tokens.colorText;
 
     var bgColor = ColorRawTokens.transparent;
     if (!isDisabled) {
@@ -479,8 +483,9 @@ class _CarbonMenuSelectableItemWidgetState
       onExit: (_) {
         if (!isDisabled) setState(() => _isHovered = false);
       },
-      cursor:
-          isDisabled ? SystemMouseCursors.forbidden : SystemMouseCursors.click,
+      cursor: isDisabled
+          ? SystemMouseCursors.forbidden
+          : SystemMouseCursors.click,
       child: GestureDetector(
         onTap: isDisabled
             ? null
@@ -609,8 +614,7 @@ class _CarbonSubmenuWidgetState extends State<_CarbonSubmenuWidget> {
                       _transitionVersion++;
                       _setHovered(true);
                     },
-                    onExit: (_) =>
-                        _scheduleHide(motion.durationFast02),
+                    onExit: (_) => _scheduleHide(motion.durationFast02),
                     child: CarbonMenu(
                       items: widget.submenu.items,
                       size: widget.size,
@@ -669,8 +673,7 @@ class _CarbonSubmenuWidgetState extends State<_CarbonSubmenuWidget> {
   Widget build(BuildContext context) {
     final tokens = CarbonTheme.of(context).componentsTokens(context).menu;
     final isDisabled = widget.submenu.disabled;
-    final textColor =
-        isDisabled ? tokens.colorTextDisabled : tokens.colorText;
+    final textColor = isDisabled ? tokens.colorTextDisabled : tokens.colorText;
     final bgColor = (!isDisabled && _isHovered)
         ? tokens.colorItemHoverBg
         : ColorRawTokens.transparent;
@@ -701,12 +704,17 @@ class _CarbonSubmenuWidgetState extends State<_CarbonSubmenuWidget> {
           child: Container(
             height: height,
             color: bgColor,
-            padding: EdgeInsets.symmetric(horizontal: tokens.spacePaddingInline),
+            padding: EdgeInsets.symmetric(
+              horizontal: tokens.spacePaddingInline,
+            ),
             child: Row(
               children: [
                 if (widget.submenu.icon != null) ...[
                   IconTheme(
-                    data: IconThemeData(size: tokens.sizeIcon, color: textColor),
+                    data: IconThemeData(
+                      size: tokens.sizeIcon,
+                      color: textColor,
+                    ),
                     child: widget.submenu.icon!,
                   ),
                   const SizedBox(width: 8),
@@ -722,7 +730,11 @@ class _CarbonSubmenuWidgetState extends State<_CarbonSubmenuWidget> {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                Icon(Icons.chevron_right, size: tokens.sizeIcon, color: textColor),
+                Icon(
+                  Icons.chevron_right,
+                  size: tokens.sizeIcon,
+                  color: textColor,
+                ),
               ],
             ),
           ),

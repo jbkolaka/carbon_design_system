@@ -30,15 +30,30 @@ class CarbonInputTagControlBorderModifier {
 
     switch (state) {
       case CarbonTagControlState.enabled:
-        return CarbonBorder().borderAll(color: tagToken.colorBorderEnabled, width: tagToken.borderWidthDefault);
+        return CarbonBorder().borderAll(
+          color: tagToken.colorBorderEnabled,
+          width: tagToken.borderWidthDefault,
+        );
       case CarbonTagControlState.disabled:
-        return CarbonBorder().borderAll(color: CarbonTheme.of(context).colorScheme(context).actionDisabled, width: tagToken.borderWidthDefault);
+        return CarbonBorder().borderAll(
+          color: CarbonTheme.of(context).colorScheme(context).actionDisabled,
+          width: tagToken.borderWidthDefault,
+        );
       case CarbonTagControlState.hovered:
-        return CarbonBorder().borderAll(color: tagToken.colorBorderHover, width: tagToken.borderWidthDefaultInteraction);
+        return CarbonBorder().borderAll(
+          color: tagToken.colorBorderHover,
+          width: tagToken.borderWidthDefaultInteraction,
+        );
       case CarbonTagControlState.pressed:
-        return CarbonBorder().borderAll(color: tagToken.colorBorderPressed, width: tagToken.borderWidthDefaultInteraction);
+        return CarbonBorder().borderAll(
+          color: tagToken.colorBorderPressed,
+          width: tagToken.borderWidthDefaultInteraction,
+        );
       case CarbonTagControlState.focused:
-        return CarbonBorder().borderAll(color: tagToken.colorBorderFocus, width: CarbonTheme.of(context).borderTokens.widthFocusInset);
+        return CarbonBorder().borderAll(
+          color: tagToken.colorBorderFocus,
+          width: CarbonTheme.of(context).borderTokens.widthFocusInset,
+        );
     }
   }
 }

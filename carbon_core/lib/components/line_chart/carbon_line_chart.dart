@@ -34,11 +34,7 @@ enum CarbonLineChartVariant {
 
 /// Single `(x, y)` data point in a [CarbonLineChartSeries].
 class CarbonLineChartPoint {
-  const CarbonLineChartPoint({
-    required this.x,
-    required this.y,
-    this.label,
-  });
+  const CarbonLineChartPoint({required this.x, required this.y, this.label});
 
   final double x;
   final double y;
@@ -96,10 +92,8 @@ class CarbonLineChart extends StatefulWidget {
   final bool showDataPoints;
   final bool curveSmooth;
   final double height;
-  final void Function(
-    CarbonLineChartSeries series,
-    CarbonLineChartPoint point,
-  )? onPointTap;
+  final void Function(CarbonLineChartSeries series, CarbonLineChartPoint point)?
+  onPointTap;
 
   @override
   State<CarbonLineChart> createState() => _CarbonLineChartState();
@@ -146,8 +140,12 @@ class _CarbonLineChartState extends State<CarbonLineChart> {
       final color = s.originalSeries.color ?? palette[sIdx % palette.length];
       for (int pIdx = 0; pIdx < s.renderPoints.length; pIdx++) {
         final rp = s.renderPoints[pIdx];
-        final canvasPos =
-            linePointToCanvas(rp.x, rp.renderY, bounds, chartRect);
+        final canvasPos = linePointToCanvas(
+          rp.x,
+          rp.renderY,
+          bounds,
+          chartRect,
+        );
         final distance = (canvasPos - localPosition).distance;
         if (distance < minDistance && distance <= 32.0) {
           minDistance = distance;
@@ -191,8 +189,9 @@ class _CarbonLineChartState extends State<CarbonLineChart> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final chartWidth =
-            constraints.maxWidth.isFinite ? constraints.maxWidth : 400.0;
+        final chartWidth = constraints.maxWidth.isFinite
+            ? constraints.maxWidth
+            : 400.0;
         final chartSize = Size(chartWidth, widget.height);
 
         return SizedBox(
@@ -208,9 +207,9 @@ class _CarbonLineChartState extends State<CarbonLineChart> {
                     padding: EdgeInsets.only(bottom: space.fixedExtraSmall),
                     child: Text(
                       widget.title!,
-                      style: typography.typeHeadingSmall(context).copyWith(
-                        color: chartTokens.colorTitle,
-                      ),
+                      style: typography
+                          .typeHeadingSmall(context)
+                          .copyWith(color: chartTokens.colorTitle),
                     ),
                   ),
                 ],
@@ -224,11 +223,13 @@ class _CarbonLineChartState extends State<CarbonLineChart> {
                         for (int i = 0; i < widget.series.length; i++)
                           CarbonChartLegendItem(
                             name: widget.series[i].name,
-                            color: widget.series[i].color ??
+                            color:
+                                widget.series[i].color ??
                                 palette[i % palette.length],
                             textColor: chartTokens.colorLabel,
-                            isDisabled:
-                                _hiddenSeries.contains(widget.series[i].name),
+                            isDisabled: _hiddenSeries.contains(
+                              widget.series[i].name,
+                            ),
                             onTap: () => _toggleSeries(widget.series[i].name),
                           ),
                       ],
@@ -303,12 +304,15 @@ class _CarbonLineChartState extends State<CarbonLineChart> {
     }
     if (top < 0) top = pos.dy + 14;
 
-    final xLabel = hp.point.label ??
+    final xLabel =
+        hp.point.label ??
         (widget.xAxisLabels.length > hp.pointIndex
             ? widget.xAxisLabels[hp.pointIndex]
             : CarbonChartUtils.formatValue(hp.point.x));
     final tooltipStyle = TextStyle(
-      fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
+      fontSize:
+          DimensionRawTokens.dimension150 -
+          DimensionRawTokens.dimensionOutOfSystem25,
       color: chartTokens.colorTooltipText,
     );
 

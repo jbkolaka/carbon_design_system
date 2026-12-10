@@ -15,7 +15,15 @@
 library;
 
 /// Enum representing the state of the control.
-enum CarbonFormFieldsControlState { enabled, hovered, pressed, disabled, focused, readOnly, loading }
+enum CarbonFormFieldsControlState {
+  enabled,
+  hovered,
+  pressed,
+  disabled,
+  focused,
+  readOnly,
+  loading,
+}
 
 /// A class that determines the state of the CarbonTextInput.
 class CarbonFormFieldsControlStateDeterminer {

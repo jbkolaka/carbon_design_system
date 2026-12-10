@@ -158,10 +158,7 @@ class CarbonSankeyChart extends StatefulWidget {
 class _CarbonSankeyChartState extends State<CarbonSankeyChart> {
   CarbonSankeyHoveredElement? _hovered;
 
-  void _onHover(
-    Offset localPosition,
-    CarbonSankeyComputedLayout layout,
-  ) {
+  void _onHover(Offset localPosition, CarbonSankeyComputedLayout layout) {
     if (!widget.showTooltips) return;
 
     for (final node in layout.nodes) {
@@ -182,8 +179,10 @@ class _CarbonSankeyChartState extends State<CarbonSankeyChart> {
     for (final link in layout.links) {
       if (link.path.contains(localPosition)) {
         if (_hovered is! CarbonSankeyHoveredLink ||
-            (_hovered as CarbonSankeyHoveredLink).link.sourceId != link.sourceId ||
-            (_hovered as CarbonSankeyHoveredLink).link.targetId != link.targetId) {
+            (_hovered as CarbonSankeyHoveredLink).link.sourceId !=
+                link.sourceId ||
+            (_hovered as CarbonSankeyHoveredLink).link.targetId !=
+                link.targetId) {
           setState(() {
             _hovered = CarbonSankeyHoveredLink(
               link: link,
@@ -217,8 +216,9 @@ class _CarbonSankeyChartState extends State<CarbonSankeyChart> {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final chartWidth =
-            constraints.maxWidth.isFinite ? constraints.maxWidth : 600.0;
+        final chartWidth = constraints.maxWidth.isFinite
+            ? constraints.maxWidth
+            : 600.0;
         final canvasSize = Size(chartWidth, widget.height);
 
         final layout = computeSankeyLayout(
@@ -243,9 +243,9 @@ class _CarbonSankeyChartState extends State<CarbonSankeyChart> {
                     padding: EdgeInsets.only(bottom: space.fixedExtraSmall),
                     child: Text(
                       widget.title!,
-                      style: typography.typeHeadingSmall(context).copyWith(
-                        color: chartTokens.colorTitle,
-                      ),
+                      style: typography
+                          .typeHeadingSmall(context)
+                          .copyWith(color: chartTokens.colorTitle),
                     ),
                   ),
                 ],
@@ -322,7 +322,9 @@ class _CarbonSankeyChartState extends State<CarbonSankeyChart> {
     if (top < 0) top = h.position.dy + 14;
 
     final tooltipStyle = TextStyle(
-      fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
+      fontSize:
+          DimensionRawTokens.dimension150 -
+          DimensionRawTokens.dimensionOutOfSystem25,
       color: chartTokens.colorTooltipText,
     );
 

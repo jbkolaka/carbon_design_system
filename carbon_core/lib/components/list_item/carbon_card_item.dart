@@ -29,7 +29,8 @@ class CarbonCardItemDefaults {
   static const contentAlignment = CarbonListItemDefaults.contentAlignment;
 
   /// Default navigation indicator.
-  static const CarbonListItemIndicator indicator = CarbonListItemIndicatorNext();
+  static const CarbonListItemIndicator indicator =
+      CarbonListItemIndicatorNext();
 
   /// Default decoration — a persistent background with a bottom divider.
   static const CarbonListItemDecoration decoration =
