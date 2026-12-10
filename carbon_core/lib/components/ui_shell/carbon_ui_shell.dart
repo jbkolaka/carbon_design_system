@@ -14,6 +14,7 @@
 library;
 
 import 'package:carbon_core/components/resize_handle/carbon_resize_handle.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -263,7 +264,7 @@ class CarbonUiShellLeftPanel extends StatelessWidget {
           return Padding(
             padding: const EdgeInsets.only(bottom: 2),
             child: Material(
-              color: isSelected ? tokens.colorNavSelectedBg : Colors.transparent,
+              color: isSelected ? tokens.colorNavSelectedBg : ColorRawTokens.transparent,
               child: InkWell(
                 onTap: () => onSelect?.call(index),
                 child: Padding(
