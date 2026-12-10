@@ -14,6 +14,7 @@
 library;
 
 import 'package:carbon_core/components/treeview/internal/carbon_treeview_style_modifier.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -290,7 +291,7 @@ class _CarbonTreeViewState extends State<CarbonTreeView> {
             decoration: BoxDecoration(
               color: active || selected
                   ? tokens.colorRowSelectedBg
-                  : (hovered ? tokens.colorRowHoverBg : Colors.transparent),
+                  : (hovered ? tokens.colorRowHoverBg : ColorRawTokens.transparent),
             ),
             child: Row(children: rowChildren),
           ),
@@ -361,7 +362,7 @@ class _CarbonTreeViewState extends State<CarbonTreeView> {
               width: 16,
               height: 16,
               decoration: BoxDecoration(
-                color: checked ? colors.actionEnabled : Colors.transparent,
+                color: checked ? colors.actionEnabled : ColorRawTokens.transparent,
                 border: Border.all(
                   color: node.disabled
                       ? colors.borderMuted
