@@ -15,6 +15,7 @@
 library;
 
 import 'package:flutter/foundation.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -196,7 +197,7 @@ class CarbonRadioButtonState<T> extends State<CarbonRadioButton<T>> {
                     });
                   }
                 : null,
-            splashColor: Colors.transparent,
+            splashColor: ColorRawTokens.transparent,
             onHover: (hovering) {
               setState(() {
                 _isHovered = hovering;
@@ -218,7 +219,7 @@ class CarbonRadioButtonState<T> extends State<CarbonRadioButton<T>> {
                     ? radioButtonBackgroundModifier.getBackgroundColor(
                         radioButtonState,
                       )
-                    : Colors.transparent,
+                    : ColorRawTokens.transparent,
                 borderRadius: BorderRadius.circular(
                   radioButtonBorderModifier.getBorderRadius(
                     controlListItem.borderRadiusItemOnly,
