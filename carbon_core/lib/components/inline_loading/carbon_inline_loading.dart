@@ -123,11 +123,9 @@ class _StatusIcon extends StatelessWidget {
         alignment: Alignment.center,
         child: Text(
           glyph,
-          style: TextStyle(
-            fontSize: 10,
-            color: foregroundColor,
-            fontWeight: FontWeight.w700,
-          ),
+          style: CarbonTheme.of(context).typographyTokens
+              .typeLabelStrongSmall(context)
+              .copyWith(color: foregroundColor),
         ),
       ),
     );
