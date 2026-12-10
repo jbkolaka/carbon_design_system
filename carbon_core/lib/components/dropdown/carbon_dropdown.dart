@@ -14,6 +14,7 @@
 library;
 
 import 'package:carbon_core/components/dropdown/internal/carbon_dropdown_style_modifier.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -165,7 +166,7 @@ class _CarbonDropdownState<T> extends State<CarbonDropdown<T>> {
               child: GestureDetector(
                 onTap: _closeDropdown,
                 behavior: HitTestBehavior.opaque,
-                child: const ColoredBox(color: Colors.transparent),
+                child: ColoredBox(color: ColorRawTokens.transparent),
               ),
             ),
             Positioned(
@@ -503,7 +504,7 @@ class _CarbonDropdownState<T> extends State<CarbonDropdown<T>> {
     );
 
     return Material(
-      color: Colors.transparent,
+      color: ColorRawTokens.transparent,
       child: Container(
         constraints: const BoxConstraints(maxHeight: 240),
         decoration: BoxDecoration(
@@ -584,7 +585,7 @@ class _CarbonDropdownOptionWidgetState<T>
     );
     final fontSize = CarbonDropdownStyleModifier.getFontSize(widget.size);
 
-    var bgColor = Colors.transparent;
+    var bgColor = ColorRawTokens.transparent;
     if (!widget.item.disabled) {
       if (_isHovered) {
         bgColor = tokens.colorBgHover;
