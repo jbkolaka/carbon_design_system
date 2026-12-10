@@ -14,11 +14,13 @@
 library;
 
 import 'package:carbon_theme_contract/carbon_theme.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:material_ui/material_ui.dart';
 
 /// Style modifier for [CarbonLoading].
 class CarbonLoadingStyleModifier {
-  static const Duration animationDuration = Duration(milliseconds: 690);
+  static final Duration animationDuration = motion.durationSlow02;
 
   static double getSize(BuildContext context, {required bool small}) {
     final tokens = CarbonTheme.of(context).componentsTokens(context).loading;
@@ -39,7 +41,9 @@ class CarbonLoadingStyleModifier {
 
   static Color getTrackColor(BuildContext context, {required bool small}) {
     final tokens = CarbonTheme.of(context).componentsTokens(context).loading;
-    return small ? tokens.colorTrack : const Color(0x00000000);
+    return small
+        ? tokens.colorTrack
+        : ColorRawTokens.transparent;
   }
 
   static Color getOverlayColor(BuildContext context) {
