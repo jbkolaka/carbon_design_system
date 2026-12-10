@@ -14,6 +14,7 @@
 library;
 
 import 'package:carbon_core/components/pagination/internal/carbon_pagination_style_modifier.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -280,7 +281,7 @@ class _CarbonPaginationState extends State<CarbonPagination> {
       child: Tooltip(
         message: label,
         child: Material(
-          color: Colors.transparent,
+          color: ColorRawTokens.transparent,
           child: InkWell(
             onTap: enabled ? onPressed : null,
             focusColor: colors.focus,
