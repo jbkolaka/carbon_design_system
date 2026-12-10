@@ -31,7 +31,7 @@ jobs:
       workflow: ${{ steps.filter.outputs.workflow }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -81,7 +81,7 @@ jobs:
     if: needs.changes.outputs.dart == 'true' || needs.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch'
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -129,7 +129,7 @@ jobs:
           - carbon_accessibility_plugin
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -161,7 +161,7 @@ jobs:
     if: needs.changes.outputs.dart == 'true' || needs.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch'
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -185,7 +185,7 @@ jobs:
     if: needs.format.result == 'success' && needs.quality.result == 'success' && (needs.changes.outputs.android == 'true' || needs.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch')
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
@@ -216,7 +216,7 @@ jobs:
     if: needs.format.result == 'success' && needs.quality.result == 'success' && (needs.changes.outputs.ios == 'true' || needs.changes.outputs.workflow == 'true' || github.event_name == 'workflow_dispatch')
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
