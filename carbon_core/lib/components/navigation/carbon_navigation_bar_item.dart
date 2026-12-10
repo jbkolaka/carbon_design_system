@@ -23,6 +23,7 @@ import 'package:carbon_core/components/navigation/internal/carbon_navigation_bar
 import 'package:carbon_core/components/navigation/internal/carbon_navigation_bar_status_modifier.dart';
 import 'package:carbon_core/components/utilities/badge_border_utils.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/theme/tokens/components/carbon_bar_tokens.dart';
 
 /// A single destination in an Carbon bottom navigation component.
@@ -131,7 +132,7 @@ class CarbonNavigationBarItem {
       thickness: bar.sizeHeightCurrentIndicatorCustom,
       tabWidth: bar.sizeWidthCurrentIndicatorCustomTop,
       borderRadius: bar.borderRadiusCurrentIndicatorCustomTop,
-      animationDuration: const Duration(milliseconds: 300),
+      animationDuration: motion.durationModerate02,
       externalController: externalController, // Pass external controller
     );
   }
