@@ -15,6 +15,7 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/theme/tokens/components/carbon_bar_tokens.dart';
 
 /// A custom painter for drawing an animated navigation bar indicator.
@@ -121,7 +122,7 @@ class CarbonAnimatedIndicator extends StatefulWidget {
     required this.thickness,
     required this.tabWidth,
     required this.borderRadius,
-    this.animationDuration = const Duration(milliseconds: 240),
+    this.animationDuration = motion.durationModerate02,
     this.externalController, //240 Optional external controller for iOS
   });
 
@@ -155,7 +156,7 @@ class _CarbonAnimatedIndicatorState extends State<CarbonAnimatedIndicator>
             _internalController?.animateTo(
               1.0,
               duration: widget.animationDuration,
-              curve: Curves.easeInOut,
+              curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
             );
           }
         });
@@ -176,7 +177,7 @@ class _CarbonAnimatedIndicatorState extends State<CarbonAnimatedIndicator>
       _controller.animateTo(
         widget.isSelected ? 1.0 : 0.0,
         duration: widget.animationDuration,
-        curve: Curves.easeInOut,
+        curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
       );
     }
   }
@@ -215,6 +216,6 @@ class _CarbonAnimatedIndicatorState extends State<CarbonAnimatedIndicator>
 extension CarbonBarTokensIndicatorExtension on CarbonBarTokens {
   /// Gets the animation duration for the indicator.
   Duration getIndicatorAnimationDuration() {
-    return const Duration(milliseconds: 240);
+    return motion.durationModerate02;
   }
 }
