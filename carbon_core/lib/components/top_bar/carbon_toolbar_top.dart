@@ -20,6 +20,7 @@ import 'package:carbon_core/components/top_bar/internal/carbon_toolbar_top_actio
 import 'package:carbon_core/components/top_bar/internal/carbon_top_bar_style_modifier.dart';
 import 'package:carbon_core/components/top_bar/carbon_top_bar.dart';
 import 'package:carbon_core/components/top_bar/carbon_top_bar_action_config.dart';
+import 'package:carbon_global_raw_tokens/dimension_raw_tokens.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
 
 /// [Carbon iOS tool bar top design guidelines](https://r.orange.fr/r/S-carbon-doc-ios-tool-bar-top)
@@ -170,7 +171,7 @@ class _CarbonToolbarTopState extends State<CarbonToolbarTop> {
                 ).colorScheme(context).contentDefault,
                 overflow: TextOverflow.ellipsis,
                 fontFamily: CarbonTheme.of(context).fontFamily,
-              ).copyWith(letterSpacing: -0.43, fontSize: 17),
+              ).copyWith(letterSpacing: -0.43, fontSize: DimensionRawTokens.dimension200 + DimensionRawTokens.dimensionOutOfSystem25),
             ),
             automaticBackgroundVisibility: false,
             automaticallyImplyLeading: false,
@@ -236,7 +237,7 @@ class _CarbonToolbarTopState extends State<CarbonToolbarTop> {
                 .typeDisplayMedium(context)
                 .copyWith(
                   color: colorToken.contentDefault,
-                  fontSize: 34,
+                  fontSize: DimensionRawTokens.dimension400 + DimensionRawTokens.dimensionOutOfSystem50,
                   letterSpacing: 0.4,
                 ),
           ),
