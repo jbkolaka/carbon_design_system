@@ -14,6 +14,7 @@
 library;
 
 import 'package:carbon_core/components/accordion/internal/carbon_accordion_style_modifier.dart';
+import 'package:carbon_global_raw_tokens/motion_raw_tokens.dart' as motion;
 import 'package:carbon_theme_contract/carbon_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -136,7 +137,7 @@ class _CarbonAccordionState extends State<CarbonAccordion> {
 
     final chevron = AnimatedRotation(
       turns: expanded ? 0.5 : 0,
-      duration: const Duration(milliseconds: 180),
+      duration: motion.durationModerate01,
       child: Icon(
         Icons.keyboard_arrow_down,
         size: tokens.sizeIcon,
@@ -195,8 +196,8 @@ class _CarbonAccordionState extends State<CarbonAccordion> {
           ),
           ClipRect(
             child: AnimatedSize(
-              duration: const Duration(milliseconds: 180),
-              curve: Curves.easeInOut,
+              duration: motion.durationModerate01,
+              curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
               alignment: Alignment.topCenter,
               child: expanded
                   ? Padding(
