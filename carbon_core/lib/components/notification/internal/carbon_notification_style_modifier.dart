@@ -23,7 +23,9 @@ class CarbonNotificationStyleModifier {
     BuildContext context,
     CarbonNotificationContrast contrast,
   ) {
-    final tokens = CarbonTheme.of(context).componentsTokens(context).notification;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .notification;
     return contrast == CarbonNotificationContrast.high
         ? tokens.colorBgHighContrast
         : tokens.colorBgLowContrast;
@@ -33,17 +35,18 @@ class CarbonNotificationStyleModifier {
     BuildContext context,
     CarbonNotificationContrast contrast,
   ) {
-    final tokens = CarbonTheme.of(context).componentsTokens(context).notification;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .notification;
     return contrast == CarbonNotificationContrast.high
         ? tokens.colorTextHighContrast
         : tokens.colorTextLowContrast;
   }
 
-  static Color getKindColor(
-    BuildContext context,
-    CarbonNotificationKind kind,
-  ) {
-    final tokens = CarbonTheme.of(context).componentsTokens(context).notification;
+  static Color getKindColor(BuildContext context, CarbonNotificationKind kind) {
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .notification;
     return switch (kind) {
       CarbonNotificationKind.error => tokens.colorErrorBorder,
       CarbonNotificationKind.info => tokens.colorInfoBorder,
@@ -56,7 +59,9 @@ class CarbonNotificationStyleModifier {
     BuildContext context,
     CarbonNotificationKind kind,
   ) {
-    final tokens = CarbonTheme.of(context).componentsTokens(context).notification;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .notification;
     return Border(
       left: BorderSide(
         width: tokens.borderWidth,
@@ -70,7 +75,9 @@ class CarbonNotificationStyleModifier {
     CarbonNotificationContrast contrast,
     CarbonNotificationKind kind,
   ) {
-    final tokens = CarbonTheme.of(context).componentsTokens(context).notification;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .notification;
     final accent = getKindColor(context, kind);
     if (contrast == CarbonNotificationContrast.high) {
       return Border(
@@ -79,9 +86,9 @@ class CarbonNotificationStyleModifier {
     }
     return Border(
       left: BorderSide(width: tokens.borderWidth, color: accent),
-      right: BorderSide(width: 1, color: accent),
-      top: BorderSide(width: 1, color: accent),
-      bottom: BorderSide(width: 1, color: accent),
+      right: BorderSide(width: tokens.borderWidth, color: accent),
+      top: BorderSide(width: tokens.borderWidth, color: accent),
+      bottom: BorderSide(width: tokens.borderWidth, color: accent),
     );
   }
 
