@@ -15,6 +15,7 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:carbon_global_raw_tokens/color_raw_tokens.dart';
 import 'package:carbon_core/components/list_item/internal/carbon_list_item_state.dart';
 import 'package:carbon_core/components/list_item/internal/carbon_list_item_types.dart';
 import 'package:carbon_theme_contract/carbon_theme.dart';
@@ -40,12 +41,16 @@ class CarbonListItemBackgroundModifier {
         decoration is CarbonListItemDecorationOutlinedOnInteraction;
     final hasBackground = isBackground || showsInteractionBackground;
 
-    if (!hasBackground) return Colors.transparent;
+    if (!hasBackground) {
+      return ColorRawTokens.transparent;
+    }
 
     return switch (state) {
       // Persistent background uses the same base fill for enabled and disabled.
       CarbonListItemControlState.enabled || CarbonListItemControlState.disabled =>
-        isBackground ? colorScheme.actionSupportEnabled : Colors.transparent,
+        isBackground
+            ? colorScheme.actionSupportEnabled
+            : ColorRawTokens.transparent,
       CarbonListItemControlState.hovered => colorScheme.actionSupportHover,
       CarbonListItemControlState.pressed => colorScheme.actionSupportPressed,
       CarbonListItemControlState.focused => colorScheme.actionSupportFocus,
