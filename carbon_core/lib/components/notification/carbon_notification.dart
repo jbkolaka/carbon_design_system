@@ -126,6 +126,7 @@ class _CarbonNotificationState extends State<CarbonNotification> {
   Widget build(BuildContext context) {
     final theme = CarbonTheme.of(context);
     final tokens = theme.componentsTokens(context).notification;
+    final size = theme.sizeScheme(context);
     final bgColor = CarbonNotificationStyleModifier.getBackgroundColor(
       context,
       widget.contrast,
@@ -139,10 +140,12 @@ class _CarbonNotificationState extends State<CarbonNotification> {
     );
 
     final leadingIcon = Padding(
-      padding: const EdgeInsets.all(14),
+      padding: EdgeInsets.all(tokens.spacePadding),
       child: SvgPicture.asset(
         kindAsset,
         package: 'carbon_core',
+        height: tokens.sizeIcon,
+        width: tokens.sizeIcon,
         colorFilter: ColorFilter.mode(textColor, BlendMode.srcIn),
       ),
     );
@@ -150,12 +153,12 @@ class _CarbonNotificationState extends State<CarbonNotification> {
     final closeButton = !widget.hideCloseButton
         ? CarbonNotificationActionButton(
             onTap: widget.onCloseButtonTap!,
-            width: 48,
-            height: 48,
+            width: size.sizeTokens.minInteractiveAreaDefault,
+            height: size.sizeTokens.minInteractiveAreaDefault,
             child: SvgPicture.asset(
               'assets/icons/16/close--filled.svg',
               package: 'carbon_core',
-              height: 20,
+              height: tokens.sizeIcon,
               colorFilter: ColorFilter.mode(textColor, BlendMode.srcIn),
             ),
           )
@@ -180,7 +183,7 @@ class _CarbonNotificationState extends State<CarbonNotification> {
               leadingIcon,
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.only(top: 14.5, bottom: 14),
+                  padding: EdgeInsets.symmetric(vertical: tokens.spacePadding),
                   child: Wrap(
                     children: [
                       DefaultTextStyle(
@@ -189,7 +192,7 @@ class _CarbonNotificationState extends State<CarbonNotification> {
                             .copyWith(color: textColor),
                         child: widget.title,
                       ),
-                      const SizedBox(width: 4),
+                      SizedBox(width: tokens.spaceGap),
                       DefaultTextStyle(
                         style: theme.typographyTokens
                             .typeBodyDefaultMedium(context)
@@ -201,18 +204,20 @@ class _CarbonNotificationState extends State<CarbonNotification> {
                 ),
               ),
               if (widget.actions != null && widget.actions!.isNotEmpty) ...[
-                const SizedBox(width: 14),
+                SizedBox(width: tokens.spaceGap),
                 SizedBox(
-                  height: 48,
+                  height: size.sizeTokens.minInteractiveAreaDefault,
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    padding: EdgeInsets.symmetric(
+                      vertical: theme.spaceScheme(context).fixedExtraSmall,
+                    ),
                     child: IntrinsicHeight(
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           for (var i = 0; i < widget.actions!.length; i++) ...[
-                            if (i > 0) const SizedBox(width: 8),
+                            if (i > 0) SizedBox(width: tokens.spaceGap),
                             widget.actions![i],
                           ],
                         ],
@@ -220,7 +225,7 @@ class _CarbonNotificationState extends State<CarbonNotification> {
                     ),
                   ),
                 ),
-                const SizedBox(width: 14),
+                SizedBox(width: tokens.spaceGap),
               ],
               ?closeButton,
             ],
@@ -269,7 +274,7 @@ class _CarbonNotificationState extends State<CarbonNotification> {
                       ),
                     ),
                     if (widget.caption != null) ...[
-                      SizedBox(height: tokens.spacePadding + 8),
+                      SizedBox(height: tokens.spaceGap),
                       DefaultTextStyle(
                         style: theme.typographyTokens
                             .typeBodyDefaultMedium(context)
@@ -281,7 +286,7 @@ class _CarbonNotificationState extends State<CarbonNotification> {
                 ),
               ),
             ),
-            const SizedBox(width: 14),
+            SizedBox(width: tokens.spaceGap),
             ?closeButton,
           ],
         ),
