@@ -20,6 +20,7 @@ dependencies:
   vector_math: ^2.2.0
   web: ^1.1.0
   carbon_theme_contract: ^1.0.0
+  carbon_global_raw_tokens: ^1.0.0
   carbon_accessibility_plugin: ^0.1.0
   dlibphonenumber: ^1.1.51
 
