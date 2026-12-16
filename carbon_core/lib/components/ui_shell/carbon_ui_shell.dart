@@ -296,15 +296,13 @@ class CarbonUiShellLeftPanel extends StatelessWidget {
                           child: Text(
                             item.label,
                             overflow: TextOverflow.ellipsis,
-                            style: theme.typographyTokens
-                                .typeBodyDefaultMedium(context)
-                                .copyWith(
+                            style: (isSelected
+                                        ? theme.typographyTokens.typeLabelStrongMedium(context)
+                                        : theme.typographyTokens.typeBodyDefaultMedium(context))
+                                    .copyWith(
                                   color: isSelected
                                       ? colors.linkPrimary
                                       : tokens.colorText,
-                                  fontWeight: isSelected
-                                      ? FontWeight.w600
-                                      : FontWeight.w400,
                                 ),
                           ),
                         ),
