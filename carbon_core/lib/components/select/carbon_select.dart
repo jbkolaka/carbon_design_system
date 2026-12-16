@@ -284,7 +284,18 @@ class _CarbonSelectState<T> extends State<CarbonSelect<T>> {
             onTap: isEnabled ? _toggleMenu : null,
             behavior: HitTestBehavior.opaque,
             child: AnimatedContainer(
-              duration: motion.durationFast01,
+              duration:
+                  (MediaQuery.disableAnimationsOf(context) ||
+                      View.of(context)
+                          .platformDispatcher
+                          .accessibilityFeatures
+                          .reduceMotion)
+                  ? Duration.zero
+                  : motion.durationFast01,
+              curve: motion.motion(
+                motion.EasingName.standard,
+                motion.EasingMode.productive,
+              ),
               height: fieldH,
               decoration: BoxDecoration(
                 color: isVisualDisabled
