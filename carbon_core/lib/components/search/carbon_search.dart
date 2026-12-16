@@ -183,8 +183,11 @@ class _CarbonSearchState extends State<CarbonSearch> {
     final isExpanded = !widget.isExpandable || _isExpanded;
     final minWidth = widget.minWidth ?? height;
 
+    final reduceMotion =
+        MediaQuery.disableAnimationsOf(context) ||
+        View.of(context).platformDispatcher.accessibilityFeatures.reduceMotion;
     final searchField = AnimatedContainer(
-      duration: motion.durationModerate01,
+      duration: reduceMotion ? Duration.zero : motion.durationModerate01,
       curve: motion.motion(
         motion.EasingName.standard,
         motion.EasingMode.productive,
