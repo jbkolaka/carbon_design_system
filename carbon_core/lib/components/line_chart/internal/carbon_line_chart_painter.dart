@@ -19,7 +19,6 @@ import 'package:carbon_core/components/line_chart/carbon_line_chart.dart';
 import 'package:carbon_core/components/utilities/chart_utils.dart';
 import 'package:carbon_theme_contract/theme/scheme/color/carbon_color_scheme.dart';
 import 'package:carbon_theme_contract/theme/tokens/components/carbon_chart_tokens.dart';
-import 'package:carbon_global_raw_tokens/dimension_raw_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Layout constants for [CarbonLineChart].
@@ -347,11 +346,9 @@ class CarbonLineChartPainter extends CustomPainter {
 
     const gridCount = CarbonLineChartLayout.gridLineCount;
     final labelStyle = TextStyle(
-      color: chartTokens.colorLabel,
-      fontSize:
-          DimensionRawTokens.dimension150 -
-          DimensionRawTokens.dimensionOutOfSystem25,
-      fontWeight: FontWeight.w400,
+      fontSize: 12,
+      color: chartTokens.colorAxis,
+      fontFamily: 'IBM Plex Sans',
     );
 
     for (int i = 0; i <= gridCount; i++) {
@@ -398,11 +395,9 @@ class CarbonLineChartPainter extends CustomPainter {
     );
 
     final labelStyle = TextStyle(
-      color: chartTokens.colorLabel,
-      fontSize:
-          DimensionRawTokens.dimension150 -
-          DimensionRawTokens.dimensionOutOfSystem25,
-      fontWeight: FontWeight.w400,
+      fontSize: 12,
+      color: chartTokens.colorAxis,
+      fontFamily: 'IBM Plex Sans',
     );
 
     if (xAxisLabels.isNotEmpty) {
