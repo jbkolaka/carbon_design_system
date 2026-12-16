@@ -58,7 +58,14 @@ class _CarbonBreadcrumbItemState extends State<CarbonBreadcrumbItem> {
         ),
         margin: EdgeInsets.symmetric(horizontal: tokens.spaceItemGap),
         padding: EdgeInsets.all(tokens.spaceItemGap),
-        duration: motion.durationFast02,
+        duration:
+            (MediaQuery.disableAnimationsOf(context) ||
+                View.of(context)
+                    .platformDispatcher
+                    .accessibilityFeatures
+                    .reduceMotion)
+            ? Duration.zero
+            : motion.durationFast02,
         curve: motion.motion(
           motion.EasingName.standard,
           motion.EasingMode.productive,
