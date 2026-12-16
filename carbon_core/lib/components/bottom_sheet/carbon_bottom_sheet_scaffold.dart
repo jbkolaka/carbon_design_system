@@ -172,6 +172,14 @@ class CarbonBottomSheetScaffoldState extends State<CarbonBottomSheetScaffold>
     }
   }
 
+  bool _shouldDisableAnimations() {
+    if (MediaQuery.disableAnimationsOf(context)) return true;
+    return View.of(context)
+        .platformDispatcher
+        .accessibilityFeatures
+        .reduceMotion;
+  }
+
   @override
   void dispose() {
     _controller.dispose();
