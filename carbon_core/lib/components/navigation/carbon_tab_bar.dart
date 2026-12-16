@@ -124,9 +124,18 @@ class _CarbonTabBarState extends State<CarbonTabBar>
   // TickerProviderStateMixin for multiple controllers
 
   int _selectedIndex = 0;
+  bool _reduceMotion = false;
 
   /// One AnimationController per tab, managed by the parent to survive rebuilds.
   late List<AnimationController> _indicatorControllers;
+
+  bool _shouldDisableAnimations() {
+    if (MediaQuery.disableAnimationsOf(context)) return true;
+    return View.of(context)
+        .platformDispatcher
+        .accessibilityFeatures
+        .reduceMotion;
+  }
 
   @override
   void initState() {
@@ -144,6 +153,19 @@ class _CarbonTabBarState extends State<CarbonTabBar>
             : 0.0, // No animation on first render
       ),
     );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduceMotion = _shouldDisableAnimations();
+    if (reduceMotion == _reduceMotion) return;
+    _reduceMotion = reduceMotion;
+    if (_reduceMotion) {
+      for (var i = 0; i < _indicatorControllers.length; i++) {
+        _indicatorControllers[i].value = i == _selectedIndex ? 1.0 : 0.0;
+      }
+    }
   }
 
   /// Updates the selected index if [currentIndex] changes.
@@ -179,6 +201,15 @@ class _CarbonTabBarState extends State<CarbonTabBar>
   /// Animates the indicator from the old selected tab to the new one.
   void _animateToIndex(int newIndex) {
     if (newIndex == _selectedIndex) return;
+
+    if (_reduceMotion) {
+      _indicatorControllers[_selectedIndex].value = 0.0;
+      _indicatorControllers[newIndex].value = 1.0;
+      setState(() {
+        _selectedIndex = newIndex;
+      });
+      return;
+    }
 
     // Animate out the previously selected tab
     _indicatorControllers[_selectedIndex].animateTo(
@@ -280,7 +311,7 @@ class _CarbonTabBarState extends State<CarbonTabBar>
                   fontFamily: CarbonTheme.of(context).fontFamily,
                 ).copyWith(
                   fontSize: DimensionRawTokens.dimensionOutOfSystem250,
-                  fontWeight: FontWeight.w500,
+                  fontWeight: FontWeight.w600,
                 ),
           ),
         ),
