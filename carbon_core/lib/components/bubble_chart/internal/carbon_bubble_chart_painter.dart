@@ -359,11 +359,9 @@ class CarbonBubbleChartPainter extends CustomPainter {
     );
 
     final labelStyle = TextStyle(
-      color: chartTokens.colorLabel,
-      fontSize:
-          DimensionRawTokens.dimension150 -
-          DimensionRawTokens.dimensionOutOfSystem25,
-      fontWeight: FontWeight.w400,
+      fontSize: 12,
+      color: chartTokens.colorTextSecondary,
+      fontFamily: 'IBM Plex Sans',
     );
 
     const hCount = CarbonBubbleChartLayout.horizontalGridLineCount;
