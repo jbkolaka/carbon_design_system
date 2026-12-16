@@ -110,6 +110,12 @@ When introducing a breaking public API or deprecation:
 - Document required migration actions.
 - Preserve deprecated APIs only if the repository explicitly uses a deprecation policy.
 
+## 1.0.1 motion/token alignment (non-breaking)
+
+- Motion now follows Carbon v11 tokens and reduced-motion settings. Do not add `Duration(milliseconds: ...)` literals or `Curves.*` for Carbon component motion; use `carbon_global_raw_tokens/motion_raw_tokens.dart` (`durationFast01..slow02`, `motion(...)`).
+- Respect reduced motion: gate `AnimationController.repeat/forward/reverse` and implicit animation durations with `MediaQuery.disableAnimationsOf(context)` and `View.of(context).platformDispatcher.accessibilityFeatures.reduceMotion`.
+- Use Carbon typography/color tokens (`CarbonTheme.of(context)`) instead of hardcoded `FontWeight`/`Color(...)` literals in component code and examples.
+
 ## Verification
 
 - Analyze migrated packages.
