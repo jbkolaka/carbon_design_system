@@ -236,7 +236,6 @@ class _CarbonTreeViewState extends State<CarbonTreeView> {
                 color: node.disabled
                     ? tokens.colorTextDisabled
                     : tokens.colorText,
-                fontWeight: active ? FontWeight.w600 : FontWeight.w400,
               ),
         ),
       ),
@@ -284,9 +283,12 @@ class _CarbonTreeViewState extends State<CarbonTreeView> {
                   _activate(node);
                 },
           child: Container(
-            height: rowHeight,
-            padding: EdgeInsets.symmetric(
-              horizontal: tokens.spaceRowPaddingInline,
+            constraints: BoxConstraints(minHeight: rowHeight),
+            padding: EdgeInsets.only(
+              left: tokens.spaceRowPaddingInline,
+              right: tokens.spaceRowPaddingInline,
+              top: theme.spaceScheme(context).paddingBlockTwoExtraSmall,
+              bottom: theme.spaceScheme(context).paddingBlockTwoExtraSmall,
             ),
             decoration: BoxDecoration(
               color: active || selected
