@@ -125,6 +125,15 @@ class _CarbonDigitInputState extends State<CarbonDigitInput>
 
   /// Drives the blinking cursor animation (530 ms, repeating).
   late final AnimationController _cursorBlink;
+  bool _reduceMotion = false;
+
+  bool _shouldDisableAnimations() {
+    if (MediaQuery.disableAnimationsOf(context)) return true;
+    return View.of(context)
+        .platformDispatcher
+        .accessibilityFeatures
+        .reduceMotion;
+  }
 
   @override
   void initState() {
@@ -133,21 +142,27 @@ class _CarbonDigitInputState extends State<CarbonDigitInput>
       vsync: this,
       duration: motion.durationSlow01,
     );
-    // Start blinking immediately if the cell is already focused.
-    if (widget.isFocused) {
-      _cursorBlink.repeat(reverse: true);
-    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduceMotion = _shouldDisableAnimations();
+    _syncCursorAnimation();
   }
 
   @override
   void didUpdateWidget(CarbonDigitInput oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // Sync cursor animation with focus state.
-    if (widget.isFocused && !_cursorBlink.isAnimating) {
-      _cursorBlink.repeat(reverse: true);
-    } else if (!widget.isFocused && _cursorBlink.isAnimating) {
-      _cursorBlink.stop();
-      _cursorBlink.value = 0;
+    _syncCursorAnimation();
+  }
+
+  void _syncCursorAnimation() {
+    if (widget.isFocused && !_reduceMotion) {
+      if (!_cursorBlink.isAnimating) _cursorBlink.repeat(reverse: true);
+    } else {
+      if (_cursorBlink.isAnimating) _cursorBlink.stop();
+      _cursorBlink.value = widget.isFocused ? 1.0 : 0.0;
     }
   }
 
