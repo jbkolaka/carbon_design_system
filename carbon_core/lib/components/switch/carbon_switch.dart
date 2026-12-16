@@ -236,24 +236,31 @@ class _CarbonSwitchState extends State<CarbonSwitch> {
         .componentsTokens(context)
         .switchButton;
     final animationDuration = motion.durationModerate01;
-    const customCurve = Cubic(0.2, 0.0, 0.0, 1.0);
+    final curve = motion.motion(
+      motion.EasingName.standard,
+      motion.EasingMode.productive,
+    );
+    final reduceMotion =
+        MediaQuery.disableAnimationsOf(context) ||
+        View.of(context).platformDispatcher.accessibilityFeatures.reduceMotion;
+    final duration = reduceMotion ? Duration.zero : animationDuration;
     final switchTickModifier = CarbonControlTickModifier(context);
 
     return AnimatedContainer(
-      duration: animationDuration,
-      curve: customCurve,
+      duration: duration,
+      curve: curve,
       width: switchButton.sizeWidthTrack,
       height: switchButton.sizeHeightTrack,
       padding: widget.value
           ? EdgeInsets.all(switchButton.spacePaddingInlineSelected)
           : EdgeInsets.all(switchButton.spacePaddingInlineUnselected),
       child: AnimatedAlign(
-        duration: animationDuration,
-        curve: customCurve,
+        duration: duration,
+        curve: curve,
         alignment: widget.value ? Alignment.centerRight : Alignment.centerLeft,
         child: AnimatedContainer(
-          duration: animationDuration,
-          curve: customCurve,
+          duration: duration,
+          curve: curve,
           width: _getCursorSize(switchButton, isPressed, isHovered).width,
           height: _getCursorSize(switchButton, isPressed, isHovered).height,
           decoration: BoxDecoration(
