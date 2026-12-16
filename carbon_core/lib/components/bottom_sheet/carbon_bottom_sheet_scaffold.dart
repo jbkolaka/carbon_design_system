@@ -187,6 +187,14 @@ class CarbonBottomSheetScaffoldState extends State<CarbonBottomSheetScaffold>
   }
 
   void _animateTo(double to) {
+    if (_shouldDisableAnimations()) {
+      _controller.stop();
+      setState(() {
+        _currentHeight = to;
+        _heightAnimation = AlwaysStoppedAnimation(to);
+      });
+      return;
+    }
     _heightAnimation = Tween<double>(begin: _currentHeight, end: to).animate(
       CurvedAnimation(
         parent: _controller,
