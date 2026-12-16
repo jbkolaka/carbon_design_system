@@ -19,6 +19,7 @@ No breaking public API changes.
 
 - List item doc examples use `CarbonTheme` color tokens instead of hardcoded colors.
 - Several components (content switcher, dropdown, menu, tabs, step progress indicator, UI shell/header, tab bar, treeview, charts) now resolve text styles via Carbon typography tokens.
+- Chart tooltip builders resolve the Carbon theme correctly (bar/bubble chart); invalid chart token usage was removed in the bar/bubble chart painters.
 
 **Migration action:** none for public API; visual text metrics may align more closely with Carbon type tokens.
 
