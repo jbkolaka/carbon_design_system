@@ -273,14 +273,10 @@ class _CarbonTabsState extends State<CarbonTabs> {
                       tab.label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.typographyTokens
-                          .typeBodyDefaultMedium(context)
-                          .copyWith(
-                            color: fgColor,
-                            fontWeight: selected
-                                ? FontWeight.w600
-                                : FontWeight.w400,
-                          ),
+                      style: (selected
+                              ? theme.typographyTokens.typeLabelStrongMedium(context)
+                              : theme.typographyTokens.typeBodyDefaultMedium(context))
+                          .copyWith(color: fgColor),
                     ),
                   ),
                 ],
