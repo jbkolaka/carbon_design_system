@@ -322,6 +322,7 @@ class _CarbonBarChartState extends State<CarbonBarChart> {
   }
 
   Widget _buildTooltip(CarbonChartTokens chartTokens, Size canvasSize) {
+    final theme = CarbonTheme.of(context);
     final hb = _hoveredBar!;
     final rect = hb.barRect;
     const tooltipWidth = 150.0;
@@ -383,7 +384,9 @@ class _CarbonBarChartState extends State<CarbonBarChart> {
                   hb.series.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: theme.typographyTokens.typeLabelStrongMedium(context).copyWith(color: tooltipStyle.color)
+                  style: theme.typographyTokens
+                      .typeLabelStrongMedium(context)
+                      .copyWith(color: tooltipStyle.color),
                 ),
               ),
             ],
@@ -392,7 +395,9 @@ class _CarbonBarChartState extends State<CarbonBarChart> {
           Text('Category: ${hb.item.category}', style: tooltipStyle),
           Text(
             'Value: ${CarbonChartUtils.formatValue(hb.item.value)}',
-            style: theme.typographyTokens.typeLabelStrongMedium(context).copyWith(color: tooltipStyle.color)
+            style: theme.typographyTokens
+                .typeLabelStrongMedium(context)
+                .copyWith(color: tooltipStyle.color),
           ),
           if (hb.item.label != null && hb.item.label!.isNotEmpty)
             Text(
