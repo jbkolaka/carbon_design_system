@@ -121,7 +121,14 @@ class _CarbonOverflowMenuButtonState extends State<CarbonOverflowMenuButton> {
               height: dimensions.height,
               width: dimensions.width,
               alignment: Alignment.center,
-              duration: CarbonOverflowMenuStyleModifier.animationDuration,
+              duration:
+                  (MediaQuery.disableAnimationsOf(context) ||
+                      View.of(context)
+                          .platformDispatcher
+                          .accessibilityFeatures
+                          .reduceMotion)
+                  ? Duration.zero
+                  : CarbonOverflowMenuStyleModifier.animationDuration,
               curve: motion.motion(
                 motion.EasingName.standard,
                 motion.EasingMode.productive,
