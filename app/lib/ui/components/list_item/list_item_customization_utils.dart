@@ -27,7 +27,6 @@ import 'package:carbon_core/components/list_item/carbon_list_item.dart';
 import 'package:carbon_core/components/list_item/carbon_small_card_item.dart';
 import 'package:carbon_core/components/list_item/carbon_small_list_item.dart';
 import 'package:carbon_core/components/list_item/trailing/carbon_list_item_trailing.dart';
-import 'package:carbon_core/components/skeleton/carbon_skeleton.dart';
 import 'package:carbon_core/components/tag/carbon_tag.dart';
 import 'package:carbon_flutter_demo/l10n/app_localizations.dart';
 import 'package:carbon_flutter_demo/ui/components/badge/badge_customization_utils.dart';
