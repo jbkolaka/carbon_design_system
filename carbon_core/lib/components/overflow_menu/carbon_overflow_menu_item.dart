@@ -74,7 +74,14 @@ class _CarbonOverflowMenuItemState extends State<CarbonOverflowMenuItem> {
             motion.EasingName.standard,
             motion.EasingMode.productive,
           ),
-          duration: CarbonOverflowMenuStyleModifier.animationDuration,
+          duration:
+              (MediaQuery.disableAnimationsOf(context) ||
+                  View.of(context)
+                      .platformDispatcher
+                      .accessibilityFeatures
+                      .reduceMotion)
+              ? Duration.zero
+              : CarbonOverflowMenuStyleModifier.animationDuration,
           height: dimensions.height,
           width: dimensions.width,
           alignment: Alignment.centerLeft,
