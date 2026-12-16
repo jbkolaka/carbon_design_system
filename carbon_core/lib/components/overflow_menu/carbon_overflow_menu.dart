@@ -103,8 +103,8 @@ class _CarbonOverflowMenuState extends State<CarbonOverflowMenu>
     _animation = CurvedAnimation(
       parent: _animationController,
       curve: motion.motion(
-        motion.EasingName.standard,
-        motion.EasingMode.productive,
+        motion.EasingName.entrance,
+        motion.EasingMode.expressive,
       ),
     );
     widget.controller.addListener(_onControllerChanged);
@@ -213,27 +213,36 @@ class _CarbonOverflowMenuState extends State<CarbonOverflowMenu>
               color: ColorRawTokens.transparent,
               child: FadeTransition(
                 opacity: _animation,
-                child: Container(
-                  width: _menuWidth,
-                  height: _menuHeight,
-                  decoration: BoxDecoration(
-                    color: CarbonOverflowMenuStyleModifier.getMenuBackground(
-                      context,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        offset: Offset(0, isBottom ? 6 : -6),
-                        color: theme
-                            .colorScheme(context)
-                            .alwaysBlack
-                            .withValues(alpha: 0.3),
-                        blurRadius: 6,
+                child: ScaleTransition(
+                  scale: Tween<double>(
+                    begin: 0.96,
+                    end: 1.0,
+                  ).animate(_animation),
+                  alignment: isBottom
+                      ? Alignment.topLeft
+                      : Alignment.bottomLeft,
+                  child: Container(
+                    width: _menuWidth,
+                    height: _menuHeight,
+                    decoration: BoxDecoration(
+                      color: CarbonOverflowMenuStyleModifier.getMenuBackground(
+                        context,
                       ),
-                    ],
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: widget.items,
+                      boxShadow: [
+                        BoxShadow(
+                          offset: Offset(0, isBottom ? 6 : -6),
+                          color: theme
+                              .colorScheme(context)
+                              .alwaysBlack
+                              .withValues(alpha: 0.3),
+                          blurRadius: 6,
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: widget.items,
+                    ),
                   ),
                 ),
               ),
