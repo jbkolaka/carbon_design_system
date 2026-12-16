@@ -19,7 +19,6 @@ import 'package:carbon_core/components/bar_chart/carbon_bar_chart.dart';
 import 'package:carbon_core/components/utilities/chart_utils.dart';
 import 'package:carbon_theme_contract/theme/scheme/color/carbon_color_scheme.dart';
 import 'package:carbon_theme_contract/theme/tokens/components/carbon_chart_tokens.dart';
-import 'package:carbon_global_raw_tokens/dimension_raw_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Layout constants for [CarbonBarChart].
@@ -534,7 +533,7 @@ class CarbonBarChartPainter extends CustomPainter {
     const gridCount = CarbonBarChartLayout.gridLineCount;
     final labelStyle = TextStyle(
       fontSize: 12,
-      color: chartTokens.colorTextSecondary,
+      color: chartTokens.colorLabel,
       fontFamily: 'IBM Plex Sans',
     );
 
