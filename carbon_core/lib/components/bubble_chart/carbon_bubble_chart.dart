@@ -336,12 +336,12 @@ class _CarbonBubbleChartState extends State<CarbonBubbleChart> {
                   hb.series.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: tooltipStyle.copyWith(fontWeight: FontWeight.w600),
+                  style: theme.typographyTokens.typeLabelStrongMedium(context).copyWith(color: tooltipStyle.color)
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 4),
+          SizedBox(height: theme.spaceScheme(context).fixedTwoExtraSmall),
           Text('X: $xLabel', style: tooltipStyle),
           Text(
             'Y: ${CarbonChartUtils.formatValue(hb.point.y)}',
@@ -349,7 +349,7 @@ class _CarbonBubbleChartState extends State<CarbonBubbleChart> {
           ),
           Text(
             'Size: ${CarbonChartUtils.formatValue(hb.point.value)}',
-            style: tooltipStyle.copyWith(fontWeight: FontWeight.w500),
+            style: theme.typographyTokens.typeLabelModerateMedium(context).copyWith(color: tooltipStyle.color)
           ),
         ],
       ),
