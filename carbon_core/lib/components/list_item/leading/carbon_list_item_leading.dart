@@ -98,7 +98,7 @@ class CarbonListItemLeadingIcon extends CarbonListItemLeading {
 /// // library), with a custom placeholder
 /// CarbonListItemLeadingImage.provider(
 ///   provider: MemoryImage(bytes),
-///   placeholder: const ColoredBox(color: Color(0xFFEFEFEF)),
+///   placeholder: ColoredBox(color: CarbonTheme.of(context).colorTokens.layer),
 /// )
 /// ```
 class CarbonListItemLeadingImage extends CarbonListItemLeading {
