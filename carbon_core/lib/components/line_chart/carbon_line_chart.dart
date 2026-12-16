@@ -290,6 +290,7 @@ class _CarbonLineChartState extends State<CarbonLineChart> {
   }
 
   Widget _buildTooltip(CarbonChartTokens chartTokens, Size canvasSize) {
+    final theme = CarbonTheme.of(context);
     final hp = _hoveredPoint!;
     final pos = hp.canvasPosition;
     const tooltipWidth = 150.0;
@@ -340,7 +341,7 @@ class _CarbonLineChartState extends State<CarbonLineChart> {
                   hp.series.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: tooltipStyle.copyWith(fontWeight: FontWeight.w600),
+                  style: theme.typographyTokens.typeLabelStrongMedium(context).copyWith(color: tooltipStyle.color)
                 ),
               ),
             ],
@@ -349,7 +350,7 @@ class _CarbonLineChartState extends State<CarbonLineChart> {
           Text('X: $xLabel', style: tooltipStyle),
           Text(
             'Y: ${CarbonChartUtils.formatValue(hp.point.y)}',
-            style: tooltipStyle.copyWith(fontWeight: FontWeight.w600),
+            style: theme.typographyTokens.typeLabelStrongMedium(context).copyWith(color: tooltipStyle.color)
           ),
           if (widget.variant == CarbonLineChartVariant.stacked)
             Text(
