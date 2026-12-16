@@ -590,6 +590,7 @@ class _CarbonDropdownOptionWidgetState<T>
 
   @override
   Widget build(BuildContext context) {
+    final theme = CarbonTheme.of(context);
     final tokens = CarbonTheme.of(context).componentsTokens(context).dropdown;
     final height = CarbonDropdownStyleModifier.getFieldHeight(
       context,
@@ -639,13 +640,10 @@ class _CarbonDropdownOptionWidgetState<T>
               Expanded(
                 child: Text(
                   widget.item.label,
-                  style: TextStyle(
-                    fontSize: fontSize,
-                    color: textColor,
-                    fontWeight: widget.isSelected
-                        ? FontWeight.w600
-                        : FontWeight.w400,
-                  ),
+                  style: (widget.isSelected
+                          ? theme.typographyTokens.typeLabelStrongMedium(context)
+                          : theme.typographyTokens.typeBodyDefaultMedium(context))
+                      .copyWith(fontSize: fontSize, color: textColor),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
