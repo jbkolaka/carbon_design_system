@@ -459,6 +459,7 @@ class _CarbonMenuSelectableItemWidgetState
 
   @override
   Widget build(BuildContext context) {
+    final theme = CarbonTheme.of(context);
     final tokens = CarbonTheme.of(context).componentsTokens(context).menu;
     final isDisabled = widget.item.disabled;
     final isSelected = widget.item.selected;
@@ -518,11 +519,10 @@ class _CarbonMenuSelectableItemWidgetState
               Expanded(
                 child: Text(
                   widget.item.label,
-                  style: TextStyle(
-                    fontSize: fontSize,
-                    color: textColor,
-                    fontWeight: isSelected ? FontWeight.w500 : FontWeight.w400,
-                  ),
+                  style: (isSelected
+                          ? theme.typographyTokens.typeLabelModerateMedium(context)
+                          : theme.typographyTokens.typeBodyDefaultMedium(context))
+                      .copyWith(fontSize: fontSize, color: textColor),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
