@@ -221,13 +221,13 @@ class _HeaderLink extends StatelessWidget {
         ),
         child: Text(
           link.label,
-          style: theme.typographyTokens
-              .typeBodyDefaultMedium(context)
-              .copyWith(
+          style: (link.isCurrent
+                      ? theme.typographyTokens.typeLabelStrongMedium(context)
+                      : theme.typographyTokens.typeBodyDefaultMedium(context))
+                  .copyWith(
                 color: link.isCurrent
                     ? tokens.colorText
                     : tokens.colorTextSecondary,
-                fontWeight: link.isCurrent ? FontWeight.w600 : FontWeight.w400,
               ),
         ),
       ),
