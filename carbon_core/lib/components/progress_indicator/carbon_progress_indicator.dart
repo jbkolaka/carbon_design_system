@@ -38,7 +38,7 @@ enum CarbonProgressIndicatorHelperTextAlignment { start, center, end }
 const double _carbonCircularProgressIndicatorSize = 48.0;
 
 /// Default animation duration used when the determinate value changes.
-final _animationDuration = motion.durationSlow02;
+final _animationDuration = motion.durationModerate02;
 
 /// Abstract base class for all Carbon progress indicator widgets.
 ///
@@ -214,7 +214,7 @@ class _CarbonCircularProgressIndicatorState
         tween: Tween<double>(begin: 0, end: progressValue ?? 0.0),
         duration: _animationDuration,
         curve: motion.motion(
-          motion.EasingName.exit,
+          motion.EasingName.standard,
           motion.EasingMode.productive,
         ),
         builder: (context, animatedValue, child) {
@@ -794,7 +794,7 @@ class _CarbonLinearProgressIndicatorState
         tween: Tween<double>(begin: 0, end: progressValue ?? 0.0),
         duration: _animationDuration,
         curve: motion.motion(
-          motion.EasingName.exit,
+          motion.EasingName.standard,
           motion.EasingMode.productive,
         ),
         builder: (context, animatedValue, child) {
