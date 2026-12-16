@@ -1,6 +1,6 @@
 name: carbon_core
 description: 'Contains the main elements and components of the Carbon Design System Flutter library.'
-version: 1.0.0
+version: 1.0.1
 
 environment:
   sdk: ^3.14.0
