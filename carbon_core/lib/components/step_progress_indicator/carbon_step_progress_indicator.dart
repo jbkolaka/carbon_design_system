@@ -267,12 +267,10 @@ class CarbonProgressStep extends StatelessWidget {
       children: [
         Text(
           label,
-          style: theme.typographyTokens
-              .typeBodyDefaultMedium(context)
+          style: (effectiveState == CarbonProgressStepState.current
+                  ? theme.typographyTokens.typeLabelStrongMedium(context)
+                  : theme.typographyTokens.typeBodyDefaultMedium(context))
               .copyWith(
-                fontWeight: effectiveState == CarbonProgressStepState.current
-                    ? FontWeight.w600
-                    : FontWeight.w400,
                 color: CarbonStepProgressIndicatorStyleModifier.getLabelColor(
                   context,
                   state: effectiveState,
