@@ -383,7 +383,7 @@ class _CarbonBarChartState extends State<CarbonBarChart> {
                   hb.series.name,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: tooltipStyle.copyWith(fontWeight: FontWeight.w600),
+                  style: theme.typographyTokens.typeLabelStrongMedium(context).copyWith(color: tooltipStyle.color)
                 ),
               ),
             ],
@@ -392,7 +392,7 @@ class _CarbonBarChartState extends State<CarbonBarChart> {
           Text('Category: ${hb.item.category}', style: tooltipStyle),
           Text(
             'Value: ${CarbonChartUtils.formatValue(hb.item.value)}',
-            style: tooltipStyle.copyWith(fontWeight: FontWeight.w600),
+            style: theme.typographyTokens.typeLabelStrongMedium(context).copyWith(color: tooltipStyle.color)
           ),
           if (hb.item.label != null && hb.item.label!.isNotEmpty)
             Text(
