@@ -21,9 +21,7 @@ import 'package:material_ui/material_ui.dart';
 /// Style modifier for [CarbonProgressBar].
 class CarbonProgressBarStyleModifier {
   static final Duration fillAnimationDuration = motion.durationModerate01;
-  static const Duration indeterminateCycleDuration = Duration(
-    milliseconds: 1400,
-  );
+  static final Duration indeterminateCycleDuration = motion.durationSlow02 * 2;
 
   static double getTrackHeight(
     BuildContext context,
