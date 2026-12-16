@@ -58,8 +58,17 @@ class CarbonProgressBar extends StatefulWidget {
 class _CarbonProgressBarState extends State<CarbonProgressBar>
     with SingleTickerProviderStateMixin {
   AnimationController? _indeterminateController;
+  bool _reduceMotion = false;
 
   bool get _isIndeterminate => widget.value == null;
+
+  bool _shouldDisableAnimations() {
+    if (MediaQuery.disableAnimationsOf(context)) return true;
+    return View.of(context)
+        .platformDispatcher
+        .accessibilityFeatures
+        .reduceMotion;
+  }
 
   @override
   void initState() {
@@ -70,11 +79,29 @@ class _CarbonProgressBarState extends State<CarbonProgressBar>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduceMotion = _shouldDisableAnimations();
+    if (reduceMotion == _reduceMotion) return;
+    _reduceMotion = reduceMotion;
+    if (_isIndeterminate && _reduceMotion) {
+      _stopIndeterminateAnimation();
+    } else if (_isIndeterminate &&
+        !_reduceMotion &&
+        _indeterminateController == null) {
+      _startIndeterminateAnimation();
+    }
+  }
+
+  @override
   void didUpdateWidget(covariant CarbonProgressBar oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (_isIndeterminate && _indeterminateController == null) {
+    if (_isIndeterminate &&
+        !_reduceMotion &&
+        _indeterminateController == null) {
       _startIndeterminateAnimation();
-    } else if (!_isIndeterminate && _indeterminateController != null) {
+    } else if ((!_isIndeterminate || _reduceMotion) &&
+        _indeterminateController != null) {
       _stopIndeterminateAnimation();
     }
   }
@@ -115,7 +142,10 @@ class _CarbonProgressBarState extends State<CarbonProgressBar>
               : (widget.value! / widget.max).clamp(0.0, 1.0));
 
     final Widget barContent;
-    if (_isIndeterminate && widget.status != CarbonProgressBarStatus.finished) {
+    if (_isIndeterminate &&
+        widget.status != CarbonProgressBarStatus.finished &&
+        _indeterminateController != null &&
+        !_reduceMotion) {
       barContent = AnimatedBuilder(
         animation: _indeterminateController!,
         builder: (context, child) {
@@ -134,12 +164,24 @@ class _CarbonProgressBarState extends State<CarbonProgressBar>
           );
         },
       );
+    } else if (_isIndeterminate &&
+        widget.status != CarbonProgressBarStatus.finished) {
+      barContent = Align(
+        alignment: Alignment.centerLeft,
+        child: FractionallySizedBox(
+          widthFactor: 0.35,
+          heightFactor: 1.0,
+          child: ColoredBox(color: barColor),
+        ),
+      );
     } else {
       barContent = TweenAnimationBuilder<double>(
         tween: Tween<double>(begin: 0.0, end: effectiveRatio),
-        duration: CarbonProgressBarStyleModifier.fillAnimationDuration,
+        duration: _reduceMotion
+            ? Duration.zero
+            : CarbonProgressBarStyleModifier.fillAnimationDuration,
         curve: motion.motion(
-          motion.EasingName.exit,
+          motion.EasingName.standard,
           motion.EasingMode.productive,
         ),
         builder: (context, value, child) {
