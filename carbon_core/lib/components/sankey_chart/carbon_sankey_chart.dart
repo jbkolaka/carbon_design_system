@@ -352,7 +352,7 @@ class _CarbonSankeyChartState extends State<CarbonSankeyChart> {
                   overflow: TextOverflow.ellipsis,
                   style: tooltipStyle.copyWith(
                     fontSize: DimensionRawTokens.dimension150,
-                    fontWeight: FontWeight.w600,
+                    
                   ),
                 ),
               ),
@@ -377,7 +377,7 @@ class _CarbonSankeyChartState extends State<CarbonSankeyChart> {
             overflow: TextOverflow.ellipsis,
             style: tooltipStyle.copyWith(
               fontSize: DimensionRawTokens.dimension150,
-              fontWeight: FontWeight.w600,
+              
             ),
           ),
           const SizedBox(height: 3),
