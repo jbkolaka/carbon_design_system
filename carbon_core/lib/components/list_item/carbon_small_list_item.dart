@@ -98,7 +98,7 @@ class CarbonSmallListItemLeadingIcon extends CarbonSmallListItemLeading {
 /// // library), with a custom placeholder
 /// CarbonSmallListItemLeadingImage.provider(
 ///   provider: MemoryImage(bytes),
-///   placeholder: const ColoredBox(color: Color(0xFFEFEFEF)),
+///   placeholder: ColoredBox(color: CarbonTheme.of(context).colorTokens.layer),
 /// )
 /// ```
 class CarbonSmallListItemLeadingImage extends CarbonSmallListItemLeading {
@@ -232,7 +232,7 @@ class CarbonSmallListItemTrailingIcon extends CarbonSmallListItemTrailing {
 /// // library), with a custom placeholder
 /// CarbonSmallListItemTrailingImage.provider(
 ///   provider: MemoryImage(bytes),
-///   placeholder: const ColoredBox(color: Color(0xFFEFEFEF)),
+///   placeholder: ColoredBox(color: CarbonTheme.of(context).colorTokens.layer),
 /// )
 /// ```
 class CarbonSmallListItemTrailingImage extends CarbonSmallListItemTrailing {
