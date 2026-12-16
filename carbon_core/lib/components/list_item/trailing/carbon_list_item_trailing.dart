@@ -223,7 +223,7 @@ class CarbonListItemTrailingIcon extends CarbonListItemTrailing {
 /// // library), with a custom placeholder
 /// CarbonListItemTrailingImage.provider(
 ///   provider: MemoryImage(bytes),
-///   placeholder: const ColoredBox(color: Color(0xFFEFEFEF)),
+///   placeholder: ColoredBox(color: CarbonTheme.of(context).colorTokens.layer),
 /// )
 /// ```
 class CarbonListItemTrailingImage extends CarbonListItemTrailing {
