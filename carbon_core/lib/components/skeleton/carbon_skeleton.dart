@@ -127,10 +127,9 @@ class CarbonSkeleton extends StatefulWidget {
 
 class _CarbonSkeletonState extends State<CarbonSkeleton>
     with SingleTickerProviderStateMixin {
-  // The shimmer sweeps across the skeleton in 800ms, then holds at the end position for 450ms
-  // before the next sweep starts, giving the animation a brief pause between each pass.
-  static const _shimmerMoveDuration =
-      motion.durationSlow02; // closest raw token (700ms)
+  // The shimmer sweeps across the skeleton in 700ms (slow-02), then holds at the end
+  // position for 400ms (slow-01) before the next sweep starts.
+  static const _shimmerMoveDuration = motion.durationSlow02;
   static final _shimmerPauseDuration = motion.durationSlow01;
   static final _shimmerTotalDuration =
       _shimmerMoveDuration + _shimmerPauseDuration;
