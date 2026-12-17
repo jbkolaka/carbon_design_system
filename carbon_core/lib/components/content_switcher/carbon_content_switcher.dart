@@ -97,8 +97,9 @@ class _CarbonContentSwitcherState extends State<CarbonContentSwitcher> {
     final tokens = theme.componentsTokens(context).contentSwitcher;
     final space = theme.spaceScheme(context);
     final selectedIndex = _validIndex(_selectedIndex);
-    final selectedContent =
-        widget.options.isEmpty ? null : widget.options[selectedIndex].content;
+    final selectedContent = widget.options.isEmpty
+        ? null
+        : widget.options[selectedIndex].content;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -118,7 +119,9 @@ class _CarbonContentSwitcherState extends State<CarbonContentSwitcher> {
                 ),
                 padding: EdgeInsets.all(space.fixedTwoExtraSmall),
                 decoration: BoxDecoration(
-                  color: widget.lowContrast ? tokens.colorBg : ColorRawTokens.transparent,
+                  color: widget.lowContrast
+                      ? tokens.colorBg
+                      : ColorRawTokens.transparent,
                   border: widget.lowContrast
                       ? null
                       : Border.all(
@@ -207,13 +210,10 @@ class _CarbonContentSwitcherState extends State<CarbonContentSwitcher> {
                     option.label,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: theme.typographyTokens
-                        .typeBodyDefaultMedium(context)
-                        .copyWith(
-                          color: fgColor,
-                          fontWeight:
-                              selected ? FontWeight.w600 : FontWeight.w400,
-                        ),
+                    style: (selected
+                            ? theme.typographyTokens.typeLabelStrongMedium(context)
+                            : theme.typographyTokens.typeBodyDefaultMedium(context))
+                        .copyWith(color: fgColor),
                   ),
                 ),
             ],

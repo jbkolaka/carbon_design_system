@@ -23,8 +23,7 @@ extension DpExtension on double {
   }
 }
 
-class CarbonBorder  {
-
+class CarbonBorder {
   /// use:
   /// ```dart
   /// CarbonBorder().borderAll(width, color)

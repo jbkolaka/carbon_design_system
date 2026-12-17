@@ -19,7 +19,6 @@ import 'package:carbon_core/components/bubble_chart/carbon_bubble_chart.dart';
 import 'package:carbon_core/components/utilities/chart_utils.dart';
 import 'package:carbon_theme_contract/theme/scheme/color/carbon_color_scheme.dart';
 import 'package:carbon_theme_contract/theme/tokens/components/carbon_chart_tokens.dart';
-import 'package:carbon_global_raw_tokens/dimension_raw_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Layout constants for [CarbonBubbleChart].
@@ -154,8 +153,14 @@ Rect calculateBubbleChartRect(Size size) {
   return Rect.fromLTRB(
     CarbonBubbleChartLayout.yAxisGutter,
     topPadding,
-    math.max(CarbonBubbleChartLayout.yAxisGutter + 20, size.width - rightPadding),
-    math.max(topPadding + 20, size.height - CarbonBubbleChartLayout.xAxisGutter),
+    math.max(
+      CarbonBubbleChartLayout.yAxisGutter + 20,
+      size.width - rightPadding,
+    ),
+    math.max(
+      topPadding + 20,
+      size.height - CarbonBubbleChartLayout.xAxisGutter,
+    ),
   );
 }
 
@@ -335,11 +340,7 @@ class CarbonBubbleChartPainter extends CustomPainter {
     }
   }
 
-  void _paintAxes(
-    Canvas canvas,
-    Rect chartRect,
-    CarbonBubbleBounds bounds,
-  ) {
+  void _paintAxes(Canvas canvas, Rect chartRect, CarbonBubbleBounds bounds) {
     final axisPaint = Paint()
       ..color = chartTokens.colorAxis
       ..strokeWidth = 1.0
@@ -357,9 +358,9 @@ class CarbonBubbleChartPainter extends CustomPainter {
     );
 
     final labelStyle = TextStyle(
+      fontSize: 12,
       color: chartTokens.colorLabel,
-      fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
-      fontWeight: FontWeight.w400,
+      fontFamily: 'IBM Plex Sans',
     );
 
     const hCount = CarbonBubbleChartLayout.horizontalGridLineCount;

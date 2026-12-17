@@ -19,7 +19,10 @@ import 'package:material_ui/material_ui.dart';
 
 /// Style modifier for [CarbonAccordion].
 class CarbonAccordionStyleModifier {
-  static double getHeaderHeight(BuildContext context, CarbonAccordionSize size) {
+  static double getHeaderHeight(
+    BuildContext context,
+    CarbonAccordionSize size,
+  ) {
     final tokens = CarbonTheme.of(context).componentsTokens(context).accordion;
     return switch (size) {
       CarbonAccordionSize.small => tokens.sizeHeaderSmall,
@@ -54,7 +57,10 @@ class CarbonAccordionStyleModifier {
   }
 
   static Color getBorderColor(BuildContext context) {
-    return CarbonTheme.of(context).componentsTokens(context).accordion.colorBorder;
+    return CarbonTheme.of(context)
+        .componentsTokens(context)
+        .accordion
+        .colorBorder;
   }
 
   static Color getTextColor(BuildContext context, {required bool disabled}) {

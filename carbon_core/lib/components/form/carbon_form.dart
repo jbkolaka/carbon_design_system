@@ -38,7 +38,9 @@ class CarbonForm extends StatefulWidget {
   final GlobalKey<FormState>? formKey;
 
   static CarbonFormState? of(BuildContext context) {
-    return context.dependOnInheritedWidgetOfExactType<_CarbonFormScope>()?.state;
+    return context
+        .dependOnInheritedWidgetOfExactType<_CarbonFormScope>()
+        ?.state;
   }
 
   @override

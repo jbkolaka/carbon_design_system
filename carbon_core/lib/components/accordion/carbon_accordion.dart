@@ -135,9 +135,18 @@ class _CarbonAccordionState extends State<CarbonAccordion> {
     );
     final borderColor = CarbonAccordionStyleModifier.getBorderColor(context);
 
+    final reduceMotion =
+        MediaQuery.disableAnimationsOf(context) ||
+        View.of(context).platformDispatcher.accessibilityFeatures.reduceMotion;
+    final duration = reduceMotion ? Duration.zero : motion.durationModerate01;
+    final curve = motion.motion(
+      motion.EasingName.entrance,
+      motion.EasingMode.productive,
+    );
     final chevron = AnimatedRotation(
       turns: expanded ? 0.5 : 0,
-      duration: motion.durationModerate01,
+      duration: duration,
+      curve: curve,
       child: Icon(
         Icons.keyboard_arrow_down,
         size: tokens.sizeIcon,
@@ -151,12 +160,14 @@ class _CarbonAccordionState extends State<CarbonAccordion> {
     final title = Expanded(
       child: Text(
         widget.ordered ? '${index + 1}. ${item.title}' : item.title,
-        style: theme.typographyTokens.typeBodyStrongMedium(context).copyWith(
-          color: CarbonAccordionStyleModifier.getTextColor(
-            context,
-            disabled: disabled,
-          ),
-        ),
+        style: theme.typographyTokens
+            .typeBodyStrongMedium(context)
+            .copyWith(
+              color: CarbonAccordionStyleModifier.getTextColor(
+                context,
+                disabled: disabled,
+              ),
+            ),
       ),
     );
 
@@ -182,7 +193,9 @@ class _CarbonAccordionState extends State<CarbonAccordion> {
               child: SizedBox(
                 height: headerHeight,
                 child: Padding(
-                  padding: CarbonAccordionStyleModifier.getHeaderPadding(context),
+                  padding: CarbonAccordionStyleModifier.getHeaderPadding(
+                    context,
+                  ),
                   child: Row(
                     children:
                         widget.iconPosition ==
@@ -196,8 +209,8 @@ class _CarbonAccordionState extends State<CarbonAccordion> {
           ),
           ClipRect(
             child: AnimatedSize(
-              duration: motion.durationModerate01,
-              curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+              duration: duration,
+              curve: curve,
               alignment: Alignment.topCenter,
               child: expanded
                   ? Padding(

@@ -127,7 +127,8 @@ class CarbonAnimatedIndicator extends StatefulWidget {
   });
 
   @override
-  State<CarbonAnimatedIndicator> createState() => _CarbonAnimatedIndicatorState();
+  State<CarbonAnimatedIndicator> createState() =>
+      _CarbonAnimatedIndicatorState();
 }
 
 class _CarbonAnimatedIndicatorState extends State<CarbonAnimatedIndicator>
@@ -137,6 +138,14 @@ class _CarbonAnimatedIndicatorState extends State<CarbonAnimatedIndicator>
   /// Use external controller if provided, otherwise fallback to internal
   AnimationController get _controller =>
       widget.externalController ?? _internalController!;
+
+  bool _shouldDisableAnimations() {
+    if (MediaQuery.disableAnimationsOf(context)) return true;
+    return View.of(context)
+        .platformDispatcher
+        .accessibilityFeatures
+        .reduceMotion;
+  }
 
   @override
   void initState() {
@@ -152,17 +161,31 @@ class _CarbonAnimatedIndicatorState extends State<CarbonAnimatedIndicator>
       /// Animate from 0 to 1 on first render if selected (Android)
       if (widget.isSelected) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) {
+          if (!mounted) return;
+          if (_shouldDisableAnimations()) {
+            _internalController?.value = 1.0;
+          } else {
             _internalController?.animateTo(
               1.0,
               duration: widget.animationDuration,
-              curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+              curve: motion.motion(
+                motion.EasingName.standard,
+                motion.EasingMode.productive,
+              ),
             );
           }
         });
       } else {
         _internalController?.value = 0.0;
       }
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (widget.externalController == null && _internalController != null) {
+      _internalController!.value = widget.isSelected ? 1.0 : 0.0;
     }
   }
 
@@ -174,11 +197,18 @@ class _CarbonAnimatedIndicatorState extends State<CarbonAnimatedIndicator>
     /// iOS animations are driven by the external controller in CarbonTabBar
     if (widget.externalController == null &&
         widget.isSelected != oldWidget.isSelected) {
-      _controller.animateTo(
-        widget.isSelected ? 1.0 : 0.0,
-        duration: widget.animationDuration,
-        curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
-      );
+      if (_shouldDisableAnimations()) {
+        _controller.value = widget.isSelected ? 1.0 : 0.0;
+      } else {
+        _controller.animateTo(
+          widget.isSelected ? 1.0 : 0.0,
+          duration: widget.animationDuration,
+          curve: motion.motion(
+            motion.EasingName.standard,
+            motion.EasingMode.productive,
+          ),
+        );
+      }
     }
   }
 

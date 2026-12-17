@@ -203,8 +203,9 @@ class _CarbonSliderState extends State<CarbonSlider> {
                   _handleDrag(d.localPosition, width);
                 }
               : null,
-          onHorizontalDragUpdate:
-              isEnabled ? (d) => _handleDrag(d.localPosition, width) : null,
+          onHorizontalDragUpdate: isEnabled
+              ? (d) => _handleDrag(d.localPosition, width)
+              : null,
           onHorizontalDragEnd: isEnabled
               ? (_) => widget.onChangeEnd?.call(_currentValue)
               : null,
@@ -278,9 +279,11 @@ class _CarbonSliderState extends State<CarbonSlider> {
         readOnly: widget.readOnly,
         keyboardType: const TextInputType.numberWithOptions(decimal: true),
         textAlign: TextAlign.center,
-        style: theme.typographyTokens.typeBodyDefaultMedium(context).copyWith(
-          color: isVisualDisabled ? colors.textDisabled : tokens.colorText,
-        ),
+        style: theme.typographyTokens
+            .typeBodyDefaultMedium(context)
+            .copyWith(
+              color: isVisualDisabled ? colors.textDisabled : tokens.colorText,
+            ),
         cursorColor: colors.focus,
         decoration: const InputDecoration(
           border: InputBorder.none,

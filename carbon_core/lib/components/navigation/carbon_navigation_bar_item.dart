@@ -132,7 +132,14 @@ class CarbonNavigationBarItem {
       thickness: bar.sizeHeightCurrentIndicatorCustom,
       tabWidth: bar.sizeWidthCurrentIndicatorCustomTop,
       borderRadius: bar.borderRadiusCurrentIndicatorCustomTop,
-      animationDuration: motion.durationModerate02,
+      animationDuration:
+          (MediaQuery.disableAnimationsOf(context) ||
+              View.of(context)
+                  .platformDispatcher
+                  .accessibilityFeatures
+                  .reduceMotion)
+          ? Duration.zero
+          : motion.durationModerate02,
       externalController: externalController, // Pass external controller
     );
   }

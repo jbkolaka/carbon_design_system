@@ -37,9 +37,9 @@ enum CarbonListItemAssetSize {
 
   /// Resolves the pixel size from the active theme tokens.
   double value(BuildContext context) {
-    final tokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     return switch (this) {
       CarbonListItemAssetSize.small => tokens.sizeAssetSmall,
       CarbonListItemAssetSize.medium => tokens.sizeAssetMedium,
@@ -217,7 +217,8 @@ final class CarbonListItemDecorationNone extends CarbonListItemDecoration {
 /// Persistent background highlight — optionally shows a bottom divider.
 ///
 /// The background color is drawn in all states (enabled, disabled, hovered, …).
-final class CarbonListItemDecorationBackground extends CarbonListItemDecoration {
+final class CarbonListItemDecorationBackground
+    extends CarbonListItemDecoration {
   /// Creates a decoration with a persistent background.
   const CarbonListItemDecorationBackground({super.divider = true});
 }

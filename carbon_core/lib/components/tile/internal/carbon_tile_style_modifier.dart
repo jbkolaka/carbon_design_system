@@ -18,7 +18,10 @@ import 'package:material_ui/material_ui.dart';
 
 /// Style modifier for [CarbonTile].
 class CarbonTileStyleModifier {
-  static Color getBackgroundColor(BuildContext context, {required bool enabled}) {
+  static Color getBackgroundColor(
+    BuildContext context, {
+    required bool enabled,
+  }) {
     final tokens = CarbonTheme.of(context).componentsTokens(context).tile;
     return enabled ? tokens.colorBg : tokens.colorBgDisabled;
   }
@@ -33,7 +36,10 @@ class CarbonTileStyleModifier {
     return enabled ? tokens.colorTitle : tokens.colorTextDisabled;
   }
 
-  static Color getDescriptionColor(BuildContext context, {required bool enabled}) {
+  static Color getDescriptionColor(
+    BuildContext context, {
+    required bool enabled,
+  }) {
     final tokens = CarbonTheme.of(context).componentsTokens(context).tile;
     return enabled ? tokens.colorDescription : tokens.colorTextDisabled;
   }

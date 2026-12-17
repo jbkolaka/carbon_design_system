@@ -118,7 +118,8 @@ class CarbonBottomSheetScaffold extends StatefulWidget {
   final ValueChanged<bool>? onExpansionChanged;
 
   @override
-  CarbonBottomSheetScaffoldState createState() => CarbonBottomSheetScaffoldState();
+  CarbonBottomSheetScaffoldState createState() =>
+      CarbonBottomSheetScaffoldState();
 }
 
 /// State for [CarbonBottomSheetScaffold].
@@ -171,6 +172,14 @@ class CarbonBottomSheetScaffoldState extends State<CarbonBottomSheetScaffold>
     }
   }
 
+  bool _shouldDisableAnimations() {
+    if (MediaQuery.disableAnimationsOf(context)) return true;
+    return View.of(context)
+        .platformDispatcher
+        .accessibilityFeatures
+        .reduceMotion;
+  }
+
   @override
   void dispose() {
     _controller.dispose();
@@ -186,6 +195,14 @@ class CarbonBottomSheetScaffoldState extends State<CarbonBottomSheetScaffold>
   }
 
   void _animateTo(double to) {
+    if (_shouldDisableAnimations()) {
+      _controller.stop();
+      setState(() {
+        _currentHeight = to;
+        _heightAnimation = AlwaysStoppedAnimation(to);
+      });
+      return;
+    }
     _heightAnimation = Tween<double>(begin: _currentHeight, end: to).animate(
       CurvedAnimation(
         parent: _controller,
@@ -215,7 +232,9 @@ class CarbonBottomSheetScaffoldState extends State<CarbonBottomSheetScaffold>
   Widget build(BuildContext context) {
     final theme = CarbonTheme.of(context);
     final contentColor = theme.colorScheme(context).contentDefault;
-    final bottomSheetTheme = CarbonBottomSheetThemeHelper.buildThemeData(context);
+    final bottomSheetTheme = CarbonBottomSheetThemeHelper.buildThemeData(
+      context,
+    );
     final l10n = CarbonLocalizations.of(context);
 
     return Scaffold(

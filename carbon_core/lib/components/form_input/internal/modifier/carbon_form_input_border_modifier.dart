@@ -24,8 +24,14 @@ class CarbonFormFieldsBorderModifier {
   CarbonFormFieldsBorderModifier(this.context);
 
   /// Gets the borderSide based on the text input state and whether it is selected
-  Border getBorder(CarbonFormFieldsControlState state, [bool isError = false, bool? outlined]) {
-    final textInput = CarbonTheme.of(context).componentsTokens(context).textInput;
+  Border getBorder(
+    CarbonFormFieldsControlState state, [
+    bool isError = false,
+    bool? outlined,
+  ]) {
+    final textInput = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .textInput;
     final theme = CarbonTheme.of(context);
     final defaultStyle = outlined == false;
 
@@ -33,34 +39,94 @@ class CarbonFormFieldsBorderModifier {
       switch (state) {
         case CarbonFormFieldsControlState.enabled:
           return Border(
-            bottom: BorderSide(color: theme.colorScheme(context).actionNegativeEnabled, width: textInput.borderWidthDefault),
-            top: defaultStyle ? BorderSide.none : BorderSide(color: theme.colorScheme(context).actionNegativeEnabled, width: textInput.borderWidthDefault),
-            left: defaultStyle ? BorderSide.none : BorderSide(color: theme.colorScheme(context).actionNegativeEnabled, width: textInput.borderWidthDefault),
-            right: defaultStyle ? BorderSide.none : BorderSide(color: theme.colorScheme(context).actionNegativeEnabled, width: textInput.borderWidthDefault),
+            bottom: BorderSide(
+              color: theme.colorScheme(context).actionNegativeEnabled,
+              width: textInput.borderWidthDefault,
+            ),
+            top: defaultStyle
+                ? BorderSide.none
+                : BorderSide(
+                    color: theme.colorScheme(context).actionNegativeEnabled,
+                    width: textInput.borderWidthDefault,
+                  ),
+            left: defaultStyle
+                ? BorderSide.none
+                : BorderSide(
+                    color: theme.colorScheme(context).actionNegativeEnabled,
+                    width: textInput.borderWidthDefault,
+                  ),
+            right: defaultStyle
+                ? BorderSide.none
+                : BorderSide(
+                    color: theme.colorScheme(context).actionNegativeEnabled,
+                    width: textInput.borderWidthDefault,
+                  ),
           );
         case CarbonFormFieldsControlState.disabled:
-          throw UnimplementedError("Error status for Disabled state is not relevant");
+          throw UnimplementedError(
+            "Error status for Disabled state is not relevant",
+          );
         case CarbonFormFieldsControlState.hovered:
           return Border(
-            bottom: BorderSide(color: theme.colorScheme(context).actionNegativeHover, width: textInput.borderWidthDefault),
-            top: defaultStyle ? BorderSide.none : BorderSide(color: theme.colorScheme(context).actionNegativeHover, width: textInput.borderWidthDefault),
-            left: defaultStyle ? BorderSide.none : BorderSide(color: theme.colorScheme(context).actionNegativeHover, width: textInput.borderWidthDefault),
-            right: defaultStyle ? BorderSide.none : BorderSide(color: theme.colorScheme(context).actionNegativeHover, width: textInput.borderWidthDefault),
+            bottom: BorderSide(
+              color: theme.colorScheme(context).actionNegativeHover,
+              width: textInput.borderWidthDefault,
+            ),
+            top: defaultStyle
+                ? BorderSide.none
+                : BorderSide(
+                    color: theme.colorScheme(context).actionNegativeHover,
+                    width: textInput.borderWidthDefault,
+                  ),
+            left: defaultStyle
+                ? BorderSide.none
+                : BorderSide(
+                    color: theme.colorScheme(context).actionNegativeHover,
+                    width: textInput.borderWidthDefault,
+                  ),
+            right: defaultStyle
+                ? BorderSide.none
+                : BorderSide(
+                    color: theme.colorScheme(context).actionNegativeHover,
+                    width: textInput.borderWidthDefault,
+                  ),
           );
         case CarbonFormFieldsControlState.pressed:
           // TODO: Handle this case.
           throw UnimplementedError();
         case CarbonFormFieldsControlState.focused:
           return Border(
-            bottom: BorderSide(color: theme.colorScheme(context).actionNegativePressed, width: textInput.borderWidthFocus),
-            top: defaultStyle ? BorderSide.none : BorderSide(color: theme.colorScheme(context).actionNegativePressed, width: textInput.borderWidthFocus),
-            left: defaultStyle ? BorderSide.none : BorderSide(color: theme.colorScheme(context).actionNegativePressed, width: textInput.borderWidthFocus),
-            right: defaultStyle ? BorderSide.none : BorderSide(color: theme.colorScheme(context).actionNegativePressed, width: textInput.borderWidthFocus),
+            bottom: BorderSide(
+              color: theme.colorScheme(context).actionNegativePressed,
+              width: textInput.borderWidthFocus,
+            ),
+            top: defaultStyle
+                ? BorderSide.none
+                : BorderSide(
+                    color: theme.colorScheme(context).actionNegativePressed,
+                    width: textInput.borderWidthFocus,
+                  ),
+            left: defaultStyle
+                ? BorderSide.none
+                : BorderSide(
+                    color: theme.colorScheme(context).actionNegativePressed,
+                    width: textInput.borderWidthFocus,
+                  ),
+            right: defaultStyle
+                ? BorderSide.none
+                : BorderSide(
+                    color: theme.colorScheme(context).actionNegativePressed,
+                    width: textInput.borderWidthFocus,
+                  ),
           );
         case CarbonFormFieldsControlState.readOnly:
-          throw UnimplementedError("Error status for Read only state is not relevant");
+          throw UnimplementedError(
+            "Error status for Read only state is not relevant",
+          );
         case CarbonFormFieldsControlState.loading:
-          throw UnimplementedError("Error status for Loading state is not relevant");
+          throw UnimplementedError(
+            "Error status for Loading state is not relevant",
+          );
       }
     } else {
       switch (state) {
@@ -97,7 +163,9 @@ class CarbonFormFieldsBorderModifier {
           );
         case CarbonFormFieldsControlState.readOnly:
           return Border(
-            bottom: defaultStyle ? getBorderSideByState(state) : BorderSide.none,
+            bottom: defaultStyle
+                ? getBorderSideByState(state)
+                : BorderSide.none,
             top: defaultStyle ? getBorderSideByState(state) : BorderSide.none,
             left: defaultStyle ? getBorderSideByState(state) : BorderSide.none,
             right: defaultStyle ? getBorderSideByState(state) : BorderSide.none,
@@ -124,34 +192,57 @@ class CarbonFormFieldsBorderModifier {
   /// - readOnly → `borderMuted`, `borderWidthDefault`
   /// - loading → `colorBorderLoading`, `borderWidthDefault`
   BorderSide getBorderSideByState(CarbonFormFieldsControlState state) {
-    final textInput = CarbonTheme.of(context).componentsTokens(context).textInput;
+    final textInput = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .textInput;
     final theme = CarbonTheme.of(context);
 
     switch (state) {
       case CarbonFormFieldsControlState.enabled:
-        return BorderSide(color: textInput.colorBorderEnabled, width: textInput.borderWidthDefault);
+        return BorderSide(
+          color: textInput.colorBorderEnabled,
+          width: textInput.borderWidthDefault,
+        );
       case CarbonFormFieldsControlState.disabled:
-        return BorderSide(color: theme.colorScheme(context).actionDisabled, width: textInput.borderWidthDefault);
+        return BorderSide(
+          color: theme.colorScheme(context).actionDisabled,
+          width: textInput.borderWidthDefault,
+        );
       case CarbonFormFieldsControlState.hovered:
-        return BorderSide(color: textInput.colorBorderHover, width: textInput.borderWidthDefault);
+        return BorderSide(
+          color: textInput.colorBorderHover,
+          width: textInput.borderWidthDefault,
+        );
       case CarbonFormFieldsControlState.pressed:
         // TODO: Handle this case.
         throw UnimplementedError();
       case CarbonFormFieldsControlState.focused:
-        return BorderSide(color: textInput.colorBorderFocus, width: textInput.borderWidthFocus);
+        return BorderSide(
+          color: textInput.colorBorderFocus,
+          width: textInput.borderWidthFocus,
+        );
       case CarbonFormFieldsControlState.readOnly:
-        return BorderSide(color: theme.colorScheme(context).borderMuted, width: textInput.borderWidthDefault);
+        return BorderSide(
+          color: theme.colorScheme(context).borderMuted,
+          width: textInput.borderWidthDefault,
+        );
       case CarbonFormFieldsControlState.loading:
-        return BorderSide(color: textInput.colorBorderLoading, width: textInput.borderWidthDefault);
+        return BorderSide(
+          color: textInput.colorBorderLoading,
+          width: textInput.borderWidthDefault,
+        );
     }
   }
 
   /// Static method to get the border radius for a text input based on the border parameter.
   /// Returns a [BorderRadius] object with the appropriate radius value.
   BorderRadius getBorderRadius(BuildContext context) {
-    final textInput = CarbonTheme.of(context).componentsTokens(context).textInput;
+    final textInput = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .textInput;
     // Check if rounded borders are enabled in the theme config
-    final rounded = CarbonThemeConfigModel.of(context)?.textInput?.rounded ?? false;
+    final rounded =
+        CarbonThemeConfigModel.of(context)?.textInput?.rounded ?? false;
 
     switch (rounded) {
       case true:

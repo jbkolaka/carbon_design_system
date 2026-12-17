@@ -74,7 +74,8 @@ class _CarbonThemeTweakScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(_CarbonThemeTweakScope oldWidget) {
-    return oldWidget.tweak != tweak || oldWidget.effectiveThemeMode != effectiveThemeMode;
+    return oldWidget.tweak != tweak ||
+        oldWidget.effectiveThemeMode != effectiveThemeMode;
   }
 }
 
@@ -129,11 +130,7 @@ class CarbonThemeTweak extends StatelessWidget {
   final CarbonThemeTweakType tweak;
   final Widget child;
 
-  const CarbonThemeTweak({
-    super.key,
-    required this.tweak,
-    required this.child,
-  });
+  const CarbonThemeTweak({super.key, required this.tweak, required this.child});
 
   @override
   Widget build(BuildContext context) {
@@ -151,14 +148,17 @@ class CarbonThemeTweak extends StatelessWidget {
 
     // Calculate effective theme mode based on tweak type
     final ThemeMode effectiveThemeMode = switch (tweak) {
-      CarbonThemeTweakType.invert => isCurrentlyDark ? ThemeMode.light : ThemeMode.dark,
+      CarbonThemeTweakType.invert =>
+        isCurrentlyDark ? ThemeMode.light : ThemeMode.dark,
       CarbonThemeTweakType.forceDark => ThemeMode.dark,
       CarbonThemeTweakType.forceLight => ThemeMode.light,
     };
 
     // Get appropriate ThemeData and theme contract
     final parentCarbonTheme = CarbonTheme.of(context);
-    final themeData = effectiveThemeMode == ThemeMode.dark ? parentCarbonTheme.darkThemeData : parentCarbonTheme.themeData;
+    final themeData = effectiveThemeMode == ThemeMode.dark
+        ? parentCarbonTheme.darkThemeData
+        : parentCarbonTheme.themeData;
 
     return _CarbonThemeTweakScope(
       tweak: tweak,

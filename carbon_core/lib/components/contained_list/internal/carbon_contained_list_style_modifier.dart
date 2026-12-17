@@ -24,9 +24,9 @@ class CarbonContainedListStyleModifier {
     CarbonContainedListSize size, {
     required bool hasDescription,
   }) {
-    final tokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).containedList;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .containedList;
     if (hasDescription) {
       return switch (size) {
         CarbonContainedListSize.small => tokens.sizeItemLarge,

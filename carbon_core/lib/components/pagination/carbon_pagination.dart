@@ -127,7 +127,8 @@ class _CarbonPaginationState extends State<CarbonPagination> {
               crossAxisAlignment: WrapCrossAlignment.center,
               spacing: space.fixedExtraSmall,
               children: [
-                if (widget.showPageSizeSelector) _buildPageSizeSelector(context),
+                if (widget.showPageSizeSelector)
+                  _buildPageSizeSelector(context),
                 _buildPageNavigation(context, height),
               ],
             ),

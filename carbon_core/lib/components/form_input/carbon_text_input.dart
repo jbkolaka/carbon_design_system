@@ -242,7 +242,9 @@ class _CarbonTextInputState extends State<CarbonTextField> {
     final inputTextBorderModifier = CarbonFormFieldsBorderModifier(context);
 
     // Theme tokens and reusable styles for text input
-    final textInput = CarbonTheme.of(context).componentsTokens(context).textInput;
+    final textInput = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .textInput;
     final theme = CarbonTheme.of(context);
 
     // Check if the input is currently showing an error
@@ -855,7 +857,9 @@ class _CarbonTextInputState extends State<CarbonTextField> {
   ///
   /// Param [context]: The BuildContext.
   Widget _buildHelperLink(BuildContext context) {
-    final textInput = CarbonTheme.of(context).componentsTokens(context).textInput;
+    final textInput = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .textInput;
 
     // Return the Text widget with proper color and padding
     return Padding(

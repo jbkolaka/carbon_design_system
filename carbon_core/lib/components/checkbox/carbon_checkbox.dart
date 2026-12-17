@@ -138,9 +138,9 @@ class _CarbonCheckboxState extends State<CarbonCheckbox> {
     final checkboxBackgroundModifier = CarbonControlBackgroundModifier(context);
     final checkboxTickModifier = CarbonControlTickModifier(context);
     final checkbox = CarbonTheme.of(context).componentsTokens(context).checkbox;
-    final controlListItem = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final controlListItem = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     final l10n = CarbonLocalizations.of(context);
 
     String? semanticValue = widget.value == true

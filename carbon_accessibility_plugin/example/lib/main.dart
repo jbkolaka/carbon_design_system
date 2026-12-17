@@ -20,7 +20,9 @@ class MyApp extends StatelessWidget {
               future: CarbonAccessibilityPlugin.isHighContrastEnabled(context),
               builder: (context, snapshot) {
                 if (snapshot.hasError) {
-                  return Text('Unable to read high contrast: ${snapshot.error}');
+                  return Text(
+                    'Unable to read high contrast: ${snapshot.error}',
+                  );
                 }
                 if (!snapshot.hasData) {
                   return const CircularProgressIndicator();

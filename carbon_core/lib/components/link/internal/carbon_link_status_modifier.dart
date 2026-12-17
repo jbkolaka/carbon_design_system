@@ -27,9 +27,9 @@ class CarbonLinkStatusModifier {
   /// Returns the text a nd icon color based on the link status.
   Color getTextAndIconColor(CarbonLinkControlState state) {
     final linkTheme = CarbonTheme.of(context).componentsTokens(context).link;
-    final linkMonoTheme = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).linkMono;
+    final linkMonoTheme = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .linkMono;
     final onColoredSurface = CarbonTheme.isOnColoredSurfaceOf(context);
 
     switch (state) {
@@ -59,9 +59,9 @@ class CarbonLinkStatusModifier {
   /// Return the arrow color based on link status
   Color getArrowColor(CarbonLinkControlState state) {
     final linkTheme = CarbonTheme.of(context).componentsTokens(context).link;
-    final linkMonoTheme = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).linkMono;
+    final linkMonoTheme = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .linkMono;
     final onColoredSurface = CarbonTheme.isOnColoredSurfaceOf(context);
 
     switch (state) {

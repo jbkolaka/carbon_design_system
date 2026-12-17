@@ -24,9 +24,9 @@ class CarbonStepProgressIndicatorStyleModifier {
     required CarbonProgressStepState state,
     required bool disabled,
   }) {
-    final tokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).stepProgressIndicator;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .stepProgressIndicator;
     if (disabled) return tokens.colorDisabled;
     return switch (state) {
       CarbonProgressStepState.complete => tokens.colorComplete,
@@ -41,9 +41,9 @@ class CarbonStepProgressIndicatorStyleModifier {
     required CarbonProgressStepState state,
     required bool disabled,
   }) {
-    final tokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).stepProgressIndicator;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .stepProgressIndicator;
     if (disabled) return tokens.colorDisabled;
     if (state == CarbonProgressStepState.invalid) return tokens.colorInvalid;
     return tokens.colorText;
@@ -54,9 +54,9 @@ class CarbonStepProgressIndicatorStyleModifier {
     required CarbonProgressStepState state,
     required bool disabled,
   }) {
-    final tokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).stepProgressIndicator;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .stepProgressIndicator;
     if (disabled) return tokens.colorDisabled;
     if (state == CarbonProgressStepState.invalid) return tokens.colorInvalid;
     return tokens.colorTextSecondary;
@@ -67,9 +67,9 @@ class CarbonStepProgressIndicatorStyleModifier {
     required bool isActive,
     required bool disabled,
   }) {
-    final tokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).stepProgressIndicator;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .stepProgressIndicator;
     if (disabled) return tokens.colorDisabled;
     return isActive ? tokens.colorComplete : tokens.colorIncomplete;
   }

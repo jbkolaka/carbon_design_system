@@ -212,9 +212,9 @@ class CarbonHeadingText extends StatelessWidget {
     }
 
     final typographySizeModifier = CarbonTypographySizeModifier(context);
-    final typographyTokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).typography;
+    final typographyTokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .typography;
 
     final textWidget = Container(
       constraints: BoxConstraints(

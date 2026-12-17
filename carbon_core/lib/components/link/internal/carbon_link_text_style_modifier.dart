@@ -28,7 +28,8 @@ class CarbonLinkTextStyleModifier {
   TextStyle buildLinkTextStyle({required CarbonLinkSize size}) {
     return size == CarbonLinkSize.defaultSize
         ? CarbonTheme.of(context).typographyTokens.typeLabelStrongLarge(context)
-        : CarbonTheme.of(context).typographyTokens.typeLabelStrongMedium(context);
+        : CarbonTheme.of(context).typographyTokens
+              .typeLabelStrongMedium(context);
   }
 
   /// Returns the text color based on link state

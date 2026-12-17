@@ -277,15 +277,25 @@ class _CarbonSelectState<T> extends State<CarbonSelect<T>> {
       child: MouseRegion(
         onEnter: isEnabled ? (_) => setState(() => _isHovered = true) : null,
         onExit: isEnabled ? (_) => setState(() => _isHovered = false) : null,
-        cursor:
-            isEnabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
+        cursor: isEnabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
         child: Focus(
           onFocusChange: (v) => setState(() => _isFocused = v),
           child: GestureDetector(
             onTap: isEnabled ? _toggleMenu : null,
             behavior: HitTestBehavior.opaque,
             child: AnimatedContainer(
-              duration: motion.durationFast01,
+              duration:
+                  (MediaQuery.disableAnimationsOf(context) ||
+                      View.of(context)
+                          .platformDispatcher
+                          .accessibilityFeatures
+                          .reduceMotion)
+                  ? Duration.zero
+                  : motion.durationFast01,
+              curve: motion.motion(
+                motion.EasingName.standard,
+                motion.EasingMode.productive,
+              ),
               height: fieldH,
               decoration: BoxDecoration(
                 color: isVisualDisabled
@@ -315,8 +325,8 @@ class _CarbonSelectState<T> extends State<CarbonSelect<T>> {
                           color: isVisualDisabled
                               ? tokens.colorTextDisabled
                               : (hasValue
-                                  ? tokens.colorText
-                                  : tokens.colorTextPlaceholder),
+                                    ? tokens.colorText
+                                    : tokens.colorTextPlaceholder),
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -353,11 +363,13 @@ class _CarbonSelectState<T> extends State<CarbonSelect<T>> {
     if (!widget.hideLabel && widget.label != null && widget.label!.isNotEmpty) {
       labelWidget = Text(
         widget.label!,
-        style: theme.typographyTokens.typeLabelDefaultSmall(context).copyWith(
-          color: isVisualDisabled
-              ? tokens.colorTextDisabled
-              : colors.textSecondary,
-        ),
+        style: theme.typographyTokens
+            .typeLabelDefaultSmall(context)
+            .copyWith(
+              color: isVisualDisabled
+                  ? tokens.colorTextDisabled
+                  : colors.textSecondary,
+            ),
       );
     }
 

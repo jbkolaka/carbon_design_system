@@ -147,12 +147,12 @@ class CarbonRadioButtonState<T> extends State<CarbonRadioButton<T>> {
       context,
     );
     final radioButtonTickModifier = CarbonControlTickModifier(context);
-    final radioButton = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).radioButton;
-    final controlListItem = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final radioButton = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .radioButton;
+    final controlListItem = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     final l10n = CarbonLocalizations.of(context);
     final isItemEnabled = widget.onChanged != null && !(widget.readOnly);
 

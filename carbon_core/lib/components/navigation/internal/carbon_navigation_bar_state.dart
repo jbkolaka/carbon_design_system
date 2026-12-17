@@ -15,12 +15,7 @@
 library;
 
 /// Enum representing the state of the Navigation Bar control.
-enum CarbonNavigationBarControlState {
-  enabled,
-  hovered,
-  pressed,
-  focused,
-}
+enum CarbonNavigationBarControlState { enabled, hovered, pressed, focused }
 
 /// Determines the current [CarbonNavigationBarControlState] from interaction inputs.
 class CarbonNavigationBarControlStateDeterminer {

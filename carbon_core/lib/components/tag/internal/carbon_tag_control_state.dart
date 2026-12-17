@@ -13,13 +13,7 @@
 library;
 
 /// Enum representing the state of the tag control.
-enum CarbonTagControlState {
-  enabled,
-  hovered,
-  pressed,
-  disabled,
-  focused,
-}
+enum CarbonTagControlState { enabled, hovered, pressed, disabled, focused }
 
 /// A class that determines the state of the CarbonTag
 class CarbonTagControlStateDeterminer {

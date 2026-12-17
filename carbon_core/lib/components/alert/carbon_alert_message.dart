@@ -204,9 +204,9 @@ class _CarbonAlertMessageState extends State<CarbonAlertMessage> {
     final theme = CarbonTheme.of(context);
     final alertMessageStatusModifier = CarbonAlertStatusModifier(context);
     final alertTokens = CarbonTheme.of(context).componentsTokens(context).alert;
-    final alertMessageTokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).alertMessage;
+    final alertMessageTokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .alertMessage;
     final l10n = CarbonLocalizations.of(context);
     // Build the action link widget if provided.
     final actionLink = widget.actionLayout != null
@@ -294,7 +294,8 @@ class _CarbonAlertMessageState extends State<CarbonAlertMessage> {
         actionLink != null &&
         widget.actionLayout != null &&
         widget.actionLayout!.text.isNotEmpty &&
-        widget.actionLayout!.layout == CarbonAlertMessageActionLayoutEnum.bottom;
+        widget.actionLayout!.layout ==
+            CarbonAlertMessageActionLayoutEnum.bottom;
 
     // Assemble the final alert content layout.
     Widget alertContent;
@@ -322,12 +323,10 @@ class _CarbonAlertMessageState extends State<CarbonAlertMessage> {
                         matchTextDirection: true,
                         excludeFromSemantics: true,
                         nonFunctionalIcon,
-                        width: MediaQuery.textScalerOf(
-                          context,
-                        ).scale(alertTokens.sizeAsset),
-                        height: MediaQuery.textScalerOf(
-                          context,
-                        ).scale(alertTokens.sizeAsset),
+                        width: MediaQuery.textScalerOf(context)
+                            .scale(alertTokens.sizeAsset),
+                        height: MediaQuery.textScalerOf(context)
+                            .scale(alertTokens.sizeAsset),
                         fit: BoxFit.contain,
                         colorFilter: widget.status.isTinted
                             ? ColorFilter.mode(
@@ -372,17 +371,14 @@ class _CarbonAlertMessageState extends State<CarbonAlertMessage> {
                           sortKey: const OrdinalSortKey(1.0),
                           container: true,
                           label: widget.status is Warning
-                              ? CarbonLocalizations.of(
-                                  context,
-                                )?.core_common_warning_a11y
+                              ? CarbonLocalizations.of(context)
+                                    ?.core_common_warning_a11y
                               : widget.status is Negative
-                              ? CarbonLocalizations.of(
-                                  context,
-                                )?.core_common_error_a11y
+                              ? CarbonLocalizations.of(context)
+                                    ?.core_common_error_a11y
                               : widget.status is Info
-                              ? CarbonLocalizations.of(
-                                  context,
-                                )?.core_common_info_a11y
+                              ? CarbonLocalizations.of(context)
+                                    ?.core_common_info_a11y
                               : null,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -464,7 +460,9 @@ class _CarbonAlertMessageState extends State<CarbonAlertMessage> {
             ),
             strokeAlign: BorderSide.strokeAlignInside,
           ),
-          borderRadius: CarbonAlertMessageBorderModifier.getBorderRadius(context),
+          borderRadius: CarbonAlertMessageBorderModifier.getBorderRadius(
+            context,
+          ),
           color: alertMessageStatusModifier.getStatusColor(widget.status),
         ),
         child: alertContent,

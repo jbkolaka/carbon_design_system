@@ -109,7 +109,10 @@ class CarbonLinkSizeModifier {
   }
 
   /// Retrieves the block/inline padding ([EdgeInsetsDirectional]) for the Link based on the provided size and density.
-  EdgeInsetsDirectional getPadding(CarbonLinkSize size, CarbonLinkDensity density) {
+  EdgeInsetsDirectional getPadding(
+    CarbonLinkSize size,
+    CarbonLinkDensity density,
+  ) {
     final linkToken = CarbonTheme.of(context).componentsTokens(context).link;
 
     if (density == CarbonLinkDensity.compact) {

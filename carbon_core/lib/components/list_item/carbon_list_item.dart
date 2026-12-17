@@ -74,7 +74,8 @@ class CarbonListItemDefaults {
   static const contentAlignment = CarbonListItemContentAlignment.center;
 
   /// Default navigation indicator (chevron pointing right).
-  static const CarbonListItemIndicator indicator = CarbonListItemIndicatorNext();
+  static const CarbonListItemIndicator indicator =
+      CarbonListItemIndicatorNext();
 }
 
 // ---------------------------------------------------------------------------
@@ -503,7 +504,8 @@ class _CarbonListItemState extends State<CarbonListItem> {
                     // hint instead.
                     hint:
                         widget.onTap != null &&
-                            widget.indicator is CarbonListItemIndicatorExternal &&
+                            widget.indicator
+                                is CarbonListItemIndicatorExternal &&
                             defaultTargetPlatform == TargetPlatform.android
                         ? CarbonLocalizations.of(context)?.core_link_trait_a11y
                         : null,
@@ -542,9 +544,8 @@ class _CarbonListItemState extends State<CarbonListItem> {
                             // The focus ring is drawn around the complete navigation
                             // target as required by the Carbon spec.
                             decoration: BoxDecoration(
-                              color: CarbonListItemBackgroundModifier(
-                                context,
-                              ).getBackgroundColor(state, decoration),
+                              color: CarbonListItemBackgroundModifier(context)
+                                  .getBackgroundColor(state, decoration),
                               border: _resolveBorder(
                                 colorScheme: colorScheme,
                                 tokens: tokens,
@@ -695,9 +696,9 @@ class _CarbonListItemState extends State<CarbonListItem> {
     bool showPreviousIndicator,
     bool showNextIndicator,
   ) {
-    final tokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     return Row(
       crossAxisAlignment: _rowCrossAxisAlignment(),
       children: [
@@ -875,7 +876,8 @@ class _CarbonListItemState extends State<CarbonListItem> {
     }
 
     final radius = widget.card
-        ? switch (CarbonThemeConfigModel.of(context)?.cardItem?.rounded ?? true) {
+        ? switch (CarbonThemeConfigModel.of(context)?.cardItem?.rounded ??
+              true) {
             true => tokens.borderRadiusRounded,
             false => tokens.borderRadiusDefault,
           }
@@ -890,9 +892,10 @@ class _CarbonListItemState extends State<CarbonListItem> {
   /// Shared by the leading and trailing Content variants; typed slots
   /// (icon, image, flag, avatar…) keep their own token-based sizing.
   static Widget _buildContentSlot(BuildContext context, Widget content) {
-    final maxSize = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem.sizeMaxSizeLeadingTrailingSlot;
+    final maxSize = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem
+        .sizeMaxSizeLeadingTrailingSlot;
     return ConstrainedBox(
       constraints: BoxConstraints(maxWidth: maxSize, maxHeight: maxSize),
       child: content,
@@ -1129,9 +1132,9 @@ class _CarbonListItemState extends State<CarbonListItem> {
     required CarbonListItemContentAlignment contentAlignment,
     required CarbonListItemSize size,
   }) {
-    final tokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     final typography = CarbonTheme.of(context).typographyTokens;
     final foreground = CarbonListItemForegroundModifier(context);
     final contentColor = foreground.contentColor(enable);
@@ -1165,7 +1168,10 @@ class _CarbonListItemState extends State<CarbonListItem> {
             .typeLabelStrongLarge(context)
             .copyWith(color: contentColor),
       ),
-      CarbonListItemTrailingLabelAndExtraLabel(:final text, :final extraLabel) =>
+      CarbonListItemTrailingLabelAndExtraLabel(
+        :final text,
+        :final extraLabel,
+      ) =>
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.end,
@@ -1308,9 +1314,9 @@ class _CarbonListItemState extends State<CarbonListItem> {
     Color mutedColor,
     CarbonListItemControlState state,
   ) {
-    final tokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     final topPadding =
         widget.contentAlignment == CarbonListItemContentAlignment.top
         ? switch (widget.size) {

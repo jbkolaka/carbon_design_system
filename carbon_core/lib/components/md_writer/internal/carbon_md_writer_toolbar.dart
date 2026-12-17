@@ -71,7 +71,10 @@ class CarbonMdWriterToolbar extends StatelessWidget {
             mainAxisSize: roomy ? MainAxisSize.max : MainAxisSize.min,
             children: [
               if (inEditor) ..._formatButtons(context),
-              if (roomy) const Spacer() else SizedBox(width: space.fixedThreeExtraLarge),
+              if (roomy)
+                const Spacer()
+              else
+                SizedBox(width: space.fixedThreeExtraLarge),
               _viewToggleButton(context),
             ],
           );

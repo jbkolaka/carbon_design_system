@@ -22,15 +22,23 @@ class CarbonChipControlTextColorModifier {
   CarbonChipControlTextColorModifier(this.context);
 
   /// Returns the text color based on chip state and selection
-  Color? getTextColor(CarbonChipControlState state, bool isHighContrast, [bool isSelected = false]) {
+  Color? getTextColor(
+    CarbonChipControlState state,
+    bool isHighContrast, [
+    bool isSelected = false,
+  ]) {
     final chipToken = CarbonTheme.of(context).componentsTokens(context).chip;
-    final highContrastColor = CarbonTheme.of(context).colorScheme(context).contentDefault;
+    final highContrastColor = CarbonTheme.of(context)
+        .colorScheme(context)
+        .contentDefault;
 
     if (isSelected) {
       switch (state) {
         case CarbonChipControlState.enabled:
-        // In order to reach the a11y AAA level, the text of selected chip is black
-          return isHighContrast? highContrastColor : chipToken.colorContentSelectedEnabled;
+          // In order to reach the a11y AAA level, the text of selected chip is black
+          return isHighContrast
+              ? highContrastColor
+              : chipToken.colorContentSelectedEnabled;
         case CarbonChipControlState.disabled:
           return chipToken.colorContentSelectedDisabled;
         case CarbonChipControlState.hovered:
@@ -43,8 +51,10 @@ class CarbonChipControlTextColorModifier {
     } else {
       switch (state) {
         case CarbonChipControlState.enabled:
-        // In order to reach the a11y AAA level, the text of chip is black
-          return isHighContrast ? highContrastColor : chipToken.colorContentUnselectedEnabled;
+          // In order to reach the a11y AAA level, the text of chip is black
+          return isHighContrast
+              ? highContrastColor
+              : chipToken.colorContentUnselectedEnabled;
         case CarbonChipControlState.disabled:
           return chipToken.colorContentUnselectedDisabled;
         case CarbonChipControlState.hovered:

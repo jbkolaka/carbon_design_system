@@ -119,13 +119,23 @@ class CarbonTabBar extends StatefulWidget {
   State<CarbonTabBar> createState() => _CarbonTabBarState();
 }
 
-class _CarbonTabBarState extends State<CarbonTabBar> with TickerProviderStateMixin {
+class _CarbonTabBarState extends State<CarbonTabBar>
+    with TickerProviderStateMixin {
   // TickerProviderStateMixin for multiple controllers
 
   int _selectedIndex = 0;
+  bool _reduceMotion = false;
 
   /// One AnimationController per tab, managed by the parent to survive rebuilds.
   late List<AnimationController> _indicatorControllers;
+
+  bool _shouldDisableAnimations() {
+    if (MediaQuery.disableAnimationsOf(context)) return true;
+    return View.of(context)
+        .platformDispatcher
+        .accessibilityFeatures
+        .reduceMotion;
+  }
 
   @override
   void initState() {
@@ -143,6 +153,19 @@ class _CarbonTabBarState extends State<CarbonTabBar> with TickerProviderStateMix
             : 0.0, // No animation on first render
       ),
     );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final reduceMotion = _shouldDisableAnimations();
+    if (reduceMotion == _reduceMotion) return;
+    _reduceMotion = reduceMotion;
+    if (_reduceMotion) {
+      for (var i = 0; i < _indicatorControllers.length; i++) {
+        _indicatorControllers[i].value = i == _selectedIndex ? 1.0 : 0.0;
+      }
+    }
   }
 
   /// Updates the selected index if [currentIndex] changes.
@@ -179,18 +202,33 @@ class _CarbonTabBarState extends State<CarbonTabBar> with TickerProviderStateMix
   void _animateToIndex(int newIndex) {
     if (newIndex == _selectedIndex) return;
 
+    if (_reduceMotion) {
+      _indicatorControllers[_selectedIndex].value = 0.0;
+      _indicatorControllers[newIndex].value = 1.0;
+      setState(() {
+        _selectedIndex = newIndex;
+      });
+      return;
+    }
+
     // Animate out the previously selected tab
     _indicatorControllers[_selectedIndex].animateTo(
       0.0,
       duration: motion.durationModerate02,
-      curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+      curve: motion.motion(
+        motion.EasingName.standard,
+        motion.EasingMode.productive,
+      ),
     );
 
     // Animate in the newly selected tab
     _indicatorControllers[newIndex].animateTo(
       1.0,
       duration: motion.durationModerate02,
-      curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+      curve: motion.motion(
+        motion.EasingName.standard,
+        motion.EasingMode.productive,
+      ),
     );
 
     setState(() {
@@ -262,16 +300,19 @@ class _CarbonTabBarState extends State<CarbonTabBar> with TickerProviderStateMix
     // Cap text scale at 160 % to prevent icon / label / badge overlap at very
     // large accessibility text sizes on iOS.
     return MediaQuery(
-      data: MediaQuery.of(
-        context,
-      ).copyWith(textScaler: clampNavBarTextScaler(context)),
+      data: MediaQuery.of(context)
+          .copyWith(textScaler: clampNavBarTextScaler(context)),
       child: CupertinoTheme(
         data: existingCupertinoTheme.copyWith(
           textTheme: existingCupertinoTheme.textTheme.copyWith(
-            tabLabelTextStyle: TextStyle(
-              overflow: TextOverflow.ellipsis,
-              fontFamily: CarbonTheme.of(context).fontFamily,
-            ).copyWith(fontSize: DimensionRawTokens.dimensionOutOfSystem250, fontWeight: FontWeight.w500),
+            tabLabelTextStyle:
+                TextStyle(
+                  overflow: TextOverflow.ellipsis,
+                  fontFamily: CarbonTheme.of(context).fontFamily,
+                ).copyWith(
+                  fontSize: DimensionRawTokens.dimensionOutOfSystem250,
+                  fontWeight: FontWeight.w600,
+                ),
           ),
         ),
         child: ClipRect(

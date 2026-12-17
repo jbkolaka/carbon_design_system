@@ -47,7 +47,8 @@ class CarbonListItemBackgroundModifier {
 
     return switch (state) {
       // Persistent background uses the same base fill for enabled and disabled.
-      CarbonListItemControlState.enabled || CarbonListItemControlState.disabled =>
+      CarbonListItemControlState.enabled ||
+      CarbonListItemControlState.disabled =>
         isBackground
             ? colorScheme.actionSupportEnabled
             : ColorRawTokens.transparent,

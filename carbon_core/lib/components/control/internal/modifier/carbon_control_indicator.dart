@@ -37,14 +37,16 @@ class CarbonControlIndicatorModifier {
     if (type != CarbonControlItemType.switchButton &&
         type == CarbonControlItemType.radio) {
       // Return the size of the radio button indicator
-      return CarbonTheme.of(
-        context,
-      ).componentsTokens(context).controlListItem.sizeControlIndicator;
+      return CarbonTheme.of(context)
+          .componentsTokens(context)
+          .controlListItem
+          .sizeControlIndicator;
     } else {
       // Return the size of the checkbox indicator
-      return CarbonTheme.of(
-        context,
-      ).componentsTokens(context).controlListItem.sizeControlIndicator;
+      return CarbonTheme.of(context)
+          .componentsTokens(context)
+          .controlListItem
+          .sizeControlIndicator;
     }
   }
 }

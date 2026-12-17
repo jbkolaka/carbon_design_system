@@ -24,8 +24,9 @@ class CarbonStructuredListStyleModifier {
     required bool hovered,
     required bool disabled,
   }) {
-    final tokens =
-        CarbonTheme.of(context).componentsTokens(context).structuredList;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .structuredList;
     if (disabled) return tokens.colorBg;
     if (selected) return tokens.colorRowSelectedBg;
     if (hovered) return tokens.colorRowHoverBg;
@@ -39,8 +40,9 @@ class CarbonStructuredListStyleModifier {
     required bool isFirst,
     required bool isLast,
   }) {
-    final tokens =
-        CarbonTheme.of(context).componentsTokens(context).structuredList;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .structuredList;
     final vertical = isCondensed
         ? tokens.spacePaddingCondensedBlock
         : tokens.spacePaddingStandardBlock;

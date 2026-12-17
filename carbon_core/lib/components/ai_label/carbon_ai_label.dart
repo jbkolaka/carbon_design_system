@@ -115,13 +115,14 @@ class _CarbonAiLabelState extends State<CarbonAiLabel> {
                     SizedBox(width: tokens.spaceColumnGap),
                     Text(
                       widget.label,
-                      style: TextStyle(
-                        color: contentColor,
-                        fontSize: CarbonAiLabelStyleModifier.getFontSize(
-                          widget.size,
-                        ),
-                        fontWeight: FontWeight.w600,
-                      ),
+                      style: theme.typographyTokens
+                          .typeLabelStrongMedium(context)
+                          .copyWith(
+                            color: contentColor,
+                            fontSize: CarbonAiLabelStyleModifier.getFontSize(
+                              widget.size,
+                            ),
+                          ),
                     ),
                   ],
                 ),
@@ -130,8 +131,18 @@ class _CarbonAiLabelState extends State<CarbonAiLabel> {
           ),
           if (widget.content != null || widget.actions != null)
             AnimatedSize(
-              duration: motion.durationModerate01,
-              curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+              duration:
+                  (MediaQuery.disableAnimationsOf(context) ||
+                      View.of(context)
+                          .platformDispatcher
+                          .accessibilityFeatures
+                          .reduceMotion)
+                  ? Duration.zero
+                  : motion.durationModerate01,
+              curve: motion.motion(
+                motion.EasingName.entrance,
+                motion.EasingMode.productive,
+              ),
               alignment: Alignment.topLeft,
               child: _isOpen
                   ? Container(
@@ -163,8 +174,7 @@ class _CarbonAiLabelState extends State<CarbonAiLabel> {
                               SizedBox(height: tokens.spaceRowGap),
                             widget.actions!,
                           ],
-                          if (widget.isReverted &&
-                              widget.onRevert != null) ...[
+                          if (widget.isReverted && widget.onRevert != null) ...[
                             SizedBox(height: tokens.spaceRowGap),
                             TextButton(
                               onPressed: widget.onRevert,

@@ -189,11 +189,7 @@ class _CarbonTreeViewState extends State<CarbonTreeView> {
     return tree;
   }
 
-  Widget _buildNode(
-    BuildContext context,
-    CarbonTreeViewNode node,
-    int depth,
-  ) {
+  Widget _buildNode(BuildContext context, CarbonTreeViewNode node, int depth) {
     final theme = CarbonTheme.of(context);
     final tokens = theme.componentsTokens(context).treeView;
     final hasChildren = node.children.isNotEmpty;
@@ -234,16 +230,19 @@ class _CarbonTreeViewState extends State<CarbonTreeView> {
         child: Text(
           node.label,
           overflow: TextOverflow.ellipsis,
-          style: theme.typographyTokens.typeBodyDefaultMedium(context).copyWith(
-            color: node.disabled ? tokens.colorTextDisabled : tokens.colorText,
-            fontWeight: active ? FontWeight.w600 : FontWeight.w400,
-          ),
+          style: theme.typographyTokens
+              .typeBodyDefaultMedium(context)
+              .copyWith(
+                color: node.disabled
+                    ? tokens.colorTextDisabled
+                    : tokens.colorText,
+              ),
         ),
       ),
       if (node.actions.isNotEmpty)
         SizedBox(
-          width: tokens.spaceIconGap +
-              node.actions.length * tokens.sizeDisclosure,
+          width:
+              tokens.spaceIconGap + node.actions.length * tokens.sizeDisclosure,
           height: rowHeight,
           child: (!widget.showActionsOnHover || hovered)
               ? Row(
@@ -284,14 +283,19 @@ class _CarbonTreeViewState extends State<CarbonTreeView> {
                   _activate(node);
                 },
           child: Container(
-            height: rowHeight,
-            padding: EdgeInsets.symmetric(
-              horizontal: tokens.spaceRowPaddingInline,
+            constraints: BoxConstraints(minHeight: rowHeight),
+            padding: EdgeInsets.only(
+              left: tokens.spaceRowPaddingInline,
+              right: tokens.spaceRowPaddingInline,
+              top: theme.spaceScheme(context).paddingBlockTwoExtraSmall,
+              bottom: theme.spaceScheme(context).paddingBlockTwoExtraSmall,
             ),
             decoration: BoxDecoration(
               color: active || selected
                   ? tokens.colorRowSelectedBg
-                  : (hovered ? tokens.colorRowHoverBg : ColorRawTokens.transparent),
+                  : (hovered
+                        ? tokens.colorRowHoverBg
+                        : ColorRawTokens.transparent),
             ),
             child: Row(children: rowChildren),
           ),
@@ -362,13 +366,15 @@ class _CarbonTreeViewState extends State<CarbonTreeView> {
               width: 16,
               height: 16,
               decoration: BoxDecoration(
-                color: checked ? colors.actionEnabled : ColorRawTokens.transparent,
+                color: checked
+                    ? colors.actionEnabled
+                    : ColorRawTokens.transparent,
                 border: Border.all(
                   color: node.disabled
                       ? colors.borderMuted
                       : (checked
-                          ? colors.actionEnabled
-                          : colors.borderStrong01),
+                            ? colors.actionEnabled
+                            : colors.borderStrong01),
                 ),
               ),
               child: checked
@@ -507,7 +513,8 @@ class _CarbonTreeViewState extends State<CarbonTreeView> {
   }
 
   void _toggleSelected(CarbonTreeViewNode node) {
-    if (node.disabled || widget.selectionMode == CarbonTreeViewSelectionMode.none) {
+    if (node.disabled ||
+        widget.selectionMode == CarbonTreeViewSelectionMode.none) {
       return;
     }
     final next = Set<String>.of(_selectedIds);

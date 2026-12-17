@@ -67,7 +67,7 @@ class CarbonPopover extends StatefulWidget {
   final Widget? trigger;
   final Widget? content;
   final Widget Function(BuildContext context, VoidCallback toggle, bool isOpen)?
-      triggerBuilder;
+  triggerBuilder;
 
   @override
   State<CarbonPopover> createState() => _CarbonPopoverState();
@@ -349,11 +349,7 @@ class _CarbonPopoverState extends State<CarbonPopover> {
 
 /// Standard content container wrapper for [CarbonPopover] bodies.
 class CarbonPopoverContent extends StatelessWidget {
-  const CarbonPopoverContent({
-    super.key,
-    required this.child,
-    this.padding,
-  });
+  const CarbonPopoverContent({super.key, required this.child, this.padding});
 
   final Widget child;
   final EdgeInsetsGeometry? padding;

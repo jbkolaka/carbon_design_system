@@ -41,9 +41,7 @@ class CarbonLoadingStyleModifier {
 
   static Color getTrackColor(BuildContext context, {required bool small}) {
     final tokens = CarbonTheme.of(context).componentsTokens(context).loading;
-    return small
-        ? tokens.colorTrack
-        : ColorRawTokens.transparent;
+    return small ? tokens.colorTrack : ColorRawTokens.transparent;
   }
 
   static Color getOverlayColor(BuildContext context) {

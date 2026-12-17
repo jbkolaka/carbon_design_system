@@ -30,15 +30,17 @@ class CarbonListItemIconModifier {
   CarbonListItemIconModifier(this.context);
 
   /// Returns the icon color for a given [CarbonIconStatus] from the provided [colorScheme].
-  Color _statusIconColor(CarbonIconStatus status, CarbonColorScheme colorScheme) =>
-      switch (status) {
-        Neutral() => colorScheme.contentDefault,
-        Accent() => colorScheme.contentStatusAccent,
-        Positive() => colorScheme.contentStatusPositive,
-        Info() => colorScheme.contentStatusInfo,
-        Warning() => colorScheme.contentDefault,
-        Negative() => colorScheme.contentStatusNegative,
-      };
+  Color _statusIconColor(
+    CarbonIconStatus status,
+    CarbonColorScheme colorScheme,
+  ) => switch (status) {
+    Neutral() => colorScheme.contentDefault,
+    Accent() => colorScheme.contentStatusAccent,
+    Positive() => colorScheme.contentStatusPositive,
+    Info() => colorScheme.contentStatusInfo,
+    Warning() => colorScheme.contentDefault,
+    Negative() => colorScheme.contentStatusNegative,
+  };
 
   /// Returns the fixed icon asset path for the given status.
   /// Returns `null` for [Neutral] and [Accent] where the icon is user-defined.
@@ -83,9 +85,8 @@ class CarbonListItemIconModifier {
         ? _statusIconColor(status, colorScheme)
         : colorScheme.contentDisabled;
 
-    final double scaledSize = MediaQuery.textScalerOf(
-      context,
-    ).scale(size.value(context));
+    final double scaledSize = MediaQuery.textScalerOf(context)
+        .scale(size.value(context));
 
     if (status is Warning && enable) {
       return Stack(

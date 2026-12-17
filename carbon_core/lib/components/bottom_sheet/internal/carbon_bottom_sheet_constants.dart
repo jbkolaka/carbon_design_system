@@ -38,7 +38,10 @@ class CarbonBottomSheetConstants {
   static final Duration animationDuration = motion.durationModerate02;
 
   /// Animation curve for bottom sheet size changes.
-  static final Curve animationCurve = motion.motion(motion.EasingName.standard, motion.EasingMode.productive);
+  static final Curve animationCurve = motion.motion(
+    motion.EasingName.standard,
+    motion.EasingMode.productive,
+  );
 
   /// Maximum fraction of available body height for the expanded standard sheet.
   static const double maxExpandedFraction = 0.85;

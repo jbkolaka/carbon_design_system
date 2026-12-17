@@ -52,9 +52,10 @@ class _CarbonResizeHandleState extends State<CarbonResizeHandle> {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = CarbonTheme.of(context).componentsTokens(context).resizeHandle;
-    final lineColor =
-        _hovering ? tokens.colorHandleActive : tokens.colorHandle;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .resizeHandle;
+    final lineColor = _hovering ? tokens.colorHandleActive : tokens.colorHandle;
 
     return Semantics(
       label: widget.semanticsLabel,

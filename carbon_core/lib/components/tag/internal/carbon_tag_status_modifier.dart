@@ -54,7 +54,10 @@ class CarbonTagStatusModifier {
   }
 
   /// Returns the background color for the **neutral** status.
-  Color _getNeutralStatusColor(bool isEmphasized, CarbonColorScheme colorTheme) {
+  Color _getNeutralStatusColor(
+    bool isEmphasized,
+    CarbonColorScheme colorTheme,
+  ) {
     return isEmphasized
         ? colorTheme.surfaceInverseHigh
         : colorTheme.surfaceSecondary;
@@ -68,7 +71,10 @@ class CarbonTagStatusModifier {
   }
 
   /// Returns the background color for the **positive** status.
-  Color _getPositiveStatusColor(bool isEmphasized, CarbonColorScheme colorTheme) {
+  Color _getPositiveStatusColor(
+    bool isEmphasized,
+    CarbonColorScheme colorTheme,
+  ) {
     return isEmphasized
         ? colorTheme.surfaceStatusPositiveEmphasized
         : colorTheme.surfaceStatusPositiveMuted;
@@ -82,14 +88,20 @@ class CarbonTagStatusModifier {
   }
 
   /// Returns the background color for the **warning** status.
-  Color _getWarningStatusColor(bool isEmphasized, CarbonColorScheme colorTheme) {
+  Color _getWarningStatusColor(
+    bool isEmphasized,
+    CarbonColorScheme colorTheme,
+  ) {
     return isEmphasized
         ? colorTheme.surfaceStatusWarningEmphasized
         : colorTheme.surfaceStatusWarningMuted;
   }
 
   /// Returns the background color for the **negative** status.
-  Color _getNegativeStatusColor(bool isEmphasized, CarbonColorScheme colorTheme) {
+  Color _getNegativeStatusColor(
+    bool isEmphasized,
+    CarbonColorScheme colorTheme,
+  ) {
     return isEmphasized
         ? colorTheme.surfaceStatusNegativeEmphasized
         : colorTheme.surfaceStatusNegativeMuted;

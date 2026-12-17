@@ -31,7 +31,7 @@ class CarbonDataTableColumn {
   final bool sortable;
   final double? width;
   final Widget Function(BuildContext context, Object? value, int rowIndex)?
-      cellBuilder;
+  cellBuilder;
 }
 
 /// Carbon-styled, theme-aware data table with optional sortable columns.
@@ -109,7 +109,8 @@ class _CarbonDataTableState extends State<CarbonDataTable> {
                   .copyWith(color: tokens.colorText),
             ),
           if (widget.description case final description?) ...[
-            if (widget.title != null) SizedBox(height: space.fixedTwoExtraSmall),
+            if (widget.title != null)
+              SizedBox(height: space.fixedTwoExtraSmall),
             Text(
               description,
               style: theme.typographyTokens
@@ -122,10 +123,7 @@ class _CarbonDataTableState extends State<CarbonDataTable> {
     );
   }
 
-  Widget _buildTable(
-    BuildContext context,
-    List<Map<String, Object?>> rows,
-  ) {
+  Widget _buildTable(BuildContext context, List<Map<String, Object?>> rows) {
     final theme = CarbonTheme.of(context);
     final tokens = theme.componentsTokens(context).dataTable;
 
@@ -189,7 +187,9 @@ class _CarbonDataTableState extends State<CarbonDataTable> {
       hoverColor: tokens.colorRowHoverBg,
       child: Container(
         constraints: BoxConstraints(minHeight: tokens.sizeHeaderHeight),
-        padding: EdgeInsets.symmetric(horizontal: tokens.spaceCellPaddingInline),
+        padding: EdgeInsets.symmetric(
+          horizontal: tokens.spaceCellPaddingInline,
+        ),
         alignment: Alignment.centerLeft,
         child: Row(
           children: [

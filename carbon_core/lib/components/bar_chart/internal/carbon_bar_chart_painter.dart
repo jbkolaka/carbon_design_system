@@ -19,7 +19,6 @@ import 'package:carbon_core/components/bar_chart/carbon_bar_chart.dart';
 import 'package:carbon_core/components/utilities/chart_utils.dart';
 import 'package:carbon_theme_contract/theme/scheme/color/carbon_color_scheme.dart';
 import 'package:carbon_theme_contract/theme/tokens/components/carbon_chart_tokens.dart';
-import 'package:carbon_global_raw_tokens/dimension_raw_tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Layout constants for [CarbonBarChart].
@@ -174,7 +173,8 @@ List<CarbonBoundBar> computeBars({
 
   if (isVertical) {
     final slotWidth = chartRect.width / categories.length;
-    final groupWidth = slotWidth * (1.0 - CarbonBarChartLayout.groupPaddingRatio);
+    final groupWidth =
+        slotWidth * (1.0 - CarbonBarChartLayout.groupPaddingRatio);
     final baselineY =
         chartRect.bottom -
         ((0 - bounds.minVal) / (bounds.maxVal - bounds.minVal)) *
@@ -228,7 +228,9 @@ List<CarbonBoundBar> computeBars({
             currentNegativeY += valHeight;
           }
 
-          bars.add(CarbonBoundBar(rect: rect, color: color, series: s, item: item));
+          bars.add(
+            CarbonBoundBar(rect: rect, color: color, series: s, item: item),
+          );
         }
       } else {
         final barCount = visibleSeries.length;
@@ -261,7 +263,9 @@ List<CarbonBoundBar> computeBars({
             math.max(baselineY, valY),
           );
 
-          bars.add(CarbonBoundBar(rect: rect, color: color, series: s, item: item));
+          bars.add(
+            CarbonBoundBar(rect: rect, color: color, series: s, item: item),
+          );
         }
       }
     }
@@ -322,7 +326,9 @@ List<CarbonBoundBar> computeBars({
             currentNegativeX -= valWidth;
           }
 
-          bars.add(CarbonBoundBar(rect: rect, color: color, series: s, item: item));
+          bars.add(
+            CarbonBoundBar(rect: rect, color: color, series: s, item: item),
+          );
         }
       } else {
         final barCount = visibleSeries.length;
@@ -355,7 +361,9 @@ List<CarbonBoundBar> computeBars({
             barTop + barHeight,
           );
 
-          bars.add(CarbonBoundBar(rect: rect, color: color, series: s, item: item));
+          bars.add(
+            CarbonBoundBar(rect: rect, color: color, series: s, item: item),
+          );
         }
       }
     }
@@ -524,9 +532,9 @@ class CarbonBarChartPainter extends CustomPainter {
 
     const gridCount = CarbonBarChartLayout.gridLineCount;
     final labelStyle = TextStyle(
+      fontSize: 12,
       color: chartTokens.colorLabel,
-      fontSize: DimensionRawTokens.dimension150 - DimensionRawTokens.dimensionOutOfSystem25,
-      fontWeight: FontWeight.w400,
+      fontFamily: 'IBM Plex Sans',
     );
 
     if (isVertical) {
@@ -535,7 +543,10 @@ class CarbonBarChartPainter extends CustomPainter {
         final yPos = chartRect.bottom - (t * chartRect.height);
         final val = bounds.minVal + (t * (bounds.maxVal - bounds.minVal));
         final tp = TextPainter(
-          text: TextSpan(text: CarbonChartUtils.formatValue(val), style: labelStyle),
+          text: TextSpan(
+            text: CarbonChartUtils.formatValue(val),
+            style: labelStyle,
+          ),
           textDirection: TextDirection.ltr,
           textAlign: TextAlign.right,
         )..layout();
@@ -553,10 +564,7 @@ class CarbonBarChartPainter extends CustomPainter {
           textDirection: TextDirection.ltr,
           textAlign: TextAlign.center,
         )..layout();
-        tp.paint(
-          canvas,
-          Offset(xPos - (tp.width / 2), chartRect.bottom + 6),
-        );
+        tp.paint(canvas, Offset(xPos - (tp.width / 2), chartRect.bottom + 6));
       }
     } else {
       for (int i = 0; i <= gridCount; i++) {
@@ -564,14 +572,14 @@ class CarbonBarChartPainter extends CustomPainter {
         final xPos = chartRect.left + (t * chartRect.width);
         final val = bounds.minVal + (t * (bounds.maxVal - bounds.minVal));
         final tp = TextPainter(
-          text: TextSpan(text: CarbonChartUtils.formatValue(val), style: labelStyle),
+          text: TextSpan(
+            text: CarbonChartUtils.formatValue(val),
+            style: labelStyle,
+          ),
           textDirection: TextDirection.ltr,
           textAlign: TextAlign.center,
         )..layout();
-        tp.paint(
-          canvas,
-          Offset(xPos - (tp.width / 2), chartRect.bottom + 6),
-        );
+        tp.paint(canvas, Offset(xPos - (tp.width / 2), chartRect.bottom + 6));
       }
 
       final slotHeight = chartRect.height / categories.length;

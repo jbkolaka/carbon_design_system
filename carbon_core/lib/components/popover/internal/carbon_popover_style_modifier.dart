@@ -152,8 +152,8 @@ class CarbonPopoverCaretPainter extends CustomPainter {
         final centerX = align == CarbonPopoverAlignment.bottomStart
             ? w
             : (align == CarbonPopoverAlignment.bottomEnd
-                ? size.width - w
-                : size.width / 2);
+                  ? size.width - w
+                  : size.width / 2);
         path
           ..moveTo(centerX - w / 2, 0)
           ..lineTo(centerX, -h)
@@ -165,8 +165,8 @@ class CarbonPopoverCaretPainter extends CustomPainter {
         final centerX = align == CarbonPopoverAlignment.topStart
             ? w
             : (align == CarbonPopoverAlignment.topEnd
-                ? size.width - w
-                : size.width / 2);
+                  ? size.width - w
+                  : size.width / 2);
         path
           ..moveTo(centerX - w / 2, size.height)
           ..lineTo(centerX, size.height + h)
@@ -178,8 +178,8 @@ class CarbonPopoverCaretPainter extends CustomPainter {
         final centerY = align == CarbonPopoverAlignment.rightStart
             ? w
             : (align == CarbonPopoverAlignment.rightEnd
-                ? size.height - w
-                : size.height / 2);
+                  ? size.height - w
+                  : size.height / 2);
         path
           ..moveTo(0, centerY - w / 2)
           ..lineTo(-h, centerY)
@@ -191,8 +191,8 @@ class CarbonPopoverCaretPainter extends CustomPainter {
         final centerY = align == CarbonPopoverAlignment.leftStart
             ? w
             : (align == CarbonPopoverAlignment.leftEnd
-                ? size.height - w
-                : size.height / 2);
+                  ? size.height - w
+                  : size.height / 2);
         path
           ..moveTo(size.width, centerY - w / 2)
           ..lineTo(size.width + h, centerY)

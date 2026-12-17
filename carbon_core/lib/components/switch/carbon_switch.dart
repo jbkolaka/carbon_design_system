@@ -134,9 +134,9 @@ class _CarbonSwitchState extends State<CarbonSwitch> {
     );
     final switchState = switchStateDeterminer.determineControlState();
     final switchTickModifier = CarbonControlTickModifier(context);
-    final switchButton = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).switchButton;
+    final switchButton = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .switchButton;
 
     return MergeSemantics(
       child: Semantics(
@@ -232,28 +232,35 @@ class _CarbonSwitchState extends State<CarbonSwitch> {
     bool isHovered,
     bool isHighContrast,
   ) {
-    final switchButton = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).switchButton;
+    final switchButton = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .switchButton;
     final animationDuration = motion.durationModerate01;
-    const customCurve = Cubic(0.2, 0.0, 0.0, 1.0);
+    final curve = motion.motion(
+      motion.EasingName.standard,
+      motion.EasingMode.productive,
+    );
+    final reduceMotion =
+        MediaQuery.disableAnimationsOf(context) ||
+        View.of(context).platformDispatcher.accessibilityFeatures.reduceMotion;
+    final duration = reduceMotion ? Duration.zero : animationDuration;
     final switchTickModifier = CarbonControlTickModifier(context);
 
     return AnimatedContainer(
-      duration: animationDuration,
-      curve: customCurve,
+      duration: duration,
+      curve: curve,
       width: switchButton.sizeWidthTrack,
       height: switchButton.sizeHeightTrack,
       padding: widget.value
           ? EdgeInsets.all(switchButton.spacePaddingInlineSelected)
           : EdgeInsets.all(switchButton.spacePaddingInlineUnselected),
       child: AnimatedAlign(
-        duration: animationDuration,
-        curve: customCurve,
+        duration: duration,
+        curve: curve,
         alignment: widget.value ? Alignment.centerRight : Alignment.centerLeft,
         child: AnimatedContainer(
-          duration: animationDuration,
-          curve: customCurve,
+          duration: duration,
+          curve: curve,
           width: _getCursorSize(switchButton, isPressed, isHovered).width,
           height: _getCursorSize(switchButton, isPressed, isHovered).height,
           decoration: BoxDecoration(
@@ -267,7 +274,10 @@ class _CarbonSwitchState extends State<CarbonSwitch> {
                     .colorScheme(context)
                     .alwaysBlack
                     .withAlpha((OpacityRawTokens.opacity300 * 255).round()),
-                offset: Offset(DimensionRawTokens.dimension0, DimensionRawTokens.dimensionOutOfSystem25),
+                offset: Offset(
+                  DimensionRawTokens.dimension0,
+                  DimensionRawTokens.dimensionOutOfSystem25,
+                ),
                 blurRadius: DimensionRawTokens.dimensionOutOfSystem50,
                 spreadRadius: 0,
               ),

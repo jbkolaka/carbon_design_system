@@ -70,8 +70,18 @@ class _CarbonOverflowMenuItemState extends State<CarbonOverflowMenuItem> {
         onTapUp: (_) => setState(() => _focused = false),
         onTapCancel: () => setState(() => _focused = false),
         child: AnimatedContainer(
-          curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
-          duration: CarbonOverflowMenuStyleModifier.animationDuration,
+          curve: motion.motion(
+            motion.EasingName.standard,
+            motion.EasingMode.productive,
+          ),
+          duration:
+              (MediaQuery.disableAnimationsOf(context) ||
+                  View.of(context)
+                      .platformDispatcher
+                      .accessibilityFeatures
+                      .reduceMotion)
+              ? Duration.zero
+              : CarbonOverflowMenuStyleModifier.animationDuration,
           height: dimensions.height,
           width: dimensions.width,
           alignment: Alignment.centerLeft,
@@ -89,11 +99,9 @@ class _CarbonOverflowMenuItemState extends State<CarbonOverflowMenuItem> {
             ),
           ),
           child: DefaultTextStyle.merge(
-            style: CarbonTheme.of(
-              context,
-            ).typographyTokens.typeBodyDefaultMedium(context).copyWith(
-              color: fgColor,
-            ),
+            style: CarbonTheme.of(context).typographyTokens
+                .typeBodyDefaultMedium(context)
+                .copyWith(color: fgColor),
             child: widget.child,
           ),
         ),

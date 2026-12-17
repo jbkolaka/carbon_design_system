@@ -338,9 +338,13 @@ class _CarbonPinCodeInputState extends State<CarbonPinCodeInput>
   /// Triggered by a long-press on the cell row.
   Future<void> _pasteFromClipboard() async {
     try {
-      final data = await Clipboard.getData(
-        Clipboard.kTextPlain,
-      ).timeout(motion.durationSlow02 + motion.durationSlow02 + motion.durationSlow02 - motion.durationFast02, onTimeout: () => null);
+      final data = await Clipboard.getData(Clipboard.kTextPlain).timeout(
+        motion.durationSlow02 +
+            motion.durationSlow02 +
+            motion.durationSlow02 -
+            motion.durationFast02,
+        onTimeout: () => null,
+      );
       if (!mounted) return;
       final text = data?.text;
       if (text == null || text.isEmpty) return;
@@ -429,12 +433,12 @@ class _CarbonPinCodeInputState extends State<CarbonPinCodeInput>
     // so they must also respond to the shared skeleton state.
     final isSkeletonVisible =
         widget.skeleton || CarbonSkeletonProvider.isEnabledOf(context);
-    final pinCodeToken = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).pinCodeInput;
-    final textInputToken = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).textInput;
+    final pinCodeToken = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .pinCodeInput;
+    final textInputToken = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .textInput;
     final theme = CarbonTheme.of(context);
     final digitsCount = widget.length.digits;
     final isError =

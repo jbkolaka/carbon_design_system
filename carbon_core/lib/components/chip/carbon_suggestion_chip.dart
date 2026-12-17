@@ -224,9 +224,8 @@ class _CarbonSuggestionChipState extends State<CarbonSuggestionChip> {
     final chipBorderModifier = CarbonChipControlBorderModifier(context);
     final chipTextColorModifier = CarbonChipControlTextColorModifier(context);
     final chipIconColorModifier = CarbonChipControlIconColorModifier(context);
-    final chipBackgroundColorModifier = CarbonChipControlBackgroundColorModifier(
-      context,
-    );
+    final chipBackgroundColorModifier =
+        CarbonChipControlBackgroundColorModifier(context);
 
     return _buildSuggestionChip(
       context,
@@ -302,15 +301,18 @@ class _CarbonSuggestionChipState extends State<CarbonSuggestionChip> {
                     child: Container(
                       decoration: BoxDecoration(
                         border: CarbonBorder().borderAll(
-                          color: CarbonTheme.of(
-                            context,
-                          ).colorScheme(context).borderFocus,
-                          width: CarbonTheme.of(context).borderTokens.widthFocus,
+                          color: CarbonTheme.of(context)
+                              .colorScheme(context)
+                              .borderFocus,
+                          width: CarbonTheme.of(context)
+                              .borderTokens
+                              .widthFocus,
                         ),
                         borderRadius: BorderRadius.circular(
-                          CarbonTheme.of(
-                                context,
-                              ).componentsTokens(context).chip.borderRadius +
+                          CarbonTheme.of(context)
+                                  .componentsTokens(context)
+                                  .chip
+                                  .borderRadius +
                               CarbonTheme.of(context).borderTokens.widthFocus,
                         ),
                       ),
@@ -322,25 +324,27 @@ class _CarbonSuggestionChipState extends State<CarbonSuggestionChip> {
                   hasSecurityMargin: false,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(
-                      CarbonTheme.of(
-                        context,
-                      ).componentsTokens(context).chip.borderRadius,
+                      CarbonTheme.of(context)
+                          .componentsTokens(context)
+                          .chip
+                          .borderRadius,
                     ),
                   ),
                   content: (context) => Container(
                     decoration: BoxDecoration(
                       border: CarbonBorder().borderAll(
                         color: _isFocused
-                            ? CarbonTheme.of(
-                                context,
-                              ).colorScheme(context).borderFocusInset
+                            ? CarbonTheme.of(context)
+                                  .colorScheme(context)
+                                  .borderFocusInset
                             : ColorRawTokens.transparent,
                         width: borderTokens.widthFocusInset,
                       ),
                       borderRadius: BorderRadius.circular(
-                        CarbonTheme.of(
-                          context,
-                        ).componentsTokens(context).chip.borderRadius,
+                        CarbonTheme.of(context)
+                            .componentsTokens(context)
+                            .chip
+                            .borderRadius,
                       ),
                     ),
                     child: _buildLayout(
@@ -371,9 +375,8 @@ class _CarbonSuggestionChipState extends State<CarbonSuggestionChip> {
     CarbonChipControlState chipState,
     bool isDisabled,
   ) {
-    final chipBackgroundColorModifier = CarbonChipControlBackgroundColorModifier(
-      context,
-    );
+    final chipBackgroundColorModifier =
+        CarbonChipControlBackgroundColorModifier(context);
 
     switch (widget.layout) {
       case CarbonChipLayout.iconOnly:
@@ -440,9 +443,10 @@ class _CarbonSuggestionChipState extends State<CarbonSuggestionChip> {
                   _isHighContrast,
                 ),
                 borderRadius: BorderRadius.circular(
-                  CarbonTheme.of(
-                    context,
-                  ).componentsTokens(context).chip.borderRadius,
+                  CarbonTheme.of(context)
+                      .componentsTokens(context)
+                      .chip
+                      .borderRadius,
                 ),
               ),
             ),
@@ -450,7 +454,10 @@ class _CarbonSuggestionChipState extends State<CarbonSuggestionChip> {
           // Content (e.g., Row with label)...
           ClipRRect(
             borderRadius: BorderRadius.circular(
-              CarbonTheme.of(context).componentsTokens(context).chip.borderRadius,
+              CarbonTheme.of(context)
+                  .componentsTokens(context)
+                  .chip
+                  .borderRadius,
             ),
             child: Container(
               color: chipBgColorModifier.getBackgroundColor(chipState),
@@ -508,9 +515,10 @@ class _CarbonSuggestionChipState extends State<CarbonSuggestionChip> {
                   _isHighContrast,
                 ),
                 borderRadius: BorderRadius.circular(
-                  CarbonTheme.of(
-                    context,
-                  ).componentsTokens(context).chip.borderRadius,
+                  CarbonTheme.of(context)
+                      .componentsTokens(context)
+                      .chip
+                      .borderRadius,
                 ),
               ),
             ),
@@ -518,7 +526,10 @@ class _CarbonSuggestionChipState extends State<CarbonSuggestionChip> {
           // Content (e.g., Row with icon and label)...
           ClipRRect(
             borderRadius: BorderRadius.circular(
-              CarbonTheme.of(context).componentsTokens(context).chip.borderRadius,
+              CarbonTheme.of(context)
+                  .componentsTokens(context)
+                  .chip
+                  .borderRadius,
             ),
             child: Container(
               color: chipBgColorModifier.getBackgroundColor(chipState),
@@ -591,9 +602,10 @@ class _CarbonSuggestionChipState extends State<CarbonSuggestionChip> {
                   _isHighContrast,
                 ),
                 borderRadius: BorderRadius.circular(
-                  CarbonTheme.of(
-                    context,
-                  ).componentsTokens(context).chip.borderRadius,
+                  CarbonTheme.of(context)
+                      .componentsTokens(context)
+                      .chip
+                      .borderRadius,
                 ),
               ),
             ),
@@ -601,7 +613,10 @@ class _CarbonSuggestionChipState extends State<CarbonSuggestionChip> {
           // Content (e.g., Row with label)...
           ClipRRect(
             borderRadius: BorderRadius.circular(
-              CarbonTheme.of(context).componentsTokens(context).chip.borderRadius,
+              CarbonTheme.of(context)
+                  .componentsTokens(context)
+                  .chip
+                  .borderRadius,
             ),
             child: Container(
               color: chipBgColorModifier.getBackgroundColor(chipState),
@@ -645,9 +660,10 @@ class _CarbonSuggestionChipState extends State<CarbonSuggestionChip> {
     CarbonChipControlState controlItemState,
   ) {
     final controlIconModifier = CarbonChipControlIconColorModifier(context);
-    final sizeIcon = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).chip.sizeIcon;
+    final sizeIcon = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .chip
+        .sizeIcon;
 
     final isTinted = widget.icon != null && widget.icon!.tinted;
 

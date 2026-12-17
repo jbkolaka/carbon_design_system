@@ -99,7 +99,9 @@ class CarbonModalBottomSheet {
     final colorScheme = theme.colorScheme(context);
     final contentColor = colorScheme.contentDefault;
 
-    final bottomSheetTheme = CarbonBottomSheetThemeHelper.buildThemeData(context);
+    final bottomSheetTheme = CarbonBottomSheetThemeHelper.buildThemeData(
+      context,
+    );
 
     return showModalBottomSheet<T>(
       context: context,

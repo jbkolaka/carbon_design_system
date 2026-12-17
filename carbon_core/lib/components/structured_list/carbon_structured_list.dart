@@ -37,8 +37,8 @@ class _CarbonStructuredListScope extends InheritedWidget {
   final bool enabled;
 
   static _CarbonStructuredListScope? of(BuildContext context) {
-    return context.dependOnInheritedWidgetOfExactType<
-        _CarbonStructuredListScope>();
+    return context
+        .dependOnInheritedWidgetOfExactType<_CarbonStructuredListScope>();
   }
 
   @override
@@ -81,8 +81,8 @@ class _CarbonCellPositionScope extends InheritedWidget {
   final bool isLast;
 
   static _CarbonCellPositionScope? of(BuildContext context) {
-    return context.dependOnInheritedWidgetOfExactType<
-        _CarbonCellPositionScope>();
+    return context
+        .dependOnInheritedWidgetOfExactType<_CarbonCellPositionScope>();
   }
 
   @override
@@ -257,7 +257,9 @@ class _CarbonStructuredListRowState extends State<CarbonStructuredListRow> {
             hovered: _isHovered,
             disabled: !isEnabled,
           );
-    final borderColor = isSelected ? colors.borderInteractive : tokens.colorBorder;
+    final borderColor = isSelected
+        ? colors.borderInteractive
+        : tokens.colorBorder;
 
     final rowContent = Row(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -275,19 +277,19 @@ class _CarbonStructuredListRowState extends State<CarbonStructuredListRow> {
             child: isHead
                 ? const SizedBox.shrink()
                 : (isSelected
-                    ? SvgPicture.asset(
-                        'assets/icons/16/checkmark--filled.svg',
-                        package: 'carbon_core',
-                        width: tokens.sizeCheckIcon,
-                        height: tokens.sizeCheckIcon,
-                        colorFilter: ColorFilter.mode(
-                          isEnabled
-                              ? colors.interactive
-                              : colors.textDisabled,
-                          BlendMode.srcIn,
-                        ),
-                      )
-                    : const SizedBox.shrink()),
+                      ? SvgPicture.asset(
+                          'assets/icons/16/checkmark--filled.svg',
+                          package: 'carbon_core',
+                          width: tokens.sizeCheckIcon,
+                          height: tokens.sizeCheckIcon,
+                          colorFilter: ColorFilter.mode(
+                            isEnabled
+                                ? colors.interactive
+                                : colors.textDisabled,
+                            BlendMode.srcIn,
+                          ),
+                        )
+                      : const SizedBox.shrink()),
           ),
       ],
     );
@@ -381,10 +383,13 @@ class CarbonStructuredListCell extends StatelessWidget {
       isLast: posScope?.isLast ?? false,
     );
 
-    final textStyle = (isHead
-            ? theme.typographyTokens.typeBodyStrongMedium(context)
-            : theme.typographyTokens.typeBodyDefaultMedium(context))
-        .copyWith(color: isHead ? tokens.colorText : tokens.colorTextSecondary);
+    final textStyle =
+        (isHead
+                ? theme.typographyTokens.typeBodyStrongMedium(context)
+                : theme.typographyTokens.typeBodyDefaultMedium(context))
+            .copyWith(
+              color: isHead ? tokens.colorText : tokens.colorTextSecondary,
+            );
 
     final cellContent = Container(
       padding: padding,

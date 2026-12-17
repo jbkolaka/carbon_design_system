@@ -127,9 +127,9 @@ class CarbonSkeleton extends StatefulWidget {
 
 class _CarbonSkeletonState extends State<CarbonSkeleton>
     with SingleTickerProviderStateMixin {
-  // The shimmer sweeps across the skeleton in 800ms, then holds at the end position for 450ms
-  // before the next sweep starts, giving the animation a brief pause between each pass.
-  static const _shimmerMoveDuration = motion.durationSlow02; // closest raw token (700ms)
+  // The shimmer sweeps across the skeleton in 700ms (slow-02), then holds at the end
+  // position for 400ms (slow-01) before the next sweep starts.
+  static const _shimmerMoveDuration = motion.durationSlow02;
   static final _shimmerPauseDuration = motion.durationSlow01;
   static final _shimmerTotalDuration =
       _shimmerMoveDuration + _shimmerPauseDuration;
@@ -163,18 +163,18 @@ class _CarbonSkeletonState extends State<CarbonSkeleton>
     if (MediaQuery.disableAnimationsOf(context)) {
       return true;
     }
-    final accessibilityFeatures = View.of(
-      context,
-    ).platformDispatcher.accessibilityFeatures;
+    final accessibilityFeatures = View.of(context)
+        .platformDispatcher
+        .accessibilityFeatures;
     return accessibilityFeatures.reduceMotion;
   }
 
   @override
   Widget build(BuildContext context) {
     final tokens = CarbonTheme.of(context).componentsTokens(context).skeleton;
-    final padding = CarbonTheme.of(
-      context,
-    ).spaceScheme(context).paddingBlockThreeExtraSmall;
+    final padding = CarbonTheme.of(context)
+        .spaceScheme(context)
+        .paddingBlockThreeExtraSmall;
     final shouldAnimate = widget.animated && !_shouldDisableAnimations(context);
 
     // The shimmer is a dedicated gradient layer drawn on top of the background and translated
@@ -206,7 +206,10 @@ class _CarbonSkeletonState extends State<CarbonSkeleton>
             final progress = Interval(
               0.0,
               _shimmerMoveFraction,
-              curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+              curve: motion.motion(
+                motion.EasingName.standard,
+                motion.EasingMode.productive,
+              ),
             ).transform(_controller.value);
             final dx = -maxWidth + progress * 2 * maxWidth;
             return Transform.translate(offset: Offset(dx, 0), child: child);

@@ -26,7 +26,11 @@ class CarbonBadgeStatusModifier {
   CarbonBadgeStatusModifier(this.context);
 
   /// Returns the background color based on the badge status.
-  Color? getStatusColor(CarbonIconStatus? status, bool isEnabled, bool iconType) {
+  Color? getStatusColor(
+    CarbonIconStatus? status,
+    bool isEnabled,
+    bool iconType,
+  ) {
     final colorTheme = CarbonTheme.of(context).colorScheme(context);
 
     if (!isEnabled) {
@@ -40,7 +44,9 @@ class CarbonBadgeStatusModifier {
 
     if (iconType &&
         (status != null &&
-            (CarbonIconStatus.functionalStatuses.contains(status.runtimeType)))) {
+            (CarbonIconStatus.functionalStatuses.contains(
+              status.runtimeType,
+            )))) {
       return colorTheme.opacityTransparent;
     }
 

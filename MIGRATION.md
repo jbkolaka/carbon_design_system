@@ -2,6 +2,27 @@
 
 This guide covers adopting Carbon Design System for Flutter and migrating components or themes to the current Carbon APIs.
 
+## 1.0.1 (component fixes)
+
+No breaking public API changes.
+
+### Motion (Carbon v11)
+
+- Animated Carbon components now use Carbon motion duration/easing tokens from `carbon_global_raw_tokens` and respect reduced-motion (`MediaQuery.disableAnimationsOf` and platform `reduceMotion`) by snapping/using `Duration.zero` or static rendering.
+- Disclosure surfaces (accordion, AI label panel) use `moderate-01` + `entrance productive`.
+- Contextual overflow menu uses `fast-02` + `entrance expressive` with a 0.96→1 scale transition.
+- Determinate progress updates use `standard productive` (tokenized duration); indeterminate loading/progress animations are suppressed under reduced motion.
+
+**Migration action:** if your app relied on previous custom/non-tokenized animation timing or on animations running while reduced-motion is enabled, verify the new behavior. No code changes are required for public component consumers.
+
+### Tokens / typography
+
+- List item doc examples use `CarbonTheme` color tokens instead of hardcoded colors.
+- Several components (content switcher, dropdown, menu, tabs, step progress indicator, UI shell/header, tab bar, treeview, charts) now resolve text styles via Carbon typography tokens.
+- Chart tooltip builders resolve the Carbon theme correctly (bar/bubble chart); invalid chart token usage was removed in the bar/bubble chart painters.
+
+**Migration action:** none for public API; visual text metrics may align more closely with Carbon type tokens.
+
 ## Migrating from native, Material or custom widgets
 
 1. Find the matching public component in `carbon_core/lib/components/`.

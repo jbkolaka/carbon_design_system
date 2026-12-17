@@ -155,9 +155,9 @@ class _CarbonInputTagState extends State<CarbonInputTag> {
     final isSkeletonVisible =
         widget.skeleton || CarbonSkeletonProvider.isEnabledOf(context);
     final tagToken = CarbonTheme.of(context).componentsTokens(context).tag;
-    final inputTagToken = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).inputTag;
+    final inputTagToken = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .inputTag;
     final borderTokens = CarbonTheme.of(context).borderTokens;
     final l10n = CarbonLocalizations.of(context);
 
@@ -222,9 +222,9 @@ class _CarbonInputTagState extends State<CarbonInputTag> {
                       child: Container(
                         decoration: BoxDecoration(
                           border: CarbonBorder().borderAll(
-                            color: CarbonTheme.of(
-                              context,
-                            ).colorScheme(context).borderFocus,
+                            color: CarbonTheme.of(context)
+                                .colorScheme(context)
+                                .borderFocus,
                             width: borderTokens.widthFocus,
                           ),
                           borderRadius: BorderRadius.circular(
@@ -237,9 +237,9 @@ class _CarbonInputTagState extends State<CarbonInputTag> {
                     decoration: BoxDecoration(
                       border: CarbonBorder().borderAll(
                         color: _isFocused
-                            ? CarbonTheme.of(
-                                context,
-                              ).colorScheme(context).borderFocusInset
+                            ? CarbonTheme.of(context)
+                                  .colorScheme(context)
+                                  .borderFocusInset
                             : ColorRawTokens.transparent,
                         width: inputTagToken.borderWidthDefaultInteraction,
                       ),
@@ -326,9 +326,8 @@ class _CarbonInputTagState extends State<CarbonInputTag> {
                 SizedBox(width: tagToken.spaceColumnGapDefault),
                 Semantics(
                   container: true,
-                  label: CarbonLocalizations.of(
-                    context,
-                  )?.core_inputTag_delete_a11y,
+                  label: CarbonLocalizations.of(context)
+                      ?.core_inputTag_delete_a11y,
                   button: true,
                   child: SvgPicture.asset(
                     excludeFromSemantics: true,
@@ -338,9 +337,8 @@ class _CarbonInputTagState extends State<CarbonInputTag> {
                     package: CarbonTheme.of(context).packageName,
                     fit: BoxFit.contain,
                     colorFilter: ColorFilter.mode(
-                      CarbonInputTagControlIconColorModifier(
-                        context,
-                      ).getIconColor(tagState)!,
+                      CarbonInputTagControlIconColorModifier(context)
+                          .getIconColor(tagState)!,
                       BlendMode.srcIn,
                     ),
                   ),

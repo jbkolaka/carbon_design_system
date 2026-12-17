@@ -71,8 +71,18 @@ class _CarbonNotificationActionButtonState
             .typeBodyDefaultMedium(context)
             .copyWith(color: textColor),
         child: AnimatedContainer(
-          duration: motion.durationFast02,
-          curve: motion.motion(motion.EasingName.standard, motion.EasingMode.productive),
+          duration:
+              (MediaQuery.disableAnimationsOf(context) ||
+                  View.of(context)
+                      .platformDispatcher
+                      .accessibilityFeatures
+                      .reduceMotion)
+              ? Duration.zero
+              : motion.durationFast02,
+          curve: motion.motion(
+            motion.EasingName.standard,
+            motion.EasingMode.productive,
+          ),
           height: widget.height,
           width: widget.width,
           alignment: Alignment.center,

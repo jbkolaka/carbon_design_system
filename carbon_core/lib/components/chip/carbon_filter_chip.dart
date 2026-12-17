@@ -235,9 +235,8 @@ class _CarbonFilterChipState extends State<CarbonFilterChip> {
     final chipBorderModifier = CarbonChipControlBorderModifier(context);
     final chipTextColorModifier = CarbonChipControlTextColorModifier(context);
     final chipIconColorModifier = CarbonChipControlIconColorModifier(context);
-    final chipBackgroundColorModifier = CarbonChipControlBackgroundColorModifier(
-      context,
-    );
+    final chipBackgroundColorModifier =
+        CarbonChipControlBackgroundColorModifier(context);
 
     return _buildFilterChip(
       context,
@@ -336,9 +335,9 @@ class _CarbonFilterChipState extends State<CarbonFilterChip> {
                         child: Container(
                           decoration: BoxDecoration(
                             border: CarbonBorder().borderAll(
-                              color: CarbonTheme.of(
-                                context,
-                              ).colorScheme(context).borderFocus,
+                              color: CarbonTheme.of(context)
+                                  .colorScheme(context)
+                                  .borderFocus,
                               width: borderTokens.widthFocus,
                             ),
                             borderRadius: BorderRadius.circular(
@@ -346,7 +345,9 @@ class _CarbonFilterChipState extends State<CarbonFilterChip> {
                                       .componentsTokens(context)
                                       .chip
                                       .borderRadius +
-                                  CarbonTheme.of(context).borderTokens.widthFocus,
+                                  CarbonTheme.of(context)
+                                      .borderTokens
+                                      .widthFocus,
                             ),
                           ),
                         ),
@@ -356,15 +357,16 @@ class _CarbonFilterChipState extends State<CarbonFilterChip> {
                       Container(
                         decoration: BoxDecoration(
                           border: CarbonBorder().borderAll(
-                            color: CarbonTheme.of(
-                              context,
-                            ).colorScheme(context).borderFocusInset,
+                            color: CarbonTheme.of(context)
+                                .colorScheme(context)
+                                .borderFocusInset,
                             width: borderTokens.widthFocusInset,
                           ),
                           borderRadius: BorderRadius.circular(
-                            CarbonTheme.of(
-                              context,
-                            ).componentsTokens(context).chip.borderRadius,
+                            CarbonTheme.of(context)
+                                .componentsTokens(context)
+                                .chip
+                                .borderRadius,
                           ),
                         ),
                         child: _buildLayout(
@@ -389,17 +391,19 @@ class _CarbonFilterChipState extends State<CarbonFilterChip> {
                         hasSecurityMargin: false,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(
-                            CarbonTheme.of(
-                              context,
-                            ).componentsTokens(context).chip.borderRadius,
+                            CarbonTheme.of(context)
+                                .componentsTokens(context)
+                                .chip
+                                .borderRadius,
                           ),
                         ),
                         content: (context) => Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(
-                              CarbonTheme.of(
-                                context,
-                              ).componentsTokens(context).chip.borderRadius,
+                              CarbonTheme.of(context)
+                                  .componentsTokens(context)
+                                  .chip
+                                  .borderRadius,
                             ),
                           ),
                           child: _buildLayout(
@@ -447,9 +451,10 @@ class _CarbonFilterChipState extends State<CarbonFilterChip> {
                 widget.selected,
               ),
               borderRadius: BorderRadius.circular(
-                CarbonTheme.of(
-                  context,
-                ).componentsTokens(context).chip.borderRadius,
+                CarbonTheme.of(context)
+                    .componentsTokens(context)
+                    .chip
+                    .borderRadius,
               ),
             ),
           ),
@@ -487,12 +492,10 @@ class _CarbonFilterChipState extends State<CarbonFilterChip> {
                       AppAssets.icons.componentChipTick,
                       package: CarbonTheme.of(context).packageName,
                       fit: BoxFit.contain,
-                      width: MediaQuery.textScalerOf(
-                        context,
-                      ).scale(chipToken.sizeIcon),
-                      height: MediaQuery.textScalerOf(
-                        context,
-                      ).scale(chipToken.sizeIcon),
+                      width: MediaQuery.textScalerOf(context)
+                          .scale(chipToken.sizeIcon),
+                      height: MediaQuery.textScalerOf(context)
+                          .scale(chipToken.sizeIcon),
                       colorFilter: ColorFilter.mode(
                         chipIconColorModifier.getTickColor(
                           chipState,
@@ -545,9 +548,10 @@ class _CarbonFilterChipState extends State<CarbonFilterChip> {
                 widget.selected,
               ),
               borderRadius: BorderRadius.circular(
-                CarbonTheme.of(
-                  context,
-                ).componentsTokens(context).chip.borderRadius,
+                CarbonTheme.of(context)
+                    .componentsTokens(context)
+                    .chip
+                    .borderRadius,
               ),
             ),
           ),
@@ -582,12 +586,10 @@ class _CarbonFilterChipState extends State<CarbonFilterChip> {
                     child: SvgPicture.asset(
                       AppAssets.icons.componentChipTick,
                       package: CarbonTheme.of(context).packageName,
-                      width: MediaQuery.textScalerOf(
-                        context,
-                      ).scale(chipToken.sizeIcon),
-                      height: MediaQuery.textScalerOf(
-                        context,
-                      ).scale(chipToken.sizeIcon),
+                      width: MediaQuery.textScalerOf(context)
+                          .scale(chipToken.sizeIcon),
+                      height: MediaQuery.textScalerOf(context)
+                          .scale(chipToken.sizeIcon),
                       fit: BoxFit.contain,
                       colorFilter: ColorFilter.mode(
                         chipIconColorModifier.getTickColor(
@@ -660,9 +662,10 @@ class _CarbonFilterChipState extends State<CarbonFilterChip> {
                 widget.selected,
               ),
               borderRadius: BorderRadius.circular(
-                CarbonTheme.of(
-                  context,
-                ).componentsTokens(context).chip.borderRadius,
+                CarbonTheme.of(context)
+                    .componentsTokens(context)
+                    .chip
+                    .borderRadius,
               ),
             ),
           ),
@@ -694,12 +697,10 @@ class _CarbonFilterChipState extends State<CarbonFilterChip> {
                 if (widget.selected) ...[
                   ExcludeSemantics(
                     child: SvgPicture.asset(
-                      width: MediaQuery.textScalerOf(
-                        context,
-                      ).scale(chipToken.sizeIcon),
-                      height: MediaQuery.textScalerOf(
-                        context,
-                      ).scale(chipToken.sizeIcon),
+                      width: MediaQuery.textScalerOf(context)
+                          .scale(chipToken.sizeIcon),
+                      height: MediaQuery.textScalerOf(context)
+                          .scale(chipToken.sizeIcon),
                       AppAssets.icons.componentChipTick,
                       package: CarbonTheme.of(context).packageName,
                       fit: BoxFit.contain,
@@ -800,9 +801,10 @@ class _CarbonFilterChipState extends State<CarbonFilterChip> {
     bool selected,
   ) {
     final controlIconModifier = CarbonChipControlIconColorModifier(context);
-    final sizeIcon = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).chip.sizeIcon;
+    final sizeIcon = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .chip
+        .sizeIcon;
     final notTinted = widget.icon != null && !widget.icon!.tinted;
 
     return Container(

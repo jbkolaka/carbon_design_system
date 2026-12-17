@@ -176,9 +176,9 @@ class CarbonListItemAssetBuilder {
     required CarbonListItemImageFormat format,
     required bool rounded,
   }) {
-    final backgroundColor = CarbonTheme.of(
-      context,
-    ).colorScheme(context).surfaceBrandPrimary;
+    final backgroundColor = CarbonTheme.of(context)
+        .colorScheme(context)
+        .surfaceBrandPrimary;
 
     if (provider != null) {
       return _buildAsyncImage(
@@ -289,8 +289,7 @@ class CarbonListItemAssetBuilder {
     bool enable = true,
     CarbonListItemAssetSize size = CarbonListItemAssetSize.medium,
   }) {
-    return CarbonListItemIconModifier(
-      context,
-    ).buildIcon(iconStatus, enable: enable, size: size);
+    return CarbonListItemIconModifier(context)
+        .buildIcon(iconStatus, enable: enable, size: size);
   }
 }

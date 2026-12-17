@@ -229,9 +229,9 @@ class _CarbonTopAppBarState extends State<CarbonTopAppBar> {
                 widget.title ?? "",
                 maxLines: 1,
                 style: TextStyle(
-                  color: CarbonTheme.of(
-                    context,
-                  ).colorScheme(context).contentDefault,
+                  color: CarbonTheme.of(context)
+                      .colorScheme(context)
+                      .contentDefault,
                   overflow: TextOverflow.ellipsis,
                   fontFamily: CarbonTheme.of(context).fontFamily,
                 ),
@@ -284,12 +284,13 @@ class _CarbonTopAppBarState extends State<CarbonTopAppBar> {
                   title: Text(
                     widget.title ?? "",
                     style: TextStyle(
-                      color: CarbonTheme.of(
-                        context,
-                      ).colorScheme(context).contentDefault,
-                      fontFamily: Theme.of(
-                        context,
-                      ).appBarTheme.titleTextStyle?.fontFamily,
+                      color: CarbonTheme.of(context)
+                          .colorScheme(context)
+                          .contentDefault,
+                      fontFamily: Theme.of(context)
+                          .appBarTheme
+                          .titleTextStyle
+                          ?.fontFamily,
                     ),
                     maxLines: widget.titleMaxLines,
                     softWrap: true,
@@ -355,12 +356,13 @@ class _CarbonTopAppBarState extends State<CarbonTopAppBar> {
                   title: Text(
                     widget.title ?? "",
                     style: TextStyle(
-                      color: CarbonTheme.of(
-                        context,
-                      ).colorScheme(context).contentDefault,
-                      fontFamily: Theme.of(
-                        context,
-                      ).appBarTheme.titleTextStyle?.fontFamily,
+                      color: CarbonTheme.of(context)
+                          .colorScheme(context)
+                          .contentDefault,
+                      fontFamily: Theme.of(context)
+                          .appBarTheme
+                          .titleTextStyle
+                          ?.fontFamily,
                     ),
                     maxLines: widget.titleMaxLines,
                     softWrap: true,

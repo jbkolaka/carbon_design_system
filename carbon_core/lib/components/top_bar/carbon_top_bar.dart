@@ -248,7 +248,10 @@ class CarbonTopBar extends StatelessWidget implements PreferredSizeWidget {
   ///
   /// Returns:
   /// - A [Size] object representing the preferred size.
-  static Size getPreferredSize({CarbonTopBarSize? size, double? expandedHeight}) {
+  static Size getPreferredSize({
+    CarbonTopBarSize? size,
+    double? expandedHeight,
+  }) {
     return defaultTargetPlatform == TargetPlatform.iOS
         ? CarbonToolbarTop.getPreferredSize
         : CarbonTopAppBar.getPreferredSize(

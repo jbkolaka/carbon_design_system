@@ -260,7 +260,9 @@ class _CarbonPhoneNumberInputState extends State<CarbonPhoneNumberInput> {
     final inputTextBorderModifier = CarbonFormFieldsBorderModifier(context);
 
     // Theme tokens and reusable styles for text input
-    final textInput = CarbonTheme.of(context).componentsTokens(context).textInput;
+    final textInput = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .textInput;
     final theme = CarbonTheme.of(context);
 
     // Check if the input is currently showing an error

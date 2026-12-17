@@ -21,15 +21,15 @@ import 'package:material_ui/material_ui.dart';
 /// Style modifier for [CarbonProgressBar].
 class CarbonProgressBarStyleModifier {
   static final Duration fillAnimationDuration = motion.durationModerate01;
-  static const Duration indeterminateCycleDuration = Duration(
-    milliseconds: 1400,
-  );
+  static final Duration indeterminateCycleDuration = motion.durationSlow02 * 2;
 
   static double getTrackHeight(
     BuildContext context,
     CarbonProgressBarSize size,
   ) {
-    final tokens = CarbonTheme.of(context).componentsTokens(context).progressBar;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .progressBar;
     return size == CarbonProgressBarSize.small
         ? tokens.sizeHeightSmall
         : tokens.sizeHeightBig;
@@ -46,7 +46,9 @@ class CarbonProgressBarStyleModifier {
     BuildContext context,
     CarbonProgressBarStatus status,
   ) {
-    final tokens = CarbonTheme.of(context).componentsTokens(context).progressBar;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .progressBar;
     return switch (status) {
       CarbonProgressBarStatus.active => tokens.colorBarActive,
       CarbonProgressBarStatus.finished => tokens.colorBarFinished,

@@ -98,7 +98,7 @@ class CarbonSmallListItemLeadingIcon extends CarbonSmallListItemLeading {
 /// // library), with a custom placeholder
 /// CarbonSmallListItemLeadingImage.provider(
 ///   provider: MemoryImage(bytes),
-///   placeholder: const ColoredBox(color: Color(0xFFEFEFEF)),
+///   placeholder: ColoredBox(color: CarbonTheme.of(context).colorTokens.layer),
 /// )
 /// ```
 class CarbonSmallListItemLeadingImage extends CarbonSmallListItemLeading {
@@ -232,7 +232,7 @@ class CarbonSmallListItemTrailingIcon extends CarbonSmallListItemTrailing {
 /// // library), with a custom placeholder
 /// CarbonSmallListItemTrailingImage.provider(
 ///   provider: MemoryImage(bytes),
-///   placeholder: const ColoredBox(color: Color(0xFFEFEFEF)),
+///   placeholder: ColoredBox(color: CarbonTheme.of(context).colorTokens.layer),
 /// )
 /// ```
 class CarbonSmallListItemTrailingImage extends CarbonSmallListItemTrailing {
@@ -569,7 +569,9 @@ class CarbonSmallListItem extends StatelessWidget {
   /// it in a [CarbonListItemLeadingCustom] builder.
   ///
   /// Ensures consistent small asset sizing for all leading elements at this size variant.
-  static CarbonListItemLeading? _adaptLeading(CarbonSmallListItemLeading? small) {
+  static CarbonListItemLeading? _adaptLeading(
+    CarbonSmallListItemLeading? small,
+  ) {
     if (small == null) return null;
     return CarbonListItemLeadingCustom(
       (ctx, {enable = true}) => _buildSmallLeading(ctx, small, enable: enable),
@@ -699,9 +701,9 @@ class CarbonSmallListItem extends StatelessWidget {
     bool enable, {
     required CarbonListItemContentAlignment contentAlignment,
   }) {
-    final tokens = CarbonTheme.of(
-      context,
-    ).componentsTokens(context).controlListItem;
+    final tokens = CarbonTheme.of(context)
+        .componentsTokens(context)
+        .controlListItem;
     final typography = CarbonTheme.of(context).typographyTokens;
     final foreground = CarbonListItemForegroundModifier(context);
 

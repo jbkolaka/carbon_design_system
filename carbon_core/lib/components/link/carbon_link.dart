@@ -674,7 +674,8 @@ class _CarbonLinkState extends State<CarbonLink> {
             children: [
               Container(
                 constraints: BoxConstraints(
-                  minHeight: minHeightAndWidth[CarbonLinkDimensions.height.name]!,
+                  minHeight:
+                      minHeightAndWidth[CarbonLinkDimensions.height.name]!,
                   minWidth: minHeightAndWidth[CarbonLinkDimensions.width.name]!,
                 ),
                 padding: linkSizeModifier.getPadding(
@@ -782,9 +783,9 @@ class _CarbonLinkState extends State<CarbonLink> {
     final baseHeight = iconSize[CarbonLinkDimensions.height.name];
     // Only the chevron (next/previous/external) grows with the text scale,
     // the custom "textAndIcon" icon keeps its fixed token size.
-    final textScaleFactor = MediaQuery.textScalerOf(
-      context,
-    ).scale(1.0).clamp(1.0, 2.0);
+    final textScaleFactor = MediaQuery.textScalerOf(context)
+        .scale(1.0)
+        .clamp(1.0, 2.0);
     final scaledWidth = !isIcon && baseWidth != null
         ? baseWidth * textScaleFactor
         : baseWidth;

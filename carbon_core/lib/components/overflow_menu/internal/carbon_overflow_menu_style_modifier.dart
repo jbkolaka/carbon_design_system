@@ -60,9 +60,11 @@ class CarbonOverflowMenuStyleModifier {
 
   static EdgeInsets getItemPadding(CarbonOverflowMenuSize size) {
     return switch (size) {
-      CarbonOverflowMenuSize.regular ||
-      CarbonOverflowMenuSize.medium => const EdgeInsets.symmetric(horizontal: 16),
-      CarbonOverflowMenuSize.small => const EdgeInsets.symmetric(horizontal: 13),
+      CarbonOverflowMenuSize.regular || CarbonOverflowMenuSize.medium =>
+        const EdgeInsets.symmetric(horizontal: 16),
+      CarbonOverflowMenuSize.small => const EdgeInsets.symmetric(
+        horizontal: 13,
+      ),
     };
   }
 
