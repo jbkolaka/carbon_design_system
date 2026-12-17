@@ -1,0 +1,33 @@
+name: wingu_database
+description: "Wingu Database app using Carbon Design System Flutter."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.35.0'
+
+resolution: workspace
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_ui: ^1.1.0
+  provider: ^6.1.2
+  carbon_core: ^1.0.0
+  carbon_theme_contract: ^1.0.0
+  carbon_theme_white: ^1.0.0
+  carbon_theme_g10: ^1.0.0
+  carbon_theme_g90: ^1.0.0
+  carbon_theme_g100: ^1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
