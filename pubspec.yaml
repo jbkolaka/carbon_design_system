@@ -12,5 +12,6 @@ workspace:
   - carbon_theme_g90
   - carbon_theme_g100
   - carbon_accessibility_plugin
+  - wingu_database
 dependencies:
   flutter_svg: ^2.2.3
