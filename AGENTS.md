@@ -27,6 +27,7 @@ Load skills on demand for detailed guidance:
 - **`carbon-flutter-figma-to-dart`** - map Figma/Carbon token families to raw, semantic or component Dart layers.
 - **`carbon-flutter-migration-guide`** - migrate native, Material or custom components to Carbon.
 - **`carbon-flutter-accessibility`** - Semantics, screen readers, text scale, high contrast and orientation.
+- **`flutter-mvvm-structure`** - scaffold or restructure a Flutter package into the industry-standard MVVM folder structure.
 
 ## Key files
 
